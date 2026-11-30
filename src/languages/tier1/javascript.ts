@@ -74,7 +74,15 @@ export const javascript = defineLang({
     { pattern: /`(?:[^`\\]|\\.)*`/, type: 'string' },
 
     // Regular expression
-    { pattern: /\/(?![/*])(?:\\.|[^/\\\n])+\/[gimsuy]*/, type: 'regexp' },
+    // A slash starts a regex literal only in expression position: at the start
+    // of the line, after an operator or opening punctuation, or after a keyword
+    // such as `return`. After an identifier, a number, `)` or `]` it is a
+    // division (`a / b / c`). A `/` inside a character class does not end it.
+    {
+      pattern:
+        /(?<=(?:^|[^\w$)\]\s]|\b(?:return|typeof|instanceof|in|of|new|delete|void|throw|case|do|else|yield|await))\s*)\/(?![/*])(?:\\.|\[(?:\\.|[^\]\\\n])*\]|[^/\\\n[])+\/[dgimsuyv]*/,
+      type: 'regexp',
+    },
 
     // Arrow function
     { pattern: /=>/, type: 'operator' },

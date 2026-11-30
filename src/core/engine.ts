@@ -24,6 +24,7 @@ import { expandTabs } from '../utils/tabs.js';
 import { createTransformerPipeline } from '../plugins/transformer.js';
 import {
   createLanguageRegistry,
+  getLanguage as getGlobalLanguage,
   tier1Languages,
 } from '../languages/index.js';
 import {
@@ -87,6 +88,14 @@ export class Codeshine implements CodeshineInstance {
   }
 
   /**
+   * Resolve an embedded language (e.g. `<script lang="ts">` in vue) from this
+   * instance's registry first, so languages registered on the instance are
+   * honoured inside embedded regions; the global registry is the fallback.
+   */
+  private readonly resolveEmbedded = (name: string): LanguageDefinition | undefined =>
+    this.languageRegistry.resolve(name) ?? getGlobalLanguage(name);
+
+  /**
    * Resolve theme from string or Theme object
    */
   private resolveTheme(theme: string | Theme): Theme {
@@ -139,7 +148,7 @@ export class Codeshine implements CodeshineInstance {
     }
 
     // Tokenize
-    let tokens = pipeline.runTokens(tokenize(processedCode, language));
+    let tokens = pipeline.runTokens(tokenize(processedCode, language, this.resolveEmbedded));
 
     // Apply plugin token processing
     for (const plugin of this.plugins) {
@@ -290,7 +299,8 @@ export class Codeshine implements CodeshineInstance {
         lines,
         processed,
         Math.min(processed + chunkSize, totalLines),
-        streamLanguage
+        streamLanguage,
+        this.resolveEmbedded
       );
       const chunk = lines.slice(processed, endLine).join('\n');
       const html = this.highlight(chunk, {

@@ -2,7 +2,7 @@
  * CodeBlock component for React
  */
 
-import { useMemo, useCallback, type MouseEvent } from 'react';
+import { useMemo, useCallback, type MouseEvent, type ReactElement } from 'react';
 import type { CodeBlockProps } from './types.js';
 import { useHighlight } from './hooks/useHighlight.js';
 import { useCopy } from './hooks/useCopy.js';
@@ -34,7 +34,7 @@ export function CodeBlock({
   className,
   style,
   tabSize = 2,
-}: CodeBlockProps): JSX.Element {
+}: CodeBlockProps): ReactElement {
   const { html } = useHighlight(code, {
     language,
     autoDetect,

@@ -90,16 +90,16 @@ export const svelte = defineLang({
     // patterns; the typed variant is listed first so it wins over plain JS.
     {
       language: 'typescript',
-      start: /<script\b[^>]*\blang\s*=\s*["']ts["'][^>]*>/i,
+      start: /<script\b[^<>]*\blang\s*=\s*["']ts["'][^<>]*>/i,
       end: /<\/script\s*>/i,
     },
-    { language: 'javascript', start: /<script\b[^>]*>/i, end: /<\/script\s*>/i },
+    { language: 'javascript', start: /<script\b[^<>]*>/i, end: /<\/script\s*>/i },
     {
       language: 'scss',
-      start: /<style\b[^>]*\blang\s*=\s*["']scss["'][^>]*>/i,
+      start: /<style\b[^<>]*\blang\s*=\s*["']scss["'][^<>]*>/i,
       end: /<\/style\s*>/i,
     },
-    { language: 'css', start: /<style\b[^>]*>/i, end: /<\/style\s*>/i },
+    { language: 'css', start: /<style\b[^<>]*>/i, end: /<\/style\s*>/i },
   ],
 });
 

@@ -135,3 +135,38 @@ describe('mergeWithDefaults', () => {
     expect(result).toEqual({ a: 1, b: 2 });
   });
 });
+
+describe('deepMerge prototype safety', () => {
+  it('ignores __proto__ keys from parsed JSON', () => {
+    const source = JSON.parse('{"__proto__":{"polluted":true},"a":1}') as Record<string, unknown>;
+    const result = deepMerge({} as Record<string, unknown>, source);
+
+    expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
+    expect((result as { polluted?: boolean }).polluted).toBeUndefined();
+    expect(({} as { polluted?: boolean }).polluted).toBeUndefined();
+    expect(result.a).toBe(1);
+  });
+
+  it('ignores constructor and prototype keys', () => {
+    const source = JSON.parse('{"constructor":{"prototype":{"polluted":true}},"prototype":{"x":1}}') as Record<
+      string,
+      unknown
+    >;
+    const result = deepMerge({ keep: 1 } as Record<string, unknown>, source);
+
+    expect(result).toEqual({ keep: 1 });
+    expect(result.constructor).toBe(Object);
+    expect(({} as { polluted?: boolean }).polluted).toBeUndefined();
+  });
+
+  it('ignores __proto__ keys nested inside merged objects', () => {
+    const source = JSON.parse('{"colors":{"__proto__":{"polluted":true},"bg":"#000"}}') as Record<
+      string,
+      unknown
+    >;
+    const result = deepMerge({ colors: { fg: '#fff' } } as Record<string, unknown>, source);
+
+    expect(result.colors).toEqual({ fg: '#fff', bg: '#000' });
+    expect(Object.getPrototypeOf(result.colors)).toBe(Object.prototype);
+  });
+});

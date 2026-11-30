@@ -95,7 +95,7 @@ src/
 
 ```typescript
 // Main functions
-import { highlight, highlightAsync, createHighlightStream, detectLanguage } from '@oxog/codeshine';
+import { highlight, highlightAsync, highlightStream, detectLanguage } from '@oxog/codeshine';
 
 // Class-based API
 import { Codeshine } from '@oxog/codeshine';
@@ -105,7 +105,7 @@ import { themes, githubDark, dracula, monokai } from '@oxog/codeshine';
 import { generateCSSString, generateCSSVars } from '@oxog/codeshine/themes';
 
 // React
-import { CodeBlock, useCodeshine, useHighlight, useCopy, ThemeProvider } from '@oxog/codeshine/react';
+import { CodeBlock, useHighlight, useTheme, useCopy, ThemeProvider } from '@oxog/codeshine/react';
 ```
 
 ## Code Conventions

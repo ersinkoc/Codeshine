@@ -2,7 +2,7 @@
  * ThemeProvider component for React
  */
 
-import { createContext, useState, useCallback, useMemo } from 'react';
+import { createContext, useState, useCallback, useMemo, type ReactElement } from 'react';
 import type { Theme } from '../../core/types.js';
 import type { ThemeContextValue, ThemeProviderProps } from './types.js';
 import { getTheme, getThemeNames, githubDark } from '../../themes/index.js';
@@ -26,7 +26,7 @@ function resolveTheme(theme: string | Theme): Theme {
 /**
  * ThemeProvider component
  */
-export function ThemeProvider({ theme: initialTheme, children }: ThemeProviderProps): JSX.Element {
+export function ThemeProvider({ theme: initialTheme, children }: ThemeProviderProps): ReactElement {
   const [theme, setThemeState] = useState<Theme>(() => resolveTheme(initialTheme));
 
   const setTheme = useCallback((newTheme: string | Theme) => {

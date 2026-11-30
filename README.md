@@ -43,7 +43,7 @@
 - **Zero Dependencies** - No external dependencies, pure TypeScript
 - **150+ Languages** - JavaScript, TypeScript, Python, Rust, Go, Haskell, and many more
 - **14 Themes** - VS Code, Dracula, Nord, One Dark, GitHub, Tokyo Night, and more
-- **Framework Support** - React, Vue 3, Svelte components included
+- **Framework Support** - React components and hooks included (`@oxog/codeshine/react`)
 - **Rich Features** - Line numbers, line highlighting, diff view, word highlighting
 - **Streaming** - Progressive rendering for large files
 - **CDN Ready** - Use directly in browser via unpkg/jsdelivr
@@ -122,7 +122,7 @@ const html = highlight(code, {
 ## React Integration
 
 ```tsx
-import { CodeBlock, useCodeshine } from '@oxog/codeshine/react';
+import { CodeBlock, useHighlight } from '@oxog/codeshine/react';
 
 // Simple usage
 function App() {
@@ -138,50 +138,17 @@ function App() {
 }
 
 // With hook
-function Editor() {
-  const { highlight, setTheme, theme } = useCodeshine('github-dark');
+function Editor({ code }: { code: string }) {
+  const { html } = useHighlight(code, { language: 'js', theme: 'github-dark' });
 
-  return (
-    <div dangerouslySetInnerHTML={{ __html: highlight(code, { language: 'js' }) }} />
-  );
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
 }
 ```
 
-## Vue 3 Integration
+## Vue and Svelte
 
-```vue
-<script setup>
-import { CodeBlock, useCodeshine } from '@oxog/codeshine/vue';
-
-const code = `const x = 1;`;
-</script>
-
-<template>
-  <CodeBlock
-    :code="code"
-    language="javascript"
-    theme="dracula"
-    :line-numbers="true"
-  />
-</template>
-```
-
-## Svelte Integration
-
-```svelte
-<script>
-  import { CodeBlock } from '@oxog/codeshine/svelte';
-
-  const code = `const x = 1;`;
-</script>
-
-<CodeBlock
-  {code}
-  language="javascript"
-  theme="dracula"
-  lineNumbers
-/>
-```
+Vue and Svelte components are not shipped yet. Use `highlight()` and bind the
+returned HTML (`v-html` / `{@html}`); the output is escaped by Codeshine.
 
 ## Themes
 
@@ -211,6 +178,22 @@ const html = highlight(code, {
 <details>
 <summary><strong>150+ Languages Supported</strong></summary>
 
+`highlight()` registers the Tier 1 languages automatically. Register any other
+language once before using it:
+
+```javascript
+import { highlight, registerLanguage } from '@oxog/codeshine';
+import { python, rust } from '@oxog/codeshine/languages';
+
+registerLanguage(python);
+registerLanguage(rust);
+highlight('def f(): pass', { language: 'python' });
+```
+
+A single language can also be imported on its own, e.g.
+`import { python } from '@oxog/codeshine/languages/tier2/python'`.
+Unknown or unregistered language names render as escaped plain text.
+
 **Tier 1 (Core):** JavaScript, TypeScript, JSX, TSX, HTML, CSS, JSON, Markdown
 
 **Tier 2 (Popular):** Python, Java, C, C++, C#, Go, Rust, Ruby, PHP, Swift, Kotlin
@@ -239,7 +222,7 @@ function add(a, b) {
 
 const html = highlight(code, {
   language: 'javascript',
-  diff: true
+  diffLines: { removed: [2], added: [3] }
 });
 ```
 
@@ -258,9 +241,9 @@ Range strings expand to at most `MAX_RANGE_LINES` (1,000,000) line numbers; entr
 ### Streaming (Large Files)
 
 ```javascript
-import { createHighlightStream } from '@oxog/codeshine';
+import { highlightStream } from '@oxog/codeshine';
 
-for await (const chunk of createHighlightStream(largeCode, {
+for await (const chunk of highlightStream(largeCode, {
   language: 'javascript',
   chunkSize: 50
 })) {

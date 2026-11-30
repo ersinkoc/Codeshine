@@ -12,6 +12,13 @@ import { getLanguage } from '../languages/registry.js';
 import { escapeRegExp } from '../utils/escape.js';
 
 /**
+ * Resolves the name of an embedded language (e.g. the `javascript` inside an
+ * HTML `<script>`) to its definition. Defaults to the global registry; a
+ * `Codeshine` instance passes its own registry.
+ */
+export type LanguageResolver = (name: string) => LanguageDefinition | undefined;
+
+/**
  * Default tokenizer state
  */
 function createDefaultState(): TokenizerState {
@@ -101,25 +108,48 @@ function findStringStart(
       if (code.slice(pos, pos + strDef.start.length) === strDef.start) {
         return strDef;
       }
-    } else {
-      const match = code.slice(pos).match(strDef.start);
-      if (match && match.index === 0) {
-        return strDef;
-      }
+    } else if (matchAtStart(code.slice(pos), strDef.start) !== null) {
+      return strDef;
     }
   }
   return null;
 }
 
 /**
- * Sticky clones of lookbehind-first custom patterns, keyed by the declaration.
+ * Sticky (`y`) clones of declared patterns, keyed by the declaration.
  *
- * A lookbehind asserts on the text just before the match, so those patterns
- * must be evaluated against the whole line: `line.slice(pos)` removes the very
- * characters the lookbehind needs to see, which makes every lookbehind-first
- * rule unmatchable. The clone is sticky (`y`) so it is still anchored at `pos`.
+ * A sticky regex only tries the position given by `lastIndex`, so testing a
+ * rule at the current position costs what the match costs. The historical
+ * `text.slice(pos).match(re)` + `index === 0` check let an unanchored rule scan
+ * the whole rest of the line on every position, which made a long line
+ * (minified code) quadratic.
  */
 const stickyPatterns = new WeakMap<RegExp, RegExp>();
+
+function toSticky(pattern: RegExp): RegExp {
+  let sticky = stickyPatterns.get(pattern);
+  if (!sticky) {
+    sticky = new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, '') + 'y');
+    stickyPatterns.set(pattern, sticky);
+  }
+  return sticky;
+}
+
+/**
+ * Match `pattern` at the start of `text` (the text that follows the current
+ * position), or return null. `^` and `\b` see `text` exactly as the former
+ * slice-and-match did, so declarations keep their meaning.
+ */
+function matchAtStart(text: string, pattern: RegExp): string | null {
+  // `String#match` with a global regex returns no `index`, so a rule declared
+  // with `/g` has never matched here. Several bundled definitions declare
+  // their rules that way; keep them inert rather than change their output.
+  if (pattern.global) return null;
+  const sticky = toSticky(pattern);
+  sticky.lastIndex = 0;
+  const match = sticky.exec(text);
+  return match ? match[0] : null;
+}
 
 /**
  * Characters that continue an identifier.
@@ -152,24 +182,20 @@ function splitsIdentifier(line: string, pos: number, text: string): boolean {
  * so `^`-anchored and lookahead-only rules behave exactly as before.
  */
 function matchPatternAt(line: string, pos: number, pattern: RegExp): string | null {
-  let text: string;
+  let text: string | null;
 
   if (!/^\(\?<[=!]/.test(pattern.source)) {
-    const match = line.slice(pos).match(pattern);
-    if (!match || match.index !== 0) return null;
-    text = match[0];
+    text = matchAtStart(line.slice(pos), pattern);
   } else {
-    let sticky = stickyPatterns.get(pattern);
-    if (!sticky) {
-      sticky = new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, '') + 'y');
-      stickyPatterns.set(pattern, sticky);
-    }
+    // A lookbehind asserts on the text just before the match, so these rules
+    // are evaluated against the whole line, anchored at `pos`.
+    const sticky = toSticky(pattern);
     sticky.lastIndex = pos;
     const match = sticky.exec(line);
-    if (!match) return null;
-    text = match[0];
+    text = match ? match[0] : null;
   }
 
+  if (text === null) return null;
   return splitsIdentifier(line, pos, text) ? null : text;
 }
 
@@ -212,31 +238,21 @@ function findEmbeddedStart(
     // A delimiter that matches the empty string cannot delimit a region
     // (handlebars declares `{ language: 'html', start: '', end: '' }\`);
     // accepting it would open a region at every position.
-    if (start.test('')) continue;
+    if (matchAtStart('', start) !== null) continue;
 
-    const match = line.slice(pos).match(start);
-    if (match && match.index === 0) {
-      return { def, text: match[0] };
+    const text = matchAtStart(line.slice(pos), start);
+    if (text !== null) {
+      return { def, text };
     }
   }
   return null;
 }
 
 /**
- * Sticky clones of delimiters tested at one position (`matchesAt`). Kept apart
- * from `stickyPatterns`, which exists to preserve lookbehinds.
- */
-const anchoredPatterns = new WeakMap<RegExp, RegExp>();
-
-/**
  * Whether `pattern` matches exactly at `pos`.
  */
 function matchesAt(text: string, pos: number, pattern: RegExp): boolean {
-  let sticky = anchoredPatterns.get(pattern);
-  if (!sticky) {
-    sticky = new RegExp(pattern.source, pattern.flags.replace(/[gy]/g, '') + 'y');
-    anchoredPatterns.set(pattern, sticky);
-  }
+  const sticky = toSticky(pattern);
   sticky.lastIndex = pos;
   return sticky.test(text);
 }
@@ -345,8 +361,7 @@ function isStringEnd(
   if (typeof strDef.end === 'string') {
     return code.slice(pos, pos + strDef.end.length) === strDef.end;
   }
-  const match = code.slice(pos).match(strDef.end);
-  return match !== null && match.index === 0;
+  return matchAtStart(code.slice(pos), strDef.end) !== null;
 }
 
 /**
@@ -356,7 +371,8 @@ export function tokenizeLine(
   line: string,
   lineNumber: number,
   language: LanguageDefinition,
-  state: TokenizerState = createDefaultState()
+  state: TokenizerState = createDefaultState(),
+  resolveLanguage: LanguageResolver = getLanguage
 ): TokenizeResult {
   const tokens: Token[] = [];
   let pos = 0;
@@ -376,7 +392,7 @@ export function tokenizeLine(
    * resumes at `pos`), false when the rest of the line belongs to the region.
    */
   const processEmbeddedRegion = (): boolean => {
-    const embedded = getLanguage(currentState.embeddedLanguage ?? '');
+    const embedded = resolveLanguage(currentState.embeddedLanguage ?? '');
     const embeddedDef = embeddedDefinitions(language).find(
       (def) => def.language === currentState.embeddedLanguage
     );
@@ -401,7 +417,7 @@ export function tokenizeLine(
     const segment = rest.slice(0, segmentLength);
 
     if (segment.length > 0) {
-      const result = tokenizeLine(segment, lineNumber, embedded, innerState);
+      const result = tokenizeLine(segment, lineNumber, embedded, innerState, resolveLanguage);
       for (const token of result.tokens) {
         tokens.push({
           ...token,
@@ -710,10 +726,10 @@ export function tokenizeLine(
     // Check for operators
     if (language.operators) {
       if (language.operators instanceof RegExp) {
-        const opMatch = line.slice(pos).match(language.operators);
-        if (opMatch && opMatch.index === 0) {
-          tokens.push(createToken('operator', opMatch[0], pos, lineNumber));
-          pos += opMatch[0].length;
+        const op = matchAtStart(line.slice(pos), language.operators);
+        if (op) {
+          tokens.push(createToken('operator', op, pos, lineNumber));
+          pos += op.length;
           continue;
         }
       } else {
@@ -749,14 +765,18 @@ export function tokenizeLine(
 /**
  * Tokenize complete code
  */
-export function tokenize(code: string, language: LanguageDefinition): Token[] {
+export function tokenize(
+  code: string,
+  language: LanguageDefinition,
+  resolveLanguage: LanguageResolver = getLanguage
+): Token[] {
   const lines = code.split('\n');
   const allTokens: Token[] = [];
   let state = createDefaultState();
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? '';
-    const result = tokenizeLine(line, i + 1, language, state);
+    const result = tokenizeLine(line, i + 1, language, state, resolveLanguage);
     allTokens.push(...result.tokens);
     state = result.state;
 

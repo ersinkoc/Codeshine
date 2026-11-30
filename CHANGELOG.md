@@ -5,6 +5,38 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-30
+
+### Security
+- The language badge (`showLanguageBadge`) now escapes the language name. An unknown name, such as a markdown fence info string, was written into the HTML unescaped, so `language: '<img src=x onerror=…>'` injected markup.
+- Values written into `style` attributes (theme colors and fonts, `maxHeight`) are escaped, so a `"` can no longer close the attribute and add new ones. Output for the built-in themes is unchanged.
+- `deepMerge` (used by `defineTheme`/`extendTheme`) ignores `__proto__`, `constructor` and `prototype` keys; a parsed-JSON `__proto__` key replaced the merged object's prototype.
+- Line attributes and classes, range-highlight classes and styles are escaped, and `style`/`on*` line attributes are rejected.
+- Range strings expand to at most `MAX_RANGE_LINES` (1,000,000) lines; `'1-5000000'` used to allocate millions of entries and could crash with a `RangeError`.
+
+### Fixed
+- **CommonJS**: `require('@oxog/codeshine')` (and every subpath) failed with `exports is not defined in ES module scope`, because `dist/cjs` was loaded as ESM. The CommonJS build now ships its own `package.json` with `"type": "commonjs"`.
+- **One module instance per environment**: bundlers that apply the `browser` condition (Vite, webpack, esbuild) loaded the main entry from the pre-bundled browser file and the subpaths from `dist/esm`, so `registerLanguage` from `@oxog/codeshine/languages` (or the React components) used a different registry than `highlight()` from `@oxog/codeshine`. The `browser` condition and field were removed; the CDN files are still published under `dist/browser/` (`unpkg`/`jsdelivr`).
+- Long lines no longer take quadratic time: every rule used to scan the rest of the line at each position. A 100 KB minified line took tens of seconds; it now takes well under a second.
+- `detectLanguage` (and `autoDetect`) no longer backtracks catastrophically on markdown-link-like input (`[a](` repeated 25,000 times took minutes) or on unclosed `{`.
+- JavaScript/TypeScript: `a / b / c` is division, not a regex literal; a regex literal is recognised only in expression position (after an operator, opening punctuation or keywords such as `return`), and `/` inside a character class (`/[/]+/`) no longer ends it.
+- `Codeshine` instances resolve embedded languages (`<script lang="ts">` in vue, `<style>` in html) from their own registry before the global one.
+- An empty or inverted `highlightRanges` entry (`end <= start`) is ignored instead of duplicating the text it overlapped.
+- The badge for a language named like an `Object.prototype` member (`constructor`, `toString`) no longer prints a function's source.
+- React entry types use `ReactElement` instead of the global `JSX` namespace, which `@types/react` 19 removed.
+- Tokenizer: lookbehind-first rules match against the full line; contextual keywords (`get`, `set`, `of`, `from`, `async`) stay callable; markdown fenced code blocks are multi-line strings; `<script>`/`<style>` bodies (including attributed vue/svelte tags and HTML script-data escape states) are tokenized with their embedded language.
+- `transformers`, `autoDetect` and `tabSize` options are honoured; token transformers, stream termination and entity handling in word highlighting were fixed.
+- Streaming detects the language once per document and never ends a chunk inside a multi-line construct.
+- Language detection counts every occurrence of a signature.
+
+### Added
+- `tokenize()` and `tokenizeLine()` accept an optional language resolver for embedded regions (exported type `LanguageResolver`).
+- `"./package.json"` export, and `types` split per condition (`dist/types` for `import`, `dist/cjs` for `require`).
+
+### Changed
+- README: corrected examples (`highlightStream`, `useHighlight`, `diffLines`), documented language registration and per-language imports, and stopped advertising unpublished Vue/Svelte entry points.
+- Tooling: `typecheck`, `check`, `test:package` scripts; `prepublishOnly` runs lint, typecheck, coverage, build and a packed-archive check; CI runs on Node 18–24.
+
 ## [1.0.4] - 2026-01-08
 
 ### Added
@@ -118,9 +150,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - VS Code extension
 - More themes
 
+[1.1.0]: https://github.com/ersinkoc/Codeshine/releases/tag/v1.1.0
 [1.0.4]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.4
 [1.0.3]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.3
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/codeshine/compare/v1.0.4...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.1.0...HEAD

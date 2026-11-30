@@ -23,7 +23,7 @@ export const html = defineLang({
 
   patterns: [
     // DOCTYPE
-    { pattern: /<!DOCTYPE[^>]*>/i, type: 'meta' },
+    { pattern: /<!DOCTYPE[^<>]*>/i, type: 'meta' },
 
     // CDATA sections
     { pattern: /<!\[CDATA\[[\s\S]*?\]\]>/, type: 'comment' },
@@ -35,7 +35,7 @@ export const html = defineLang({
     { pattern: /<\/[\w-]+>/, type: 'tag' },
 
     // Self-closing tags
-    { pattern: /<[\w-]+[^>]*\/>/, type: 'tag' },
+    { pattern: /<[\w-]+[^<>]*\/>/, type: 'tag' },
 
     // Opening tags (start)
     { pattern: /<[\w-]+/, type: 'tag' },
@@ -70,7 +70,7 @@ export const html = defineLang({
   embeddedLanguages: [
     {
       language: 'javascript',
-      start: /<script\b[^>]*>/i,
+      start: /<script\b[^<>]*>/i,
       end: /<\/script\s*>/i,
       // The HTML tokenizer reads script text verbatim, so `<!-- ... <script>`
       // can hide a `</script>`; vue/svelte compilers do not, and keep the
@@ -79,7 +79,7 @@ export const html = defineLang({
     },
     {
       language: 'css',
-      start: /<style\b[^>]*>/i,
+      start: /<style\b[^<>]*>/i,
       end: /<\/style\s*>/i,
     },
   ],

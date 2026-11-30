@@ -127,7 +127,9 @@ const signatures: LanguageSignature[] = [
   {
     name: 'css',
     patterns: [
-      { pattern: /\{[\s\S]*?}/g, weight: 1 },
+      // `[^{}]` instead of a lazy `[\s\S]*?`: an unclosed `{` no longer scans
+      // to the end of the input for every opening brace.
+      { pattern: /\{[^{}]*\}/g, weight: 1 },
       { pattern: /\.\w+\s*\{/g, weight: 3 },
       { pattern: /#\w+\s*\{/g, weight: 3 },
       { pattern: /:\s*\d+px/g, weight: 3 },
@@ -170,8 +172,10 @@ const signatures: LanguageSignature[] = [
     patterns: [
       { pattern: /^#+\s+.+$/mg, weight: 3 },
       { pattern: /^\s*[-*+]\s+/mg, weight: 2 },
-      { pattern: /\[.+\]\(.+\)/g, weight: 3 },
-      { pattern: /!\[.+\]\(.+\)/g, weight: 4 },
+      // Bracket and paren contents exclude their own delimiters: the former
+      // `\[.+\]\(.+\)` backtracked cubically (100 KB of `[a](` took minutes).
+      { pattern: /\[[^[\]\n]+\]\([^()\n]+\)/g, weight: 3 },
+      { pattern: /!\[[^[\]\n]+\]\([^()\n]+\)/g, weight: 4 },
       { pattern: /```\w*/g, weight: 4 },
       { pattern: /\*\*.+\*\*/g, weight: 2 },
       { pattern: /_.+_/g, weight: 1 },

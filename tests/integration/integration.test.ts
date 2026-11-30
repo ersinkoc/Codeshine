@@ -117,24 +117,25 @@ describe('Async highlighting', () => {
 describe('Codeshine class', () => {
   it('should create instance with options', () => {
     const instance = new Codeshine({
-      language: 'javascript',
-      theme: 'github-dark',
-      lineNumbers: true,
+      defaultLanguage: 'javascript',
+      theme: 'github-light',
     });
 
-    expect(instance).toBeDefined();
+    expect(instance.getTheme()).toBe(githubLight);
+    expect(instance.highlight('const x = 1;')).toMatch(/<span class="cs-keyword"[^>]*>const<\/span>/);
   });
 
   it('should highlight code with instance', () => {
     const instance = new Codeshine({
-      language: 'javascript',
+      defaultLanguage: 'javascript',
       theme: 'github-dark',
     });
 
     const html = instance.highlight('const x = 1;');
 
     expect(html).toContain('cs-codeblock');
-    expect(html).toContain('const');
+    // A keyword span proves the default language was applied, not plain text.
+    expect(html).toMatch(/<span class="cs-keyword"[^>]*>const<\/span>/);
   });
 
   it('should allow changing theme', () => {

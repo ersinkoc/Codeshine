@@ -88,11 +88,11 @@ const html = codeshine.highlight(code, { language: 'typescript' });
 ### React Integration
 
 ```typescript
-import { CodeBlock, useCodeshine } from '@oxog/codeshine/react';
+import { CodeBlock, useHighlight } from '@oxog/codeshine/react';
 
 <CodeBlock code={code} language="javascript" theme="dracula" lineNumbers />
 
-const { highlight, setTheme } = useCodeshine('github-dark');
+const { html } = useHighlight(code, { language: 'javascript', theme: 'github-dark' });
 ```
 
 ### Streaming Large Files

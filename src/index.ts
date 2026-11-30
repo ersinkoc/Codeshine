@@ -50,6 +50,7 @@ export { Codeshine } from './core/engine.js';
 
 // Tokenizer
 export { tokenize, tokenizeLine, getTokensByLine, createDefaultState } from './core/tokenizer.js';
+export type { LanguageResolver } from './core/tokenizer.js';
 
 // Parser
 export {

@@ -15,7 +15,8 @@ import {
   normalizeWhitespaceTransformer,
   trimTrailingWhitespaceTransformer,
 } from '../../src/plugins/index.js';
-import type { CodeshinePlugin, Transformer, Token, LineData } from '../../src/core/types.js';
+import type { CodeshinePlugin, Transformer, Token, LineData, HighlightOptions } from '../../src/core/types.js';
+import { Codeshine } from '../../src/core/engine.js';
 
 describe('createPluginRegistry', () => {
   it('should create an empty registry', () => {
@@ -447,34 +448,33 @@ describe('trimTrailingWhitespaceTransformer', () => {
 });
 
 describe('plugin with hooks', () => {
-  it('should call beforeHighlight hook', () => {
-    const beforeHighlight = vi.fn((code: string) => code);
-    const plugin: CodeshinePlugin = {
-      name: 'hook-test',
-      version: '1.0.0',
-      hooks: {
-        beforeHighlight,
-      },
-    };
+  // These used to assert on a `hooks` object that CodeshinePlugin does not
+  // declare and that nothing ever calls; they now drive the real lifecycle.
+  it('should call onBeforeHighlight with the code and options', () => {
+    const onBeforeHighlight = vi.fn((code: string, options: HighlightOptions) => ({
+      code: code.toUpperCase(),
+      options,
+    }));
+    const codeshine = new Codeshine({ plugins: [{ name: 'hook-test', version: '1.0.0', onBeforeHighlight }] });
 
-    registerPlugin(plugin);
+    const html = codeshine.highlight('abc', { language: 'javascript' });
 
-    expect(plugin.hooks?.beforeHighlight).toBeDefined();
+    expect(onBeforeHighlight).toHaveBeenCalledTimes(1);
+    expect(onBeforeHighlight.mock.calls[0]?.[0]).toBe('abc');
+    expect(html).toContain('ABC');
   });
 
-  it('should call afterHighlight hook', () => {
-    const afterHighlight = vi.fn((html: string) => html);
-    const plugin: CodeshinePlugin = {
-      name: 'after-hook-test',
-      version: '1.0.0',
-      hooks: {
-        afterHighlight,
-      },
-    };
+  it('should call onAfterRender with the rendered html', () => {
+    const onAfterRender = vi.fn((html: string) => `${html}<!--after-->`);
+    const codeshine = new Codeshine({
+      plugins: [{ name: 'after-hook-test', version: '1.0.0', onAfterRender }],
+    });
 
-    registerPlugin(plugin);
+    const html = codeshine.highlight('const x = 1;', { language: 'javascript' });
 
-    expect(plugin.hooks?.afterHighlight).toBeDefined();
+    expect(onAfterRender).toHaveBeenCalledTimes(1);
+    expect(onAfterRender.mock.calls[0]?.[0]).toContain('cs-codeblock');
+    expect(html.endsWith('<!--after-->')).toBe(true);
   });
 });
 

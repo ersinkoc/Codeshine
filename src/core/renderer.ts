@@ -20,6 +20,19 @@ interface RenderableToken extends Token {
 }
 
 /**
+ * Escape a value for a double-quoted attribute. Unlike `escapeHtml` it leaves
+ * single quotes alone, so CSS such as `font-family:'Fira Code'` renders exactly
+ * as before while a `"` can no longer close the attribute.
+ */
+function escapeAttribute(value: string): string {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+/**
  * Get CSS class for token type
  */
 export function getTokenClass(type: string): string {
@@ -36,7 +49,7 @@ export function renderToken(token: Token, theme: Theme): string {
   
   let html = '';
   if (color) {
-    html = `<span class="${className}" style="color:${color}">${escapedValue}</span>`;
+    html = `<span class="${className}" style="color:${escapeAttribute(color)}">${escapedValue}</span>`;
   } else {
     html = `<span class="${className}">${escapedValue}</span>`;
   }
@@ -186,6 +199,10 @@ function applyRangeHighlightsToTokens(tokens: Token[], ranges: HighlightRange[])
   let result: Token[] = [...tokens];
   
   for (const range of ranges) {
+    // An empty or inverted range (end <= start) highlights nothing; splitting a
+    // token on it used to emit the overlapping text twice.
+    if (!(range.end > range.start)) continue;
+
     const newResult: Token[] = [];
     
     for (const token of result) {
@@ -323,7 +340,9 @@ function renderHeader(options: RenderOptions): string {
   }
 
   if (options.showLanguageBadge && options.language) {
-    const displayName = getLanguageDisplayName(options.language);
+    // The language name is caller input (often a markdown fence info string):
+    // escape it like any other text.
+    const displayName = escapeHtml(getLanguageDisplayName(options.language));
     parts.push(`<span class="${PREFIX}-language-badge">${displayName}</span>`);
   }
 
@@ -382,7 +401,11 @@ function getLanguageDisplayName(language: string): string {
     dockerfile: 'Dockerfile',
   };
 
-  return displayNames[language] ?? language.charAt(0).toUpperCase() + language.slice(1);
+  // Own properties only: `constructor` or `toString` must not resolve to
+  // Object.prototype members.
+  return Object.prototype.hasOwnProperty.call(displayNames, language)
+    ? displayNames[language]!
+    : language.charAt(0).toUpperCase() + language.slice(1);
 }
 
 /**
@@ -430,7 +453,8 @@ export function render(lines: LineData[], options: RenderOptions): string {
     styles.push(`border-radius:${options.theme.borders.radius}`);
   }
 
-  style = styles.join(';');
+  // Theme and option values are written into a double-quoted attribute.
+  style = escapeAttribute(styles.join(';'));
 
   let collapseButton = '';
   if (options.collapsible) {

@@ -37,6 +37,18 @@ export default [
     },
   },
   {
+    files: ['tests/package/**/*.mjs', 'tests/package/**/*.cjs'],
+    languageOptions: {
+      ecmaVersion: 'latest',
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        require: 'readonly',
+        URL: 'readonly',
+      },
+    },
+  },
+  {
     ignores: ['dist/', 'node_modules/', 'website/', '*.config.*', 'src/renderers/react/**', 'src/renderers/vue/**', 'src/renderers/svelte/**', 'src/themes/css-vars.ts'],
   },
 ];

@@ -20,7 +20,7 @@ export const xml = defineLang({
     { pattern: /<\?[\w-]+[^?]*\?>/, type: 'meta' },
 
     // DOCTYPE
-    { pattern: /<!DOCTYPE[^>]*>/, type: 'meta' },
+    { pattern: /<!DOCTYPE[^<>]*>/, type: 'meta' },
 
     // CDATA sections
     { pattern: /<!\[CDATA\[[\s\S]*?\]\]>/, type: 'string' },
@@ -32,7 +32,7 @@ export const xml = defineLang({
     { pattern: /<\/[\w:-]+>/, type: 'tag' },
 
     // Self-closing tags
-    { pattern: /<[\w:-]+[^>]*\/>/, type: 'tag' },
+    { pattern: /<[\w:-]+[^<>]*\/>/, type: 'tag' },
 
     // Opening tag start
     { pattern: /<[\w:-]+/, type: 'tag' },

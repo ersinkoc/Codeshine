@@ -1,14 +1,17 @@
 {
   "name": "@oxog/codeshine",
-  "version": "1.0.4",
+  "version": "1.1.0",
   "description": "The ultimate syntax highlighter — beautiful code, zero compromises",
   "author": "Ersin KOÇ",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ersinkoc/codeshine.git"
+    "url": "git+https://github.com/ersinkoc/Codeshine.git"
   },
   "homepage": "https://codeshine.oxog.dev",
+  "bugs": {
+    "url": "https://github.com/ersinkoc/Codeshine/issues"
+  },
   "keywords": [
     "syntax-highlighting",
     "code-highlighting",
@@ -29,39 +32,68 @@
   "types": "./dist/types/index.d.ts",
   "unpkg": "./dist/browser/codeshine.iife.min.js",
   "jsdelivr": "./dist/browser/codeshine.iife.min.js",
-  "browser": "./dist/browser/codeshine.esm.min.js",
   "exports": {
     ".": {
-      "types": "./dist/types/index.d.ts",
-      "browser": "./dist/browser/codeshine.esm.min.js",
-      "import": "./dist/esm/index.js",
-      "require": "./dist/cjs/index.js"
+      "import": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
     },
     "./react": {
-      "types": "./dist/types/renderers/react/index.d.ts",
-      "import": "./dist/esm/renderers/react/index.js",
-      "require": "./dist/cjs/renderers/react/index.js"
+      "import": {
+        "types": "./dist/types/renderers/react/index.d.ts",
+        "default": "./dist/esm/renderers/react/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/renderers/react/index.d.ts",
+        "default": "./dist/cjs/renderers/react/index.js"
+      }
     },
     "./languages": {
-      "types": "./dist/types/languages/index.d.ts",
-      "import": "./dist/esm/languages/index.js",
-      "require": "./dist/cjs/languages/index.js"
+      "import": {
+        "types": "./dist/types/languages/index.d.ts",
+        "default": "./dist/esm/languages/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/languages/index.d.ts",
+        "default": "./dist/cjs/languages/index.js"
+      }
     },
     "./languages/*": {
-      "types": "./dist/types/languages/*.d.ts",
-      "import": "./dist/esm/languages/*.js",
-      "require": "./dist/cjs/languages/*.js"
+      "import": {
+        "types": "./dist/types/languages/*.d.ts",
+        "default": "./dist/esm/languages/*.js"
+      },
+      "require": {
+        "types": "./dist/cjs/languages/*.d.ts",
+        "default": "./dist/cjs/languages/*.js"
+      }
     },
     "./themes": {
-      "types": "./dist/types/themes/index.d.ts",
-      "import": "./dist/esm/themes/index.js",
-      "require": "./dist/cjs/themes/index.js"
+      "import": {
+        "types": "./dist/types/themes/index.d.ts",
+        "default": "./dist/esm/themes/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/themes/index.d.ts",
+        "default": "./dist/cjs/themes/index.js"
+      }
     },
     "./transformers": {
-      "types": "./dist/types/plugins/transformer.d.ts",
-      "import": "./dist/esm/plugins/transformer.js",
-      "require": "./dist/cjs/plugins/transformer.js"
-    }
+      "import": {
+        "types": "./dist/types/plugins/transformer.d.ts",
+        "default": "./dist/esm/plugins/transformer.js"
+      },
+      "require": {
+        "types": "./dist/cjs/plugins/transformer.d.ts",
+        "default": "./dist/cjs/plugins/transformer.js"
+      }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
@@ -73,14 +105,18 @@
     "dev": "vitest",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "build": "npm run build:esm && npm run build:cjs && npm run build:types && npm run build:browser",
+    "test:package": "node scripts/check-package.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.build.json",
+    "lint": "eslint src tests --max-warnings=0",
+    "check": "npm run lint && npm run typecheck && npm run test:coverage",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types && npm run build:browser",
     "build:esm": "tsc -p tsconfig.build.json --outDir dist/esm",
-    "build:cjs": "tsc -p tsconfig.cjs.json --outDir dist/cjs",
+    "build:cjs": "tsc -p tsconfig.cjs.json --outDir dist/cjs && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'})+'\\\\n')\"",
     "build:types": "tsc -p tsconfig.build.json --outDir dist/types --declaration --emitDeclarationOnly",
     "build:browser": "node scripts/build-browser.js",
-    "lint": "eslint src tests",
     "format": "prettier --write .",
-    "prepublishOnly": "npm run lint && npm run test:coverage && npm run build",
+    "prepublishOnly": "npm run check && npm run build && npm run test:package",
     "size": "node scripts/build-browser.js",
     "benchmark": "node scripts/benchmark.js",
     "website:sync": "node scripts/copy-to-website.js",

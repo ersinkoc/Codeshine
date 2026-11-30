@@ -58,13 +58,13 @@ export const markdown = defineLang({
     { pattern: /\[[ xX]\]/, type: 'constant' },
 
     // HTML tags
-    { pattern: /<\/?[\w-]+[^>]*>/, type: 'tag' },
+    { pattern: /<\/?[\w-]+[^<>]*>/, type: 'tag' },
 
     // Autolinks
     { pattern: /<https?:\/\/[^>]+>/, type: 'function' },
 
     // Email autolinks
-    { pattern: /<[^@\s]+@[^>\s]+>/, type: 'function' },
+    { pattern: /<[^@\s<>]+@[^<>\s]+>/, type: 'function' },
 
     // Footnotes
     { pattern: /\[\^[^\]]+\]/, type: 'meta' },

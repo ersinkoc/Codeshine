@@ -6,7 +6,7 @@ import type { StreamOptions, HighlightOptions, TokenizerState } from './types.js
 import type { LanguageDefinition } from '../languages/types.js';
 import { highlight, ensureInitialized } from './highlighter.js';
 import { detectLanguage } from './detector.js';
-import { tokenizeLine, createDefaultState } from './tokenizer.js';
+import { tokenizeLine, createDefaultState, type LanguageResolver } from './tokenizer.js';
 import { getLanguage } from '../languages/index.js';
 
 /**
@@ -87,7 +87,8 @@ export function resolveChunkEnd(
   lines: string[],
   start: number,
   requestedEnd: number,
-  language: LanguageDefinition | undefined
+  language: LanguageDefinition | undefined,
+  resolveLanguage?: LanguageResolver
 ): number {
   if (!language || requestedEnd >= lines.length) {
     return requestedEnd;
@@ -97,7 +98,7 @@ export function resolveChunkEnd(
   let index = start;
 
   while (index < lines.length) {
-    state = tokenizeLine(lines[index] ?? '', index + 1, language, state).state;
+    state = tokenizeLine(lines[index] ?? '', index + 1, language, state, resolveLanguage).state;
     index++;
     if (index >= requestedEnd && !isOpenState(state)) {
       return index;
