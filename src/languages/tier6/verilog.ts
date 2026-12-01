@@ -1,11 +1,11 @@
 /**
  * Verilog/SystemVerilog language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const verilog = defineLang({
   name: 'verilog',
-  aliases: ['v', 'sv', 'systemverilog', 'vhdl'],
+  aliases: [],
   extensions: ['.v', '.sv', '.svh', '.vh'],
   keywords: [
     // Verilog keywords

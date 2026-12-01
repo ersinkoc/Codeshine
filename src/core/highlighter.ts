@@ -11,26 +11,20 @@ import { toRenderOptions } from '../renderers/types.js';
 import { parseLineRanges } from '../utils/range-parser.js';
 import { expandTabs } from '../utils/tabs.js';
 import { createTransformerPipeline } from '../plugins/transformer.js';
-import { getLanguage, registerLanguage as regLang, tier1Languages } from '../languages/index.js';
-import { getTheme, registerTheme as regTheme, githubDark, allThemes } from '../themes/index.js';
+import { getLanguage } from '../languages/index.js';
+import { ensureDefaultLanguages } from '../languages/registry.js';
+import { getTheme, githubDark } from '../themes/index.js';
+import { ensureDefaultThemes } from '../themes/registry.js';
 import type { LanguageDefinition } from '../languages/types.js';
 
-// Register tier1 languages by default
-let initialized = false;
-
+/**
+ * Register the Tier 1 languages and the built-in themes in the global
+ * registries. The registries now do this themselves before their first use;
+ * this stays for callers that want to force it.
+ */
 export function ensureInitialized(): void {
-  if (initialized) return;
-  initialized = true;
-
-  // Register tier 1 languages
-  for (const lang of tier1Languages) {
-    regLang(lang);
-  }
-
-  // Register all themes
-  for (const theme of allThemes) {
-    regTheme(theme);
-  }
+  ensureDefaultLanguages();
+  ensureDefaultThemes();
 }
 
 /**

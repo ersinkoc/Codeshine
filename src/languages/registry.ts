@@ -3,6 +3,7 @@
  */
 
 import type { LanguageDefinition, LanguageRegistry } from './types.js';
+import { tier1Languages } from './tier1/index.js';
 
 /**
  * Create a new language registry
@@ -69,10 +70,54 @@ export function createLanguageRegistry(): LanguageRegistry {
   };
 }
 
+const defaultLanguageRegistry = createLanguageRegistry();
+let defaultLanguagesRegistered = false;
+
 /**
- * Global language registry instance
+ * Register the Tier 1 languages in the global registry, once.
+ *
+ * Runs before the first read or write of the global registry, so lookups made
+ * before any `highlight()` call see the default languages, and a language
+ * registered under a default name replaces the default instead of being
+ * overwritten by it later. Internal.
  */
-export const globalLanguageRegistry = createLanguageRegistry();
+export function ensureDefaultLanguages(): void {
+  if (defaultLanguagesRegistered) return;
+  defaultLanguagesRegistered = true;
+  for (const language of tier1Languages) {
+    defaultLanguageRegistry.register(language);
+  }
+}
+
+/**
+ * Global language registry instance (Tier 1 languages are registered on first use)
+ */
+export const globalLanguageRegistry: LanguageRegistry = {
+  register(language) {
+    ensureDefaultLanguages();
+    defaultLanguageRegistry.register(language);
+  },
+  get(name) {
+    ensureDefaultLanguages();
+    return defaultLanguageRegistry.get(name);
+  },
+  has(name) {
+    ensureDefaultLanguages();
+    return defaultLanguageRegistry.has(name);
+  },
+  getAll() {
+    ensureDefaultLanguages();
+    return defaultLanguageRegistry.getAll();
+  },
+  getNames() {
+    ensureDefaultLanguages();
+    return defaultLanguageRegistry.getNames();
+  },
+  resolve(nameOrAlias) {
+    ensureDefaultLanguages();
+    return defaultLanguageRegistry.resolve(nameOrAlias);
+  },
+};
 
 /**
  * Register a language in the global registry

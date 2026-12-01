@@ -100,7 +100,7 @@ import { scheme } from './scheme.js';
 import { commonlisp } from './commonlisp.js';
 import { protobuf } from './protobuf.js';
 import { coffeescript } from './coffeescript.js';
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 // Create minimal definitions for additional languages
 const createMinimalLang = (name: string, aliases: string[] = [], extensions: string[] = [], comment = '//') =>

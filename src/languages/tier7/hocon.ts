@@ -1,7 +1,7 @@
 /**
  * HOCON (Human-Optimized Config Object Notation) definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const hocon = defineLang({
   name: 'hocon',

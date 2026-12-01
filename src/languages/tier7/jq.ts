@@ -1,7 +1,7 @@
 /**
  * jq (JSON query language) definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const jq = defineLang({
   name: 'jq',

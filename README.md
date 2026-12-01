@@ -42,7 +42,7 @@
 
 - **Zero Dependencies** - No external dependencies, pure TypeScript
 - **150+ Languages** - JavaScript, TypeScript, Python, Rust, Go, Haskell, and many more
-- **14 Themes** - VS Code, Dracula, Nord, One Dark, GitHub, Tokyo Night, and more
+- **15 Themes** - VS Code, Dracula, Nord, One Dark, GitHub, Tokyo Night, and more
 - **Framework Support** - React components and hooks included (`@oxog/codeshine/react`)
 - **Rich Features** - Line numbers, line highlighting, diff view, word highlighting
 - **Streaming** - Progressive rendering for large files
@@ -153,10 +153,13 @@ returned HTML (`v-html` / `{@html}`); the output is escaped by Codeshine.
 ## Themes
 
 ### Dark Themes
-`github-dark` | `dracula` | `one-dark` | `nord` | `tokyo-night` | `monokai` | `vs-dark` | `catppuccin-mocha` | `high-contrast-dark`
+`github-dark` | `vscode-dark` | `monokai` | `dracula` | `one-dark` | `nord` | `tokyo-night` | `catppuccin-mocha`
 
 ### Light Themes
-`github-light` | `one-light` | `solarized-light` | `vs-light` | `catppuccin-latte` | `high-contrast-light`
+`github-light` | `vscode-light` | `one-light` | `catppuccin-latte` | `solarized-light`
+
+### High Contrast
+`high-contrast-dark` | `high-contrast-light`
 
 ```javascript
 import { themes, Codeshine } from '@oxog/codeshine';
@@ -173,12 +176,22 @@ const html = highlight(code, {
 });
 ```
 
+The built-in themes are registered before the first lookup, so `getTheme('dracula')`,
+`getThemeNames()` and `<ThemeProvider theme="dracula">` work before any `highlight()` call.
+
+`defineTheme` and `extendTheme` take any subset of `colors` (including a subset of
+`colors.tokens`); the missing entries come from the defaults or the base theme.
+
+`themes.nightOwl` and `themes.synthwave` are deprecated: Codeshine ships no Night Owl or
+Synthwave theme, and these keys are `tokyoNight` (`tokyo-night`) and `dracula`. Use those
+names directly.
+
 ## Supported Languages
 
 <details>
 <summary><strong>150+ Languages Supported</strong></summary>
 
-`highlight()` registers the Tier 1 languages automatically. Register any other
+The Tier 1 languages are registered automatically. Register any other
 language once before using it:
 
 ```javascript
@@ -204,7 +217,7 @@ Unknown or unregistered language names render as escaped plain text.
 
 **Tier 5 (Extended):** Lua, Dockerfile, Perl, R, Scala, Haskell, Elixir, Clojure, F#, Dart, Zig, Nim, Solidity, GLSL, HLSL, and more
 
-**Tier 6 & 7:** Assembly, VHDL, Verilog, COBOL, Fortran, Ada, Prolog, Erlang, OCaml, and many more specialized languages
+**Tier 6 & 7:** Verilog, SystemVerilog, VHDL, NASM, COBOL, Fortran, Ada, Erlang, OCaml, and many more specialized languages
 
 </details>
 
@@ -284,14 +297,24 @@ const codeshine = new Codeshine({
 
 ## Bundle Size
 
+The CDN files in `dist/browser/` contain every language definition:
+
 | Bundle | Size | Gzip |
 |--------|------|------|
-| ESM | 590 KB | 131 KB |
-| ESM (min) | 374 KB | 107 KB |
-| IIFE | 653 KB | 134 KB |
-| IIFE (min) | 374 KB | 107 KB |
+| ESM | 610 KB | 135 KB |
+| ESM (min) | 381 KB | 109 KB |
+| IIFE | 674 KB | 139 KB |
+| IIFE (min) | 381 KB | 110 KB |
 
-*Note: Bundle includes all 150+ language definitions. Tree-shaking available for selective imports.*
+From npm the package is marked `"sideEffects": false`, so a bundler keeps only what you import.
+Measured with esbuild (`--bundle --minify`):
+
+| Import | Min + gzip |
+|--------|-----------:|
+| `import { highlight }` (Tier 1 languages and all themes) | 14.3 KB |
+| `highlight` + `registerLanguage(python)` | 15.1 KB |
+| `import { detectLanguage }` | 1.6 KB |
+| `highlight` + every language from `allLanguages` | 104.8 KB |
 
 ## Browser Support
 

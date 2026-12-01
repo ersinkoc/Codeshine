@@ -1,7 +1,7 @@
 /**
  * Zsh shell language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const zsh = defineLang({
   name: 'zsh',

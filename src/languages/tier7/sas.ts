@@ -1,7 +1,7 @@
 /**
  * SAS (Statistical Analysis System) language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const sas = defineLang({
   name: 'sas',

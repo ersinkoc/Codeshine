@@ -1,7 +1,7 @@
 /**
  * Liquid template language definition (Shopify/Jekyll)
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const liquid = defineLang({
   name: 'liquid',

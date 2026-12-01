@@ -1,7 +1,7 @@
 /**
  * VHDL hardware description language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const vhdl = defineLang({
   name: 'vhdl',

@@ -2,7 +2,7 @@
  * JSON5 language definition
  */
 
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const json5 = defineLang({
   name: 'json5',

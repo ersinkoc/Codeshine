@@ -1,7 +1,7 @@
 /**
  * Dhall configuration language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const dhall = defineLang({
   name: 'dhall',

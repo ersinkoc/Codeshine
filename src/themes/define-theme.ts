@@ -125,10 +125,23 @@ const defaultLightColors: ThemeColors = {
 };
 
 /**
+ * Colors accepted by `defineTheme` and `extendTheme`: any subset, including a
+ * subset of `tokens`. Missing entries are filled in by a deep merge.
+ */
+type ThemeColorsInput = Partial<Omit<ThemeColors, 'tokens'>> & {
+  tokens?: Partial<TokenColors>;
+};
+
+/**
+ * Theme fields accepted by `defineTheme` and `extendTheme`.
+ */
+type ThemeInput = Omit<Partial<Theme>, 'colors'> & { colors?: ThemeColorsInput };
+
+/**
  * Define a new theme with defaults
  */
 export function defineTheme(
-  definition: Partial<Theme> & { name: string; type: 'light' | 'dark' }
+  definition: ThemeInput & { name: string; type: 'light' | 'dark' }
 ): Theme {
   const defaultColors = definition.type === 'dark' ? defaultDarkColors : defaultLightColors;
 
@@ -166,7 +179,7 @@ export function defineTheme(
  */
 export function extendTheme(
   base: Theme,
-  overrides: Partial<Theme> & { name: string }
+  overrides: ThemeInput & { name: string }
 ): Theme {
   const mergedColors = overrides.colors
     ? (deepMerge(

@@ -9,6 +9,7 @@ import type {
   StringDefinition,
 } from '../languages/types.js';
 import { getLanguage } from '../languages/registry.js';
+import { isLegacyInertPattern } from '../languages/builtin.js';
 import { escapeRegExp } from '../utils/escape.js';
 
 /**
@@ -141,10 +142,11 @@ function toSticky(pattern: RegExp): RegExp {
  * slice-and-match did, so declarations keep their meaning.
  */
 function matchAtStart(text: string, pattern: RegExp): string | null {
-  // `String#match` with a global regex returns no `index`, so a rule declared
-  // with `/g` has never matched here. Several bundled definitions declare
-  // their rules that way; keep them inert rather than change their output.
-  if (pattern.global) return null;
+  // Up to 1.1.0 a rule declared with `/g` never matched here. Many bundled
+  // definitions declare their rules that way; those stay inert so that their
+  // output does not change. Any other `/g` or `/y` rule (a custom language)
+  // is matched like the same rule without the flag: `toSticky` drops both.
+  if (pattern.global && isLegacyInertPattern(pattern)) return null;
   const sticky = toSticky(pattern);
   sticky.lastIndex = 0;
   const match = sticky.exec(text);
@@ -210,7 +212,13 @@ function toRegExp(delimiter: RegExp | string): RegExp {
  * Index of the first match of an end delimiter in `text`, or -1.
  */
 function matchEndDelimiter(text: string, end: RegExp): number {
-  const match = text.match(end);
+  // A custom `/g` or `/y` delimiter is searched without the flag (with `/g`,
+  // `match` reports no index); bundled ones keep their historical behaviour.
+  const pattern =
+    (end.global || end.sticky) && !isLegacyInertPattern(end)
+      ? new RegExp(end.source, end.flags.replace(/[gy]/g, ''))
+      : end;
+  const match = text.match(pattern);
   return match && match.index !== undefined ? match.index : -1;
 }
 

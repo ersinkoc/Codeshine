@@ -62,6 +62,10 @@ const signatures: LanguageSignature[] = [
       { pattern: /\bNone\b/g, weight: 2 },
       { pattern: /\bTrue\b|\bFalse\b/g, weight: 1 },
       { pattern: /^\s*@\w+/g, weight: 2 },
+      // Block headers end with a colon; list comprehensions put `for ... in`
+      // inside brackets (bash never does).
+      { pattern: /^[ \t]*(?:if|elif|else|for|while|def|class|try|except|finally|with)\b[^\n]*:[ \t]*$/gm, weight: 2 },
+      { pattern: /\[\s*[\w.()]+\s+for\s+\w+\s+in\b/g, weight: 3 },
     ],
   },
   {
@@ -191,7 +195,8 @@ const signatures: LanguageSignature[] = [
       { pattern: /\becho\s+/g, weight: 2 },
       { pattern: /\bif\s+\[/g, weight: 3 },
       { pattern: /\bfi\b/g, weight: 3 },
-      { pattern: /\bfor\s+\w+\s+in\b/g, weight: 3 },
+      // A shell `for` loop starts a command; `x for x in xs` (Python) does not.
+      { pattern: /^[ \t]*for\s+\w+\s+in\b/gm, weight: 3 },
       { pattern: /\bdone\b/g, weight: 2 },
       { pattern: /\|\s*\w+/g, weight: 1 },
       { pattern: /\bexport\s+\w+=/g, weight: 3 },

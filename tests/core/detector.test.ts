@@ -156,4 +156,34 @@ describe('detectLanguage', () => {
 
     expect(result.confidence).toBeLessThan(0.5);
   });
+
+  // 1.1.0 labelled the website Playground's Python sample as bash: each
+  // `[x for x in arr ...]` comprehension counted as a shell for-loop.
+  it('detects Python list comprehensions as Python, not bash', () => {
+    const code = `# Python Example
+def quicksort(arr):
+    if len(arr) <= 1:
+        return arr
+    pivot = arr[len(arr) // 2]
+    left = [x for x in arr if x < pivot]
+    middle = [x for x in arr if x == pivot]
+    right = [x for x in arr if x > pivot]
+    return quicksort(left) + middle + quicksort(right)
+
+print(quicksort([3, 6, 8, 10, 1, 2, 1]))`;
+    const result = detectLanguage(code);
+
+    expect(result.language).toBe('python');
+    expect(result.confidence).toBeGreaterThan(0.5);
+  });
+
+  it('still detects shell for-loops without a shebang as bash', () => {
+    const code = `for f in *.log; do
+  echo "$f"
+done
+if [ -n "$HOME" ]; then
+  export PATH=$HOME/bin:$PATH
+fi`;
+    expect(detectLanguage(code).language).toBe('bash');
+  });
 });

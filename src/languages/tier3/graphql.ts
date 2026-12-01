@@ -2,7 +2,7 @@
  * GraphQL language definition
  */
 
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const graphql = defineLang({
   name: 'graphql',

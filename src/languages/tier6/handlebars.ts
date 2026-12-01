@@ -1,7 +1,7 @@
 /**
  * Handlebars template language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const handlebars = defineLang({
   name: 'handlebars',

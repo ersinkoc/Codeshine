@@ -1,7 +1,7 @@
 /**
  * ReScript programming language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const rescript = defineLang({
   name: 'rescript',

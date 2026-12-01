@@ -4,6 +4,9 @@
 
 import type { Theme } from './types.js';
 import type { ThemeRegistry } from './types.js';
+import { darkThemes } from './dark/index.js';
+import { lightThemes } from './light/index.js';
+import { specialThemes } from './special/index.js';
 
 /**
  * Create a new theme registry
@@ -34,10 +37,50 @@ export function createThemeRegistry(): ThemeRegistry {
   };
 }
 
+const defaultThemeRegistry = createThemeRegistry();
+let defaultThemesRegistered = false;
+
 /**
- * Global theme registry instance
+ * Register the built-in themes in the global registry, once.
+ *
+ * Runs before the first read or write of the global registry, so lookups made
+ * before any `highlight()` call (`getTheme('dracula')`, `<ThemeProvider
+ * theme="dracula">`) see the built-in themes, and a theme registered under a
+ * built-in name replaces it instead of being overwritten by it later. Internal.
  */
-export const globalThemeRegistry = createThemeRegistry();
+export function ensureDefaultThemes(): void {
+  if (defaultThemesRegistered) return;
+  defaultThemesRegistered = true;
+  for (const theme of [...darkThemes, ...lightThemes, ...specialThemes]) {
+    defaultThemeRegistry.register(theme);
+  }
+}
+
+/**
+ * Global theme registry instance (built-in themes are registered on first use)
+ */
+export const globalThemeRegistry: ThemeRegistry = {
+  register(theme) {
+    ensureDefaultThemes();
+    defaultThemeRegistry.register(theme);
+  },
+  get(name) {
+    ensureDefaultThemes();
+    return defaultThemeRegistry.get(name);
+  },
+  has(name) {
+    ensureDefaultThemes();
+    return defaultThemeRegistry.has(name);
+  },
+  getAll() {
+    ensureDefaultThemes();
+    return defaultThemeRegistry.getAll();
+  },
+  getNames() {
+    ensureDefaultThemes();
+    return defaultThemeRegistry.getNames();
+  },
+};
 
 /**
  * Register a theme in the global registry

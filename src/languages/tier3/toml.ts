@@ -2,7 +2,7 @@
  * TOML language definition
  */
 
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const toml = defineLang({
   name: 'toml',

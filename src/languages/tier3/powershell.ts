@@ -2,7 +2,7 @@
  * PowerShell language definition
  */
 
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const powershell = defineLang({
   name: 'powershell',

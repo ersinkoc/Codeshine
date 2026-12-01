@@ -1,7 +1,7 @@
 /**
  * UnrealScript language definition (Unreal Engine 3)
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const unrealscript = defineLang({
   name: 'unrealscript',

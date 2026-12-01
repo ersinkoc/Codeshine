@@ -1,7 +1,7 @@
 /**
  * Maxima computer algebra system language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const maxima = defineLang({
   name: 'maxima',

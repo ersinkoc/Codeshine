@@ -1,7 +1,7 @@
 /**
  * Move language definition (Sui/Aptos blockchain)
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const move = defineLang({
   name: 'move',

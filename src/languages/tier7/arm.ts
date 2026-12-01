@@ -1,7 +1,7 @@
 /**
  * ARM Assembly language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const arm = defineLang({
   name: 'arm',

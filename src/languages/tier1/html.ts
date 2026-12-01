@@ -2,16 +2,11 @@
  * HTML language definition
  */
 
-import { defineLang } from '../define-lang.js';
-import { registerLanguage } from '../registry.js';
-import { javascript } from './javascript.js';
-import { css } from './css.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 // The embedded regions below name their language by string, so the tokenizer
-// resolves them through the registry. Registering them here keeps
-// `tokenize(code, html)` working without the highlighter's tier-1 registration.
-registerLanguage(javascript);
-registerLanguage(css);
+// resolves them through the global registry, which registers the Tier 1
+// languages (javascript and css among them) before its first lookup.
 
 export const html = defineLang({
   name: 'html',

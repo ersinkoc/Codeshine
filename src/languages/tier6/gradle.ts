@@ -1,7 +1,7 @@
 /**
  * Gradle build configuration language definition (Groovy DSL)
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const gradle = defineLang({
   name: 'gradle',

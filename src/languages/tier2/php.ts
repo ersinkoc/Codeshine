@@ -2,7 +2,7 @@
  * PHP language definition
  */
 
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const php = defineLang({
   name: 'php',

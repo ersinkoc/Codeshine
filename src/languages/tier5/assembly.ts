@@ -1,7 +1,7 @@
 /**
  * Assembly language definition (x86/x64)
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const assembly = defineLang({
   name: 'assembly',

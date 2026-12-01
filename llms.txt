@@ -17,7 +17,7 @@ Codeshine is a modern, zero-dependency TypeScript-based syntax highlighter libra
 
 - **Zero Dependencies** - Pure TypeScript, no external libraries
 - **45+ Languages** - Organized in 5 tiers from core to extended
-- **14 Themes** - 9 dark, 5 light, including VS Code, GitHub, Dracula, Tokyo Night
+- **15 Themes** - 8 dark, 5 light, 2 high-contrast, including VS Code, GitHub, Dracula, Tokyo Night
 - **Framework Support** - React, Vue 3, and Svelte components included
 - **Advanced Rendering** - Line numbers, line highlighting, focus mode, diff view, word highlighting
 - **Streaming Support** - Progressive rendering for large files
@@ -313,8 +313,9 @@ interface Theme {
 
 ## Bundle Size
 
-- ESM: ~31 KB (gzipped)
-- IIFE: ~25 KB (gzipped)
+- `import { highlight }` through a bundler (`"sideEffects": false`): ~14 KB min+gzip (Tier 1 languages, all themes)
+- `highlight` + every language: ~105 KB min+gzip
+- CDN files (`dist/browser`, every language): ~109 KB min+gzip
 
 ## Comparison
 
@@ -324,7 +325,6 @@ interface Theme {
 | Framework Components | Yes | No | No | No |
 | TypeScript Native | Yes | No | No | Yes |
 | Streaming Support | Yes | No | No | No |
-| Bundle Size | 25KB | 30KB | 35KB | 200KB |
 | Diff View | Yes | No | No | No |
 | Auto Detection | Yes | No | Yes | No |
 

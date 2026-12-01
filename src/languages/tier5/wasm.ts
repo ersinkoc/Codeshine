@@ -1,7 +1,7 @@
 /**
  * WebAssembly Text Format (WAT) language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const wasm = defineLang({
   name: 'wasm',

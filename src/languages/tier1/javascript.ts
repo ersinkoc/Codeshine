@@ -2,7 +2,7 @@
  * JavaScript language definition
  */
 
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const javascript = defineLang({
   name: 'javascript',

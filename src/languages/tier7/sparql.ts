@@ -1,7 +1,7 @@
 /**
  * SPARQL query language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const sparql = defineLang({
   name: 'sparql',

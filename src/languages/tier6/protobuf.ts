@@ -1,7 +1,7 @@
 /**
  * Protocol Buffers (protobuf) language definition
  */
-import { defineLang } from '../define-lang.js';
+import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 export const protobuf = defineLang({
   name: 'protobuf',
