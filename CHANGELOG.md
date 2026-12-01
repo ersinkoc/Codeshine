@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.1] - 2026-12-01
+
+### Fixed
+- Custom languages: pattern rules declared with the `/g` (or `/y`) flag now match. `defineLang` with `/\b(if|else)\b/g` used to tokenize every word as a variable; the flags are now ignored when a rule is matched. The `/g` rules inside the bundled definitions keep their 1.1.0 behaviour, so the output of the built-in languages is unchanged.
+- `hasLanguage`, `getLanguage`, `getLanguageNames`, `getTheme`, `hasTheme` and `getThemeNames` see the Tier 1 languages and the built-in themes before the first `highlight()` call; on a fresh import `getTheme('dracula')` was `undefined` and `<ThemeProvider theme="dracula">` rendered github-dark. A language or theme registered under a built-in name before the first `highlight()` call is no longer overwritten by the built-in one.
+- Ambiguous language aliases: `v` is V (`vlang`), not Verilog; `sv` is SystemVerilog; `re` is ReasonML (no longer also claimed by `regex`, which keeps `regexp`); Verilog no longer claims `vhdl` and `systemverilog`, which are languages of their own. No alias belongs to two bundled languages, and a language's own name wins over another language's alias in any registration order (`zsh` resolves to bash only until the zsh definition is registered).
+- `defineTheme` and `extendTheme` accept partial `colors` (and partial `colors.tokens`) in their types, matching the deep merge they already did at runtime.
+- `detectLanguage` no longer labels Python with list comprehensions (`[x for x in arr if ...]`) as bash.
+- Tree-shaking: the package is marked `"sideEffects": false` and the combined `allLanguages`/`allThemes` arrays are built with a pure call, so a bundler drops what is not imported. `import { highlight }` measures 14.3 KB min+gzip with esbuild (104.8 KB before; still about 105 KB when you register every language).
+
+### Deprecated
+- `themes.nightOwl` and `themes.synthwave`: Codeshine ships no Night Owl or Synthwave theme; these keys are `tokyoNight` and `dracula`. They keep working; use `themes.tokyoNight` / `themes.dracula`.
+
+### Changed
+- README: 15 themes (not 14), theme names `vscode-dark`/`vscode-light` (not `vs-dark`/`vs-light`), Prolog removed from the language list (it is not shipped), measured bundle sizes.
+
 ## [1.1.0] - 2026-11-30
 
 ### Security
@@ -150,10 +166,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - VS Code extension
 - More themes
 
+[1.1.1]: https://github.com/ersinkoc/Codeshine/releases/tag/v1.1.1
 [1.1.0]: https://github.com/ersinkoc/Codeshine/releases/tag/v1.1.0
 [1.0.4]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.4
 [1.0.3]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.3
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.1.1...HEAD

@@ -86,7 +86,10 @@ highlight(code, { language: 'rust' });`}
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Language Aliases</h2>
         <p className="text-muted-foreground">
-          Many languages have aliases for convenience:
+          Many languages have aliases for convenience. No alias belongs to two languages, and a
+          language&apos;s own name always wins over another language&apos;s alias:{' '}
+          <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">zsh</code> resolves to
+          bash only until the zsh definition is registered.
         </p>
         <CodeBlock
           code={`import { highlight } from '@oxog/codeshine';
@@ -138,7 +141,7 @@ const html = highlight(code, { autoDetect: true });`}
         <CodeBlock
           code={`import { defineLang, registerLanguage, highlight } from '@oxog/codeshine';
 
-// Patterns are plain regular expressions: no /g flag
+// Patterns are regular expressions (a /g or /y flag makes no difference)
 const myLang = defineLang({
   name: 'my-lang',
   aliases: ['ml'],
@@ -165,16 +168,14 @@ highlight(code, { language: 'my-lang' });`}
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Get Language Info</h2>
         <CodeBlock
-          code={`import { getLanguage, getLanguageNames, hasLanguage, highlight } from '@oxog/codeshine';
+          code={`import { getLanguage, getLanguageNames, hasLanguage } from '@oxog/codeshine';
 
-// These read the registry: Tier 1 languages are in it after the first
-// highlight() call, every other language after registerLanguage()
-highlight('', { language: 'typescript' });
-
+// These read the registry: the Tier 1 languages are in it from the start,
+// every other language after registerLanguage()
 const supported = hasLanguage('typescript'); // true
 const lang = getLanguage('ts');              // the typescript definition
 const names = getLanguageNames();
-// ['javascript', 'css', 'typescript', 'jsx', 'tsx', 'html', 'json', 'markdown']`}
+// ['javascript', 'typescript', 'jsx', 'tsx', 'html', 'css', 'json', 'markdown']`}
           language="javascript"
         />
       </section>

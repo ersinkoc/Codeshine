@@ -127,19 +127,16 @@ const theme = themes.dracula;`}
         <CodeBlock
           code={`import { defineTheme, extendTheme, registerTheme, highlight, dracula } from '@oxog/codeshine';
 
-// Create from scratch
-// colors is a complete ThemeColors object: spread a built-in theme's
-// colors and override what you need
+// Create from scratch: give any subset of colors (and of colors.tokens);
+// the rest comes from the default dark or light palette
 const myTheme = defineTheme({
   name: 'my-theme',
   type: 'dark',
   colors: {
-    ...dracula.colors,
     background: '#1a1b26',
     foreground: '#c0caf5',
     lineNumber: '#565f89',
     tokens: {
-      ...dracula.colors.tokens,
       keyword: '#bb9af7',
       string: '#9ece6a',
       number: '#ff9e64',
@@ -147,10 +144,10 @@ const myTheme = defineTheme({
   },
 });
 
-// Extend existing theme
+// Extend existing theme: the rest comes from dracula
 const myDracula = extendTheme(dracula, {
   name: 'my-dracula',
-  colors: { ...dracula.colors, background: '#1e1e2e' },
+  colors: { background: '#1e1e2e' },
 });
 
 // Register it to use the theme by name

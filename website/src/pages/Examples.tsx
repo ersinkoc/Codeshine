@@ -144,7 +144,7 @@ greet("World")
 
 const detection = detectLanguage(unknownCode);
 console.log(detection);
-// { language: 'python', confidence: 0.8333333333333334 }
+// { language: 'python', confidence: 0.875 }
 
 const html = highlight(unknownCode, {
   language: detection.language,
@@ -158,7 +158,7 @@ const html = highlight(unknownCode, {
     description: 'Define and register your own language.',
     code: `import { defineLang, registerLanguage, highlight } from '@oxog/codeshine';
 
-// Define a custom DSL (patterns without the /g flag)
+// Define a custom DSL
 const myDSL = defineLang({
   name: 'my-dsl',
   aliases: ['dsl'],

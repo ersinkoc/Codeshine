@@ -4,7 +4,7 @@ const CORE_FUNCTIONS = [
   {
     name: 'highlight',
     signature: 'highlight(code: string, options?: HighlightOptions): string',
-    description: 'Highlights code and returns an HTML string. Tier 1 languages and all built-in themes are registered on the first call.',
+    description: 'Highlights code and returns an HTML string. Tier 1 languages and all built-in themes are registered automatically.',
     example: `import { highlight } from '@oxog/codeshine';
 
 const html = highlight(\`const x = 42;\`, {
@@ -134,7 +134,7 @@ function Snippet({ code }: { code: string }) {
   {
     name: 'ThemeProvider / useTheme',
     signature: '<ThemeProvider theme={string | Theme}>',
-    description: 'Provides a theme to its children; useTheme() returns { theme, setTheme, themes, cssVars }. Pass Theme objects: theme names resolve only after the first highlight() call has registered the built-in themes. useCopy() is also exported.',
+    description: 'Provides a theme to its children; useTheme() returns { theme, setTheme, themes, cssVars }. Accepts a theme name (\'dracula\') or a Theme object. useCopy() is also exported.',
     example: `import { allThemes, githubDark } from '@oxog/codeshine';
 import { ThemeProvider, useTheme } from '@oxog/codeshine/react';
 
@@ -167,7 +167,7 @@ export function ApiOverview() {
       <div>
         <h1 className="text-4xl font-bold mb-4">API Reference</h1>
         <p className="text-lg text-muted-foreground">
-          The main exports of @oxog/codeshine 1.1.0 and @oxog/codeshine/react.
+          The main exports of @oxog/codeshine 1.1.1 and @oxog/codeshine/react.
         </p>
       </div>
 

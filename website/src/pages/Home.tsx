@@ -26,7 +26,7 @@ const html = highlight(code, {
 });`;
 
 const STATS = [
-  { value: '106 KB', label: 'MIN + GZIP', description: 'highlight() with all 150 languages', icon: Package, color: 'from-violet-500 to-purple-500' },
+  { value: '14 KB', label: 'MIN + GZIP', description: 'highlight() with 8 languages; 105 KB with all 150', icon: Package, color: 'from-violet-500 to-purple-500' },
   { value: '0', label: 'DEPENDENCIES', description: 'Zero runtime deps', icon: Sparkles, color: 'from-pink-500 to-rose-500' },
   { value: '100%', label: 'TYPESCRIPT', description: 'Full type safety', icon: Code, color: 'from-cyan-500 to-blue-500' },
   { value: 'React+', label: 'FRAMEWORKS', description: 'Components, or plain HTML', icon: Layers, color: 'from-emerald-500 to-green-500' },
