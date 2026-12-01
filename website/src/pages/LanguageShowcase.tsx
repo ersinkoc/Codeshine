@@ -1,6 +1,7 @@
 import { useState, useMemo, ChangeEvent } from 'react';
 import { CodeBlock } from '@/components/code/CodeBlock';
 import { Search, Filter, ChevronDown, ChevronRight } from 'lucide-react';
+import { allLanguages } from '@oxog/codeshine';
 
 // All language examples organized by tier
 const LANGUAGE_EXAMPLES: Record<string, { tier: number; category: string; code: string }> = {
@@ -956,7 +957,7 @@ export function LanguageShowcase() {
         <div>
           <h1 className="text-4xl font-bold mb-4">Language Showcase</h1>
           <p className="text-lg text-muted-foreground">
-            Explore syntax highlighting for all {Object.keys(LANGUAGE_EXAMPLES).length}+ supported languages.
+            Syntax highlighting samples for {Object.keys(LANGUAGE_EXAMPLES).length} of the {allLanguages.length} supported languages.
           </p>
         </div>
 

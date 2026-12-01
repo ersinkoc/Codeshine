@@ -13,8 +13,8 @@ export function Introduction() {
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">What is Codeshine?</h2>
         <p className="text-muted-foreground">
-          Codeshine is a fast, lightweight syntax highlighting library that works in any JavaScript environment.
-          It supports 135+ programming languages, 14 beautiful themes, and provides first-class React integration.
+          Codeshine is a syntax highlighting library that turns code into themed HTML in any JavaScript environment.
+          It ships 150 language definitions and 15 themes, and includes React components and hooks.
         </p>
       </section>
 
@@ -22,13 +22,13 @@ export function Introduction() {
         <h2 className="text-2xl font-semibold">Key Features</h2>
         <ul className="list-disc list-inside space-y-2 text-muted-foreground">
           <li><strong>Zero Dependencies</strong> - No external runtime dependencies</li>
-          <li><strong>135+ Languages</strong> - JavaScript, TypeScript, Python, Rust, Go, and more</li>
-          <li><strong>14 Themes</strong> - GitHub, Dracula, Nord, One Dark, Tokyo Night, etc.</li>
+          <li><strong>150 Languages</strong> - JavaScript, TypeScript, Python, Rust, Go, and more (8 registered by default, the rest on demand)</li>
+          <li><strong>15 Themes</strong> - GitHub, Dracula, Nord, One Dark, Tokyo Night, etc.</li>
           <li><strong>React Ready</strong> - First-class React components and hooks</li>
           <li><strong>TypeScript Native</strong> - Full type safety with strict mode</li>
           <li><strong>Streaming</strong> - Progressive rendering for large files</li>
           <li><strong>Line Features</strong> - Numbers, highlighting, diff view</li>
-          <li><strong>Customizable</strong> - Create custom themes and plugins</li>
+          <li><strong>Customizable</strong> - Custom themes, languages, transformers and plugins</li>
         </ul>
       </section>
 
@@ -47,7 +47,8 @@ function greet(name) {
   lineNumbers: true
 });
 
-document.getElementById('code').innerHTML = html;`}
+const target = document.getElementById('code');
+if (target) target.innerHTML = html;`}
           language="javascript"
           title="example.js"
         />

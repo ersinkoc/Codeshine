@@ -1,35 +1,26 @@
 import { CodeBlock } from '@/components/code/CodeBlock';
+import {
+  tier1Languages,
+  tier2Languages,
+  tier3Languages,
+  tier4Languages,
+  tier5Languages,
+  tier6Languages,
+  tier7Languages,
+} from '@oxog/codeshine/languages';
 
+// Read from the package itself, so this page lists exactly the languages @oxog/codeshine ships.
 const LANGUAGE_TIERS = [
-  {
-    name: 'Tier 1 (Core)',
-    languages: ['JavaScript', 'TypeScript', 'JSX', 'TSX', 'HTML', 'CSS', 'JSON', 'Markdown'],
-  },
-  {
-    name: 'Tier 2 (Popular)',
-    languages: ['Python', 'Java', 'C', 'C++', 'C#', 'Go', 'Rust', 'Ruby', 'PHP', 'Swift', 'Kotlin'],
-  },
-  {
-    name: 'Tier 3 (Web/Config)',
-    languages: ['Bash', 'GraphQL', 'PowerShell', 'SQL', 'TOML', 'XML', 'YAML'],
-  },
-  {
-    name: 'Tier 4 (Data)',
-    languages: ['CSV', 'Diff', 'JSON5', 'Regex'],
-  },
-  {
-    name: 'Tier 5 (Extended)',
-    languages: ['Lua', 'Dockerfile', 'Perl', 'R', 'Scala', 'Haskell', 'Elixir', 'Clojure', 'F#', 'Dart', 'Objective-C', 'Assembly', 'WebAssembly', 'Nginx', 'Prisma', 'Solidity', 'LaTeX', 'GLSL', 'HLSL', 'Zig', 'Nim', 'V', 'Odin'],
-  },
-  {
-    name: 'Tier 6 (Additional)',
-    languages: ['SCSS', 'Less', 'Vue', 'Svelte', 'Handlebars', 'EJS', 'Pug', 'Twig', 'Liquid', 'Makefile', 'Terraform', 'CMake', 'Gradle', 'Ansible', 'Docker', 'Groovy', 'OCaml', 'Erlang', 'Elm', 'PureScript', 'ReasonML', 'ReScript', 'Julia', 'MATLAB', 'Fortran', 'COBOL', 'Ada', 'Pascal', 'D', 'Crystal', 'Verilog', 'Scheme', 'Common Lisp', 'Protobuf', 'CoffeeScript'],
-  },
-  {
-    name: 'Tier 7 (Specialized)',
-    languages: ['Fish', 'Zsh', 'Tcsh', 'Ksh', 'Tcl', 'AWK', 'Sed', 'MongoDB', 'Redis', 'Cassandra CQL', 'SPARQL', 'HiveQL', 'XPath', 'XQuery', 'jq', 'VHDL', 'SystemVerilog', 'ARM Assembly', 'MIPS Assembly', 'NASM', 'GDScript', 'UnrealScript', 'AngelScript', 'Stylus', 'Sass', 'PostCSS', 'Jsonnet', 'HCL', 'CUE', 'Dhall', 'HOCON', 'SAS', 'Stata', 'Maxima', 'BASIC', 'FoxPro', 'Clipper', 'Brainfuck', 'Befunge', 'Whitespace', 'AppleScript', 'AutoHotkey', 'AutoIt'],
-  },
+  { name: 'Tier 1 (Core, registered automatically)', languages: tier1Languages },
+  { name: 'Tier 2 (Popular)', languages: tier2Languages },
+  { name: 'Tier 3 (Web/Config)', languages: tier3Languages },
+  { name: 'Tier 4 (Data)', languages: tier4Languages },
+  { name: 'Tier 5 (Extended)', languages: tier5Languages },
+  { name: 'Tier 6 (Additional)', languages: tier6Languages },
+  { name: 'Tier 7 (Specialized)', languages: tier7Languages },
 ];
+
+const TOTAL_LANGUAGES = LANGUAGE_TIERS.reduce((sum, tier) => sum + tier.languages.length, 0);
 
 export function Languages() {
   return (
@@ -37,19 +28,27 @@ export function Languages() {
       <div>
         <h1 className="text-4xl font-bold mb-4">Languages</h1>
         <p className="text-lg text-muted-foreground">
-          Codeshine supports 135+ programming languages out of the box.
+          Codeshine ships {TOTAL_LANGUAGES} language definitions. The 8 Tier 1 languages are registered
+          automatically; register any other language once before you use it.
         </p>
       </div>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Specifying Language</h2>
         <p className="text-muted-foreground">
-          Use the <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">language</code> option:
+          Use the <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">language</code> option.
+          An unknown or unregistered name renders as escaped plain text.
         </p>
         <CodeBlock
-          code={`import { highlight } from '@oxog/codeshine';
+          code={`import { highlight, registerLanguage } from '@oxog/codeshine';
+import { python, rust } from '@oxog/codeshine/languages';
 
+// Tier 1 languages work right away
 highlight(code, { language: 'typescript' });
+
+// Every other language is registered once first
+registerLanguage(python);
+registerLanguage(rust);
 highlight(code, { language: 'python' });
 highlight(code, { language: 'rust' });`}
           language="javascript"
@@ -58,16 +57,25 @@ highlight(code, { language: 'rust' });`}
 
       <section className="space-y-6">
         <h2 className="text-2xl font-semibold">Supported Languages</h2>
+        <p className="text-muted-foreground">
+          The names below are the values to pass as <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">language</code>{' '}
+          (hover one to see its aliases). Each tier is exported as an array from{' '}
+          <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">@oxog/codeshine/languages</code>, together
+          with <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">allLanguages</code>.
+        </p>
         {LANGUAGE_TIERS.map((tier) => (
           <div key={tier.name} className="space-y-2">
-            <h3 className="text-lg font-medium">{tier.name}</h3>
+            <h3 className="text-lg font-medium">
+              {tier.name} <span className="text-sm text-muted-foreground">({tier.languages.length})</span>
+            </h3>
             <div className="flex flex-wrap gap-2">
               {tier.languages.map((lang) => (
                 <span
-                  key={lang}
+                  key={lang.name}
+                  title={lang.aliases?.length ? `Aliases: ${lang.aliases.join(', ')}` : undefined}
                   className="px-2.5 py-1 rounded-md bg-muted text-sm font-mono"
                 >
-                  {lang}
+                  {lang.name}
                 </span>
               ))}
             </div>
@@ -81,13 +89,16 @@ highlight(code, { language: 'rust' });`}
           Many languages have aliases for convenience:
         </p>
         <CodeBlock
-          code={`// These are equivalent
+          code={`import { highlight } from '@oxog/codeshine';
+
+// These are equivalent
 highlight(code, { language: 'javascript' });
 highlight(code, { language: 'js' });
 
 highlight(code, { language: 'typescript' });
 highlight(code, { language: 'ts' });
 
+// (after registerLanguage(python))
 highlight(code, { language: 'python' });
 highlight(code, { language: 'py' });`}
           language="javascript"
@@ -112,7 +123,8 @@ const result = detectLanguage(code);
 console.log(result);
 // { language: 'python', confidence: 0.95 }
 
-// Or use autoDetect
+// Or use autoDetect (the detected language must be registered,
+// otherwise the code renders as plain text)
 const html = highlight(code, { autoDetect: true });`}
           language="javascript"
         />
@@ -124,15 +136,16 @@ const html = highlight(code, { autoDetect: true });`}
           Register your own language definitions:
         </p>
         <CodeBlock
-          code={`import { defineLang, registerLanguage } from '@oxog/codeshine';
+          code={`import { defineLang, registerLanguage, highlight } from '@oxog/codeshine';
 
+// Patterns are plain regular expressions: no /g flag
 const myLang = defineLang({
   name: 'my-lang',
   aliases: ['ml'],
   patterns: [
-    { pattern: /\\b(if|else|while|for)\\b/g, type: 'keyword' },
-    { pattern: /"[^"]*"/g, type: 'string' },
-    { pattern: /\\b\\d+\\b/g, type: 'number' },
+    { pattern: /\\b(if|else|while|for)\\b/, type: 'keyword' },
+    { pattern: /"[^"]*"/, type: 'string' },
+    { pattern: /\\b\\d+\\b/, type: 'number' },
   ],
   comments: {
     line: '//',
@@ -152,17 +165,16 @@ highlight(code, { language: 'my-lang' });`}
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Get Language Info</h2>
         <CodeBlock
-          code={`import { getLanguage, getLanguageNames, hasLanguage } from '@oxog/codeshine';
+          code={`import { getLanguage, getLanguageNames, hasLanguage, highlight } from '@oxog/codeshine';
 
-// Check if language is supported
+// These read the registry: Tier 1 languages are in it after the first
+// highlight() call, every other language after registerLanguage()
+highlight('', { language: 'typescript' });
+
 const supported = hasLanguage('typescript'); // true
-
-// Get language definition
-const lang = getLanguage('typescript');
-
-// Get all language names
+const lang = getLanguage('ts');              // the typescript definition
 const names = getLanguageNames();
-// ['javascript', 'typescript', 'python', ...]`}
+// ['javascript', 'css', 'typescript', 'jsx', 'tsx', 'html', 'json', 'markdown']`}
           language="javascript"
         />
       </section>

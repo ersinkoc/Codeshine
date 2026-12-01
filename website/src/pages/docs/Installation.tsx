@@ -63,7 +63,7 @@ export function Installation() {
         <h2 className="text-2xl font-semibold">Requirements</h2>
         <ul className="list-disc list-inside space-y-2 text-muted-foreground">
           <li>Node.js 18.0.0 or higher (for Node.js usage)</li>
-          <li>Modern browser with ES2020 support (for browser usage)</li>
+          <li>ES2022 for the npm build (bundlers can transpile it); the CDN bundles target ES2020 (Chrome/Edge/Firefox 80+, Safari 14+)</li>
           <li>React 17+ (for React components)</li>
         </ul>
       </section>

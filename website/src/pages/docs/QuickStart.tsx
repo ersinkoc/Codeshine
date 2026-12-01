@@ -26,7 +26,8 @@ const html = highlight(code, {
   language: 'javascript',
 });
 
-document.getElementById('code').innerHTML = html;`}
+const target = document.getElementById('code');
+if (target) target.innerHTML = html;`}
           language="javascript"
           title="basic.js"
         />
@@ -38,7 +39,9 @@ document.getElementById('code').innerHTML = html;`}
           Customize the output with various options:
         </p>
         <CodeBlock
-          code={`const html = highlight(code, {
+          code={`import { highlight } from '@oxog/codeshine';
+
+const html = highlight(code, {
   language: 'typescript',
   theme: 'github-dark',
   lineNumbers: true,
@@ -47,14 +50,15 @@ document.getElementById('code').innerHTML = html;`}
   showLanguageBadge: true,
 });`}
           language="javascript"
-          highlightLines={[3, 4, 5, 6, 7]}
+          highlightLines={[5, 6, 7, 8, 9]}
         />
       </section>
 
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Async Highlighting</h2>
         <p className="text-muted-foreground">
-          For non-blocking highlighting of large files:
+          Promise-based variant with the same options (it runs on the calling thread; for very large files see
+          the streaming API):
         </p>
         <CodeBlock
           code={`import { highlightAsync } from '@oxog/codeshine';
@@ -122,7 +126,8 @@ function App() {
           Let Codeshine automatically detect the language:
         </p>
         <CodeBlock
-          code={`import { highlight, detectLanguage } from '@oxog/codeshine';
+          code={`import { highlight, detectLanguage, registerLanguage } from '@oxog/codeshine';
+import { python } from '@oxog/codeshine/languages';
 
 const code = \`
 def hello():
@@ -133,7 +138,9 @@ def hello():
 const result = detectLanguage(code);
 console.log(result); // { language: 'python', confidence: 0.95 }
 
-// Or use autoDetect option
+// Or use the autoDetect option. Only Tier 1 languages are registered by
+// default, so register the languages you expect first
+registerLanguage(python);
 const html = highlight(code, { autoDetect: true });`}
           language="javascript"
         />

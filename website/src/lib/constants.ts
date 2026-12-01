@@ -2,7 +2,7 @@ export const PACKAGE_NAME = '@oxog/codeshine';
 export const PACKAGE_SHORT_NAME = 'codeshine';
 export const GITHUB_REPO = 'ersinkoc/codeshine';
 export const NPM_PACKAGE = '@oxog/codeshine';
-export const VERSION = '1.0.3';
+export const VERSION = '1.1.0';
 export const DESCRIPTION = 'The ultimate syntax highlighter - beautiful code, zero compromises';
 export const DOMAIN = 'codeshine.oxog.dev';
 
@@ -13,12 +13,12 @@ export const FEATURES = [
     icon: 'Package',
   },
   {
-    title: '135+ Languages',
+    title: '150 Languages',
     description: 'JavaScript, TypeScript, Python, Rust, Go, and many more.',
     icon: 'Code',
   },
   {
-    title: '14 Themes',
+    title: '15 Themes',
     description: 'GitHub, Dracula, Nord, One Dark, Tokyo Night, etc.',
     icon: 'Palette',
   },

@@ -26,16 +26,16 @@ const html = highlight(code, {
 });`;
 
 const STATS = [
-  { value: '~25KB', label: 'GZIPPED', description: 'Tiny bundle size', icon: Package, color: 'from-violet-500 to-purple-500' },
+  { value: '106 KB', label: 'MIN + GZIP', description: 'highlight() with all 150 languages', icon: Package, color: 'from-violet-500 to-purple-500' },
   { value: '0', label: 'DEPENDENCIES', description: 'Zero runtime deps', icon: Sparkles, color: 'from-pink-500 to-rose-500' },
   { value: '100%', label: 'TYPESCRIPT', description: 'Full type safety', icon: Code, color: 'from-cyan-500 to-blue-500' },
-  { value: 'React+', label: 'FRAMEWORKS', description: 'Vue, Svelte, Vanilla', icon: Layers, color: 'from-emerald-500 to-green-500' },
+  { value: 'React+', label: 'FRAMEWORKS', description: 'Components, or plain HTML', icon: Layers, color: 'from-emerald-500 to-green-500' },
 ];
 
 const FEATURES = [
   {
     title: 'Zero Dependencies',
-    description: 'No runtime dependencies means smaller bundle size and faster load times.',
+    description: 'No runtime dependencies: installing the package installs nothing else.',
     icon: Sparkles,
     color: 'from-violet-500 to-purple-500',
   },
@@ -46,21 +46,21 @@ const FEATURES = [
     color: 'from-cyan-500 to-blue-500',
   },
   {
-    title: '14 Beautiful Themes',
+    title: '15 Built-in Themes',
     description: 'GitHub, Dracula, Nord, Tokyo Night, and more built-in themes.',
     icon: Palette,
     color: 'from-pink-500 to-rose-500',
   },
   {
-    title: '135+ Languages',
-    description: 'JavaScript, TypeScript, Python, Rust, Go, and many more supported.',
+    title: '150 Languages',
+    description: 'JavaScript, TypeScript, Python, Rust, Go and many more; register the ones you need.',
     icon: FileCode,
     color: 'from-amber-500 to-orange-500',
     isNew: true,
   },
   {
     title: 'Streaming Support',
-    description: 'Real-time syntax highlighting for streaming content and large files.',
+    description: 'Highlight large files chunk by chunk with an async generator.',
     icon: Zap,
     color: 'from-emerald-500 to-green-500',
     isNew: true,
@@ -127,9 +127,9 @@ export function Home() {
 
             {/* Description */}
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
-              Lightweight, framework-agnostic syntax highlighting with{' '}
+              Framework-agnostic syntax highlighting with{' '}
               <span className="text-foreground font-medium">beautiful themes</span>.
-              Works with React, Vue, Svelte, or vanilla JavaScript.
+              React components included; the HTML output works with Vue, Svelte or vanilla JavaScript.
             </p>
 
             {/* CTA Buttons */}
@@ -192,7 +192,7 @@ export function Home() {
                   </div>
                 ))}
               </div>
-              <span className="text-sm text-muted-foreground">Works with React, Vue, Svelte & Vanilla JS</span>
+              <span className="text-sm text-muted-foreground">React components; HTML output for Vue, Svelte & vanilla JS</span>
             </div>
           </div>
         </div>

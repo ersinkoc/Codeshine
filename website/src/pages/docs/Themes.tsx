@@ -1,25 +1,10 @@
 import { CodeBlock } from '@/components/code/CodeBlock';
+import { allThemes, darkThemes, lightThemes, specialThemes } from '@oxog/codeshine';
 
-const DARK_THEMES = [
-  'github-dark',
-  'dracula',
-  'monokai',
-  'nord',
-  'one-dark',
-  'vscode-dark',
-  'tokyo-night',
-  'catppuccin-mocha',
-];
-
-const LIGHT_THEMES = [
-  'github-light',
-  'one-light',
-  'solarized-light',
-  'vscode-light',
-  'catppuccin-latte',
-];
-
-const SPECIAL_THEMES = ['high-contrast-dark', 'high-contrast-light'];
+// Read from the package itself, so this page lists exactly the themes @oxog/codeshine ships.
+const DARK_THEMES = darkThemes.map((theme) => theme.name);
+const LIGHT_THEMES = lightThemes.map((theme) => theme.name);
+const SPECIAL_THEMES = specialThemes.map((theme) => theme.name);
 
 export function Themes() {
   return (
@@ -27,7 +12,7 @@ export function Themes() {
       <div>
         <h1 className="text-4xl font-bold mb-4">Themes</h1>
         <p className="text-lg text-muted-foreground">
-          Codeshine comes with 14 beautiful built-in themes.
+          Codeshine ships {allThemes.length} built-in themes, registered automatically.
         </p>
       </div>
 
@@ -37,7 +22,7 @@ export function Themes() {
           You can use themes by name string or by importing the theme object:
         </p>
         <CodeBlock
-          code={`import { highlight, githubDark, monokai } from '@oxog/codeshine';
+          code={`import { highlight, monokai } from '@oxog/codeshine';
 
 // Use theme by name
 const html1 = highlight(code, { theme: 'github-dark' });
@@ -118,7 +103,13 @@ const html2 = highlight(code, { theme: monokai });`}
   highContrastDark,
   highContrastLight,
 
-  // Themes object with all themes
+  // All of the above as arrays
+  allThemes,
+  darkThemes,
+  lightThemes,
+  specialThemes,
+
+  // Themes keyed by camelCase name
   themes,
 } from '@oxog/codeshine';
 
@@ -134,22 +125,24 @@ const theme = themes.dracula;`}
           Create your own themes using <code className="px-1.5 py-0.5 rounded bg-muted font-mono text-sm">defineTheme</code>:
         </p>
         <CodeBlock
-          code={`import { defineTheme, extendTheme, dracula } from '@oxog/codeshine';
+          code={`import { defineTheme, extendTheme, registerTheme, highlight, dracula } from '@oxog/codeshine';
 
 // Create from scratch
+// colors is a complete ThemeColors object: spread a built-in theme's
+// colors and override what you need
 const myTheme = defineTheme({
   name: 'my-theme',
   type: 'dark',
   colors: {
+    ...dracula.colors,
     background: '#1a1b26',
     foreground: '#c0caf5',
     lineNumber: '#565f89',
-    // ... other colors
     tokens: {
+      ...dracula.colors.tokens,
       keyword: '#bb9af7',
       string: '#9ece6a',
       number: '#ff9e64',
-      // ... other token colors
     },
   },
 });
@@ -157,10 +150,12 @@ const myTheme = defineTheme({
 // Extend existing theme
 const myDracula = extendTheme(dracula, {
   name: 'my-dracula',
-  colors: {
-    background: '#1e1e2e',
-  },
-});`}
+  colors: { ...dracula.colors, background: '#1e1e2e' },
+});
+
+// Register it to use the theme by name
+registerTheme(myDracula);
+highlight(code, { theme: 'my-dracula' });`}
           language="typescript"
           title="custom-theme.ts"
         />

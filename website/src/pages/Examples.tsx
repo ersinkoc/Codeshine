@@ -5,7 +5,7 @@ const EXAMPLES = [
   {
     id: 'basic',
     title: 'Basic Highlighting',
-    description: 'Simple syntax highlighting with language detection.',
+    description: 'Highlight a string of code and insert the returned HTML.',
     code: `import { highlight } from '@oxog/codeshine';
 
 const code = \`function greet(name) {
@@ -14,10 +14,11 @@ const code = \`function greet(name) {
 
 const html = highlight(code, {
   language: 'javascript',
-  showLineNumbers: true,
+  lineNumbers: true,
 });
 
-document.getElementById('output').innerHTML = html;`,
+const output = document.getElementById('output');
+if (output) output.innerHTML = html;`,
     language: 'javascript',
   },
   {
@@ -29,7 +30,7 @@ document.getElementById('output').innerHTML = html;`,
 // Available themes
 const darkThemes = [
   themes.githubDark,
-  themes.draculaDark,
+  themes.dracula,
   themes.oneDark,
   themes.tokyoNight,
 ];
@@ -42,7 +43,7 @@ const lightThemes = [
 // Apply a theme
 const html = highlight(code, {
   language: 'typescript',
-  theme: themes.draculaDark,
+  theme: themes.dracula,
 });`,
     language: 'typescript',
   },
@@ -61,7 +62,7 @@ console.log(fibonacci(10));\`;
 
 const html = highlight(code, {
   language: 'javascript',
-  showLineNumbers: true,
+  lineNumbers: true,
   highlightLines: [2, 3], // Highlight the recursive case
 });`,
     language: 'javascript',
@@ -96,7 +97,7 @@ function Documentation() {
         code={code}
         language="javascript"
         theme={themes.githubDark}
-        showLineNumbers
+        lineNumbers
         highlightLines={[1]}
       />
     </article>
@@ -107,27 +108,20 @@ function Documentation() {
   {
     id: 'streaming',
     title: 'Streaming Highlight',
-    description: 'Real-time syntax highlighting for streaming content.',
+    description: 'Highlight a large file in chunks and append each chunk as it is ready.',
     code: `import { highlightStream } from '@oxog/codeshine';
 
-async function streamCode() {
-  const response = await fetch('/api/code-stream');
+async function streamCode(output: HTMLElement) {
+  const response = await fetch('/api/large-file.ts');
+  const code = await response.text();
 
-  const stream = highlightStream({
+  // Yields the HTML of 50 lines at a time
+  for await (const chunk of highlightStream(code, {
     language: 'typescript',
-    theme: themes.githubDark,
-  });
-
-  const reader = response.body
-    .pipeThrough(stream)
-    .getReader();
-
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-
-    // Append highlighted HTML
-    output.innerHTML += value;
+    theme: 'github-dark',
+    chunkSize: 50,
+  })) {
+    output.innerHTML += chunk;
   }
 }`,
     language: 'typescript',
@@ -136,26 +130,25 @@ async function streamCode() {
     id: 'detection',
     title: 'Language Detection',
     description: 'Automatically detect the programming language.',
-    code: `import { detectLanguage, highlight } from '@oxog/codeshine';
+    code: `import { detectLanguage, highlight, registerLanguage } from '@oxog/codeshine';
+import { python } from '@oxog/codeshine/languages';
+
+registerLanguage(python);
 
 const unknownCode = \`
-def quicksort(arr):
-    if len(arr) <= 1:
-        return arr
-    pivot = arr[len(arr) // 2]
-    left = [x for x in arr if x < pivot]
-    middle = [x for x in arr if x == pivot]
-    right = [x for x in arr if x > pivot]
-    return quicksort(left) + middle + quicksort(right)
+def greet(name):
+    print(f"Hello, {name}!")
+
+greet("World")
 \`;
 
 const detection = detectLanguage(unknownCode);
 console.log(detection);
-// { language: 'python', confidence: 0.95 }
+// { language: 'python', confidence: 0.8333333333333334 }
 
 const html = highlight(unknownCode, {
   language: detection.language,
-  showLineNumbers: true,
+  lineNumbers: true,
 });`,
     language: 'typescript',
   },
@@ -165,17 +158,17 @@ const html = highlight(unknownCode, {
     description: 'Define and register your own language.',
     code: `import { defineLang, registerLanguage, highlight } from '@oxog/codeshine';
 
-// Define a custom DSL
+// Define a custom DSL (patterns without the /g flag)
 const myDSL = defineLang({
   name: 'my-dsl',
   aliases: ['dsl'],
   patterns: [
-    { pattern: /\\b(rule|when|then|end)\\b/g, type: 'keyword' },
-    { pattern: /\\b(true|false|null)\\b/g, type: 'boolean' },
-    { pattern: /"[^"]*"/g, type: 'string' },
-    { pattern: /\\b\\d+\\b/g, type: 'number' },
-    { pattern: /#.*/g, type: 'comment' },
-    { pattern: /\\$[a-zA-Z_][a-zA-Z0-9_]*/g, type: 'variable' },
+    { pattern: /\\b(rule|when|then|end)\\b/, type: 'keyword' },
+    { pattern: /\\b(true|false|null)\\b/, type: 'constant' },
+    { pattern: /"[^"]*"/, type: 'string' },
+    { pattern: /\\b\\d+\\b/, type: 'number' },
+    { pattern: /#.*/, type: 'comment' },
+    { pattern: /\\$[a-zA-Z_][a-zA-Z0-9_]*/, type: 'variable' },
   ],
 });
 

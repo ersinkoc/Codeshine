@@ -4,57 +4,98 @@ const CORE_FUNCTIONS = [
   {
     name: 'highlight',
     signature: 'highlight(code: string, options?: HighlightOptions): string',
-    description: 'Highlights code and returns HTML string.',
+    description: 'Highlights code and returns an HTML string. Tier 1 languages and all built-in themes are registered on the first call.',
     example: `import { highlight } from '@oxog/codeshine';
 
 const html = highlight(\`const x = 42;\`, {
   language: 'javascript',
-  theme: themes.githubDark,
-  showLineNumbers: true,
+  theme: 'github-dark',
+  lineNumbers: true,
 });`,
   },
   {
-    name: 'highlightSync',
-    signature: 'highlightSync(code: string, options?: HighlightOptions): string',
-    description: 'Synchronous version of highlight. Same API.',
-    example: `import { highlightSync } from '@oxog/codeshine';
+    name: 'highlightAsync',
+    signature: 'highlightAsync(code: string, options?: HighlightOptions): Promise<string>',
+    description: 'The same result as highlight, returned as a promise. It still runs on the calling thread.',
+    example: `import { highlightAsync } from '@oxog/codeshine';
 
-const html = highlightSync(code, { language: 'typescript' });`,
+const html = await highlightAsync(code, { language: 'typescript' });`,
   },
   {
     name: 'tokenize',
-    signature: 'tokenize(code: string, language: string): Token[]',
-    description: 'Returns array of tokens without rendering to HTML.',
+    signature: 'tokenize(code: string, language: LanguageDefinition, resolveLanguage?: LanguageResolver): Token[]',
+    description: 'Returns the tokens without rendering HTML. Takes a language definition, not a name.',
     example: `import { tokenize } from '@oxog/codeshine';
+import { javascript } from '@oxog/codeshine/languages';
 
-const tokens = tokenize('const x = 42;', 'javascript');
-// [{ type: 'keyword', value: 'const' }, ...]`,
+const tokens = tokenize('const x = 42;', javascript);
+// [{ type: 'keyword', value: 'const', start: 0, end: 5, line: 1 }, ...]`,
   },
   {
     name: 'detectLanguage',
     signature: 'detectLanguage(code: string): DetectionResult',
-    description: 'Detects the programming language of the given code.',
+    description: 'Guesses the language of the given code. Returns { language: \'text\', confidence: 0 } when nothing matches.',
     example: `import { detectLanguage } from '@oxog/codeshine';
 
 const result = detectLanguage('def hello(): pass');
 // { language: 'python', confidence: 0.95 }`,
+  },
+  {
+    name: 'Codeshine',
+    signature: 'new Codeshine(options?: CodeshineOptions)',
+    description: 'An instance with its own default theme, default language, languages, themes and plugins.',
+    example: `import { Codeshine } from '@oxog/codeshine';
+import { python } from '@oxog/codeshine/languages';
+
+const codeshine = new Codeshine({
+  theme: 'github-dark',
+  defaultLanguage: 'python',
+  languages: [python],
+});
+
+const html = codeshine.highlight('print("hi")');
+codeshine.setTheme('monokai').setLanguage('javascript');`,
   },
 ];
 
 const STREAMING_API = [
   {
     name: 'highlightStream',
-    signature: 'highlightStream(options?: StreamOptions): TransformStream',
-    description: 'Creates a TransformStream for streaming syntax highlighting.',
+    signature: 'highlightStream(code: string, options?: StreamOptions): AsyncGenerator<string>',
+    description: 'Highlights a large document in chunks of chunkSize lines and yields the HTML of each chunk. A chunk never ends inside a multi-line comment or string.',
     example: `import { highlightStream } from '@oxog/codeshine';
 
-const stream = highlightStream({
+for await (const chunk of highlightStream(largeCode, {
   language: 'javascript',
-  theme: themes.githubDark,
-});
+  theme: 'github-dark',
+  chunkSize: 50,
+})) {
+  container.innerHTML += chunk;
+}`,
+  },
+  {
+    name: 'highlightWithProgress',
+    signature: 'highlightWithProgress(code: string, options?: StreamOptions): Promise<string>',
+    description: 'Streams the document and resolves with the joined HTML; onChunk receives each chunk and the progress in percent.',
+    example: `import { highlightWithProgress } from '@oxog/codeshine';
 
-// Pipe chunks through
-const reader = inputStream.pipeThrough(stream).getReader();`,
+const html = await highlightWithProgress(largeCode, {
+  language: 'javascript',
+  onChunk: (chunkHtml, progress) => console.log(\`\${progress}%\`),
+});`,
+  },
+  {
+    name: 'createStreamingHighlighter',
+    signature: 'createStreamingHighlighter(options?: StreamOptions)',
+    description: 'A streaming highlighter that can be paused, resumed and aborted.',
+    example: `import { createStreamingHighlighter } from '@oxog/codeshine';
+
+const streamer = createStreamingHighlighter({ language: 'javascript', chunkSize: 100 });
+
+for await (const chunk of streamer.highlight(largeCode)) {
+  container.innerHTML += chunk;
+}
+// streamer.pause(), streamer.resume(), streamer.abort()`,
   },
 ];
 
@@ -62,7 +103,7 @@ const REACT_API = [
   {
     name: 'CodeBlock',
     signature: '<CodeBlock code={string} language={string} ... />',
-    description: 'React component for rendering highlighted code.',
+    description: 'React component that renders highlighted code. It takes the highlight options as props, plus onCopy, onLineClick, className and style.',
     example: `import { CodeBlock } from '@oxog/codeshine/react';
 
 function App() {
@@ -70,25 +111,51 @@ function App() {
     <CodeBlock
       code="const x = 42;"
       language="javascript"
-      showLineNumbers
+      theme="github-dark"
+      lineNumbers
       highlightLines={[1]}
+      copyButton
     />
   );
 }`,
   },
   {
-    name: 'StreamingCodeBlock',
-    signature: '<StreamingCodeBlock stream={ReadableStream} ... />',
-    description: 'React component for streaming code display.',
-    example: `import { StreamingCodeBlock } from '@oxog/codeshine/react';
+    name: 'useHighlight',
+    signature: 'useHighlight(code: string, options?: UseHighlightOptions): { html, tokens, loading }',
+    description: 'Hook that returns the highlighted HTML and the tokens.',
+    example: `import { useHighlight } from '@oxog/codeshine/react';
+
+function Snippet({ code }: { code: string }) {
+  const { html } = useHighlight(code, { language: 'js', theme: 'github-dark' });
+
+  return <div dangerouslySetInnerHTML={{ __html: html }} />;
+}`,
+  },
+  {
+    name: 'ThemeProvider / useTheme',
+    signature: '<ThemeProvider theme={string | Theme}>',
+    description: 'Provides a theme to its children; useTheme() returns { theme, setTheme, themes, cssVars }. Pass Theme objects: theme names resolve only after the first highlight() call has registered the built-in themes. useCopy() is also exported.',
+    example: `import { allThemes, githubDark } from '@oxog/codeshine';
+import { ThemeProvider, useTheme } from '@oxog/codeshine/react';
+
+function ThemePicker() {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <select
+      value={theme.name}
+      onChange={(e) => setTheme(allThemes.find((t) => t.name === e.target.value) ?? githubDark)}
+    >
+      {allThemes.map((t) => <option key={t.name}>{t.name}</option>)}
+    </select>
+  );
+}
 
 function App() {
   return (
-    <StreamingCodeBlock
-      stream={codeStream}
-      language="typescript"
-      onComplete={() => console.log('Done!')}
-    />
+    <ThemeProvider theme={githubDark}>
+      <ThemePicker />
+    </ThemeProvider>
   );
 }`,
   },
@@ -100,7 +167,7 @@ export function ApiOverview() {
       <div>
         <h1 className="text-4xl font-bold mb-4">API Reference</h1>
         <p className="text-lg text-muted-foreground">
-          Complete API documentation for @oxog/codeshine.
+          The main exports of @oxog/codeshine 1.1.0 and @oxog/codeshine/react.
         </p>
       </div>
 
@@ -150,32 +217,36 @@ export function ApiOverview() {
         <h2 className="text-2xl font-semibold">HighlightOptions</h2>
         <CodeBlock
           code={`interface HighlightOptions {
-  // Language to use for highlighting
-  language?: string;
+  // Language
+  language?: string;               // name or alias of a registered language
+  autoDetect?: boolean;            // detect the language when none is given
 
-  // Theme to apply
-  theme?: Theme;
+  // Theme: a registered theme name or a Theme object (default: 'github-dark')
+  theme?: string | Theme;
 
-  // Show line numbers (default: false)
-  showLineNumbers?: boolean;
+  // Line features
+  lineNumbers?: boolean;
+  startLine?: number;
+  highlightLines?: LineRange[] | string;   // e.g. [1, '3-5'] or '1,3-5'
+  focusLines?: LineRange[] | string;       // dims every other line
+  diffLines?: DiffLines;                   // { added, removed, modified }
 
-  // Lines to highlight (1-indexed)
-  highlightLines?: number[];
+  // Word features
+  highlightWords?: string[];
+  highlightRanges?: HighlightRange[];
 
-  // Show language badge
+  // UI features
   showLanguageBadge?: boolean;
+  copyButton?: boolean;
+  filename?: string;
+  wrapLines?: boolean;
+  maxHeight?: string;
+  collapsible?: boolean;
+  defaultCollapsed?: boolean;
 
-  // Diff highlighting
-  diffLines?: {
-    added?: number[];
-    removed?: number[];
-  };
-
-  // Auto-detect language
-  autoDetect?: boolean;
-
-  // Custom class name
-  className?: string;
+  // Advanced
+  tabSize?: number;
+  transformers?: Transformer[];
 }`}
           language="typescript"
           title="types.ts"
@@ -185,24 +256,12 @@ export function ApiOverview() {
       <section className="space-y-4">
         <h2 className="text-2xl font-semibold">Token Types</h2>
         <CodeBlock
-          code={`enum TokenType {
-  plain = 'plain',
-  keyword = 'keyword',
-  string = 'string',
-  number = 'number',
-  comment = 'comment',
-  operator = 'operator',
-  punctuation = 'punctuation',
-  function = 'function',
-  variable = 'variable',
-  className = 'class-name',
-  property = 'property',
-  regex = 'regex',
-  builtin = 'builtin',
-  constant = 'constant',
-  boolean = 'boolean',
-  // ... and more
-}`}
+          code={`type TokenType =
+  | 'keyword' | 'string' | 'number' | 'comment' | 'operator'
+  | 'punctuation' | 'function' | 'variable' | 'class' | 'type'
+  | 'constant' | 'property' | 'attribute' | 'tag' | 'regexp'
+  | 'escape' | 'interpolation' | 'meta' | 'invalid' | 'plain'
+  | 'decorator' | 'symbol' | 'label' | 'macro' | 'default' | 'builtin';`}
           language="typescript"
         />
       </section>
