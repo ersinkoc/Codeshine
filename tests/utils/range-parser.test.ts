@@ -112,6 +112,19 @@ describe('range expansion bound', () => {
     expect(parseLineRanges(['1-2000000'])).toHaveLength(MAX_RANGE_LINES);
   });
 
+  it('should stop adding ranges once the combined list reaches the limit', () => {
+    const full = parseLineRanges([[1, MAX_RANGE_LINES], MAX_RANGE_LINES + 5]);
+    expect(full).toHaveLength(MAX_RANGE_LINES);
+    expect(full).not.toContain(MAX_RANGE_LINES + 5);
+
+    const split = parseLineRanges([
+      [1, MAX_RANGE_LINES - 1],
+      [MAX_RANGE_LINES + 1, MAX_RANGE_LINES + 10],
+    ]);
+    expect(split).toHaveLength(MAX_RANGE_LINES);
+    expect(split[split.length - 1]).toBe(MAX_RANGE_LINES + 1);
+  });
+
   it('should ignore parts past the limit', () => {
     expect(parseRangeString(`1-${MAX_RANGE_LINES},${MAX_RANGE_LINES + 5}`)).not.toContain(
       MAX_RANGE_LINES + 5

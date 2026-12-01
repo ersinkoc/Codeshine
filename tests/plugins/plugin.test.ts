@@ -148,6 +148,32 @@ describe('createTransformerPipeline', () => {
     }
   });
 
+  it('should drop and split tokens in runTokens', () => {
+    const pipeline = createTransformerPipeline();
+    pipeline.add({
+      name: 'drop-plain-split-words',
+      token: (token) => {
+        if (token.type === 'plain') return null;
+        if (token.value.includes(' ')) {
+          const [first = '', second = ''] = token.value.split(' ');
+          return [
+            { ...token, value: first, end: token.start + first.length },
+            { ...token, value: second, start: token.end - second.length },
+          ];
+        }
+        return token;
+      },
+    });
+
+    const tokens: Token[] = [
+      { type: 'keyword', value: 'const', start: 0, end: 5, line: 1 },
+      { type: 'plain', value: ' ', start: 5, end: 6, line: 1 },
+      { type: 'string', value: 'a b', start: 6, end: 9, line: 1 },
+    ];
+
+    expect(pipeline.runTokens(tokens).map((t) => t.value)).toEqual(['const', 'a', 'b']);
+  });
+
   it('should run line transformers', () => {
     const pipeline = createTransformerPipeline();
     const transformer: Transformer = {

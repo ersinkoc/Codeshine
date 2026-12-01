@@ -18,7 +18,9 @@ beforeEach(() => {
   vi.resetModules();
 });
 
-describe('global registries on a fresh import', () => {
+// A fresh import transforms every language and theme module again; under
+// coverage on a loaded machine that can exceed the default 5s.
+describe('global registries on a fresh import', { timeout: 30_000 }, () => {
   it('know the Tier 1 languages before any highlight() call', async () => {
     const { hasLanguage, getLanguage, getLanguageNames } = await import('../../src/index.js');
     expect(hasLanguage('typescript')).toBe(true);

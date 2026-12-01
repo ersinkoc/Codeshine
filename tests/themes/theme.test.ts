@@ -15,6 +15,7 @@ import {
   injectThemeStyles,
   removeThemeStyles,
   createThemeRegistry,
+  globalThemeRegistry,
 } from '../../src/themes/index.js';
 import { githubDark } from '../../src/themes/dark/github-dark.js';
 import { githubLight } from '../../src/themes/light/github-light.js';
@@ -165,6 +166,12 @@ describe('registerTheme / getTheme / hasTheme', () => {
 
   it('should return false for non-existent theme', () => {
     expect(hasTheme('non-existent')).toBe(false);
+  });
+
+  it('should list the built-in themes through globalThemeRegistry.getAll', () => {
+    const names = globalThemeRegistry.getAll().map((theme) => theme.name);
+    expect(names).toEqual(expect.arrayContaining(['github-dark', 'github-light', 'dracula']));
+    expect(names).toEqual(getThemeNames());
   });
 });
 

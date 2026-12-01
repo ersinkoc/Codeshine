@@ -13,6 +13,7 @@ import {
   allLanguages,
   tier1Languages,
   tier2Languages,
+  globalLanguageRegistry,
 } from '../../src/languages/index.js';
 import { javascript } from '../../src/languages/tier1/javascript.js';
 import { typescript } from '../../src/languages/tier1/typescript.js';
@@ -118,6 +119,13 @@ describe('registerLanguage / getLanguage / hasLanguage', () => {
 
   it('should return false for non-existent language', () => {
     expect(hasLanguage('non-existent')).toBe(false);
+  });
+
+  it('should expose the same languages through globalLanguageRegistry', () => {
+    expect(globalLanguageRegistry.get('typescript')).toBe(getLanguage('ts'));
+    expect(globalLanguageRegistry.get('non-existent')).toBeUndefined();
+    const names = globalLanguageRegistry.getAll().map((lang) => lang.name);
+    expect(names).toEqual(expect.arrayContaining(['javascript', 'typescript', 'html', 'css']));
   });
 });
 

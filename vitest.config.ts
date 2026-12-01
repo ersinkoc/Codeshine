@@ -8,6 +8,9 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'json', 'html'],
+      // vitest 4 only reports files loaded by tests unless `include` is set
+      // (vitest 1's `coverage.all` default); keep measuring every source file.
+      include: ['src/**/*.{ts,tsx}'],
       exclude: [
         'node_modules/',
         'dist/',
