@@ -1,16 +1,14 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  // Every module under src/languages is an entry point: `@oxog/codeshine/languages/<tier>/<name>`
-  // (and the registry/helper modules) are public subpaths.
+  // Every module under src/languages is an entry point: the `./languages/*` exports pattern
+  // serves them (`@oxog/codeshine/languages/tier2/python`, `.../languages/registry`, ...).
   entry: [
     'src/index.ts',
     'src/renderers/react/index.ts',
     'src/themes/index.ts',
     'src/plugins/transformer.ts',
     'src/languages/**/*.ts',
-    // Type-only module: its types are exported from `@oxog/codeshine/languages`
-    '!src/languages/types.ts',
   ],
   format: ['esm', 'cjs'],
   dts: true,
