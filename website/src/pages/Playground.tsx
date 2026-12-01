@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { highlight, themes, detectLanguage } from '@oxog/codeshine';
+import { highlight, detectLanguage, allThemes, allLanguages } from '@oxog/codeshine';
 import { useTheme } from '@/hooks/useTheme';
 
 const SAMPLE_CODES: Record<string, string> = {
@@ -66,42 +66,16 @@ func main() {
 }`,
 };
 
-const THEME_OPTIONS = [
-  { value: 'githubDark', label: 'GitHub Dark' },
-  { value: 'githubLight', label: 'GitHub Light' },
-  { value: 'draculaDark', label: 'Dracula' },
-  { value: 'oneDark', label: 'One Dark' },
-  { value: 'oneLight', label: 'One Light' },
-  { value: 'tokyoNight', label: 'Tokyo Night' },
-];
+// Every built-in theme and every language the package ships (main.tsx registers all languages)
+const THEME_OPTIONS = allThemes.map((theme) => theme.name);
 
-const LANGUAGE_OPTIONS = [
-  'javascript',
-  'typescript',
-  'python',
-  'rust',
-  'go',
-  'java',
-  'c',
-  'cpp',
-  'csharp',
-  'ruby',
-  'php',
-  'swift',
-  'kotlin',
-  'html',
-  'css',
-  'json',
-  'yaml',
-  'sql',
-  'bash',
-];
+const LANGUAGE_OPTIONS = allLanguages.map((lang) => lang.name).sort();
 
 export function Playground() {
   const { resolvedTheme } = useTheme();
   const [code, setCode] = useState(SAMPLE_CODES.typescript);
   const [language, setLanguage] = useState('typescript');
-  const [themeName, setThemeName] = useState(resolvedTheme === 'dark' ? 'githubDark' : 'githubLight');
+  const [themeName, setThemeName] = useState(resolvedTheme === 'dark' ? 'github-dark' : 'github-light');
   const [showLineNumbers, setShowLineNumbers] = useState(true);
   const [highlightLinesInput, setHighlightLinesInput] = useState('');
 
@@ -113,7 +87,7 @@ export function Playground() {
       .filter((n) => !isNaN(n));
   }, [highlightLinesInput]);
 
-  const theme = themes[themeName as keyof typeof themes];
+  const theme = themeName;
 
   const highlightedHtml = useMemo(() => {
     try {
@@ -207,9 +181,9 @@ export function Playground() {
                   onChange={(e) => setThemeName(e.target.value)}
                   className="w-full px-3 py-2 bg-muted rounded-md border text-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 >
-                  {THEME_OPTIONS.map((opt) => (
-                    <option key={opt.value} value={opt.value}>
-                      {opt.label}
+                  {THEME_OPTIONS.map((name) => (
+                    <option key={name} value={name}>
+                      {name}
                     </option>
                   ))}
                 </select>

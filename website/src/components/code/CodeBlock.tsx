@@ -1,28 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Copy, Check, Palette, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { highlight } from '@oxog/codeshine';
+import { highlight, allThemes } from '@oxog/codeshine';
 import { useTheme } from '@/hooks/useTheme';
 
+// Every built-in theme of the package, grouped by type
 const themes = {
-  dark: [
-    'github-dark',
-    'dracula',
-    'vscode-dark',
-    'monokai',
-    'nord',
-    'one-dark',
-    'tokyo-night',
-    'catppuccin',
-    'ayu-dark',
-  ],
-  light: [
-    'github-light',
-    'vscode-light',
-    'one-light',
-    'solarized-light',
-    'ayu-light',
-  ],
+  dark: allThemes.filter((theme) => theme.type === 'dark').map((theme) => theme.name),
+  light: allThemes.filter((theme) => theme.type === 'light').map((theme) => theme.name),
 };
 
 interface CodeBlockProps {
@@ -64,8 +49,8 @@ export function CodeBlock({
     setTimeout(() => setCopied(false), 2000);
   };
 
-  // Decode escape sequences
-  const decodedCode = code.replace(/\\`/g, '`').replace(/\\\$/g, '$');
+  // Shown exactly as written: an escaped backtick or \${ inside a nested template literal must stay escaped
+  const decodedCode = code;
 
   // Highlight code on mount or theme change
   useEffect(() => {
