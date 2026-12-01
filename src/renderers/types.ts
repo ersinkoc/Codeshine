@@ -2,7 +2,7 @@
  * Renderer types for Codeshine
  */
 
-import type { Token, Theme, HighlightOptions, LineData } from '../core/types.js';
+import type { Token, Theme, HighlightOptions, LineData, HighlightRange } from '../core/types.js';
 
 /**
  * Renderer interface
@@ -28,7 +28,7 @@ export interface RenderOptions {
     modified: number[];
   };
   highlightWords?: string[] | undefined;
-  highlightRanges?: import('../core/types.js').HighlightRange[] | undefined;
+  highlightRanges?: HighlightRange[] | undefined;
   showLanguageBadge?: boolean | undefined;
   language?: string | undefined;
   copyButton?: boolean | undefined;

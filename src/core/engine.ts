@@ -268,6 +268,7 @@ export class Codeshine implements CodeshineInstance {
   /**
    * Streaming highlight for large files
    */
+  // eslint-disable-next-line @typescript-eslint/require-await -- public API: an async generator (consumed with for await)
   async *highlightStream(
     code: string,
     options: StreamOptions = {}

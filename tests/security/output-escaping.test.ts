@@ -72,7 +72,7 @@ describe('style attributes', () => {
     const theme = defineTheme({
       name: 'evil-colors',
       type: 'dark',
-      colors: { tokens: { keyword: 'red" onclick="alert(1)' } } as never,
+      colors: { tokens: { keyword: 'red" onclick="alert(1)' } },
     });
 
     const html = highlight('const', { language: 'javascript', theme });

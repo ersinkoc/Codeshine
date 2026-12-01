@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- Built with tsup instead of `tsc`: ESM `.js` and CommonJS `.cjs` files with `.d.ts`/`.d.cts` declarations directly under `dist/` (was `dist/esm`, `dist/cjs` and `dist/types`), with shared chunks so every entry point uses the same registries and classes. `main`, `module`, `types` and every `exports` target point to the new files; the exported names and types of every entry point are unchanged, and `dist/browser/*` (CDN bundles, `unpkg`/`jsdelivr`) is unchanged. Deep imports of `dist/esm/…`, `dist/cjs/…` or `dist/types/…` files (outside `exports`) no longer resolve.
+- The `./languages/*` subpath pattern is replaced by an explicit subpath for every module it served (`@oxog/codeshine/languages/tier2/python`, `…/languages/registry`, `…/languages/tier1/index`, …), with the same import and require targets. `@oxog/codeshine/languages/types` is no longer exported: it was type-only (an empty module at runtime); import those types from `@oxog/codeshine/languages`.
+- `engines.node` is `>=18` (was `>=18.0.0`, the same range).
+- Tooling: adopted oxog-standard (ESLint 10 with typescript-eslint type-checked rules and the React hooks rules, now also covering the React renderer and `themes/css-vars.ts`; TypeScript 5.9; publint and Are The Types Wrong in `test:package`; managed CI and tag-triggered publish workflows). Lint fixes in the sources do not change behaviour: the React `CodeBlock` marks the clipboard copy it does not await with `void` (`useCopy()` handles failures), and the HTML renderer no longer initialises variables that are always assigned before use.
+
+### Added
+
+- `typesVersions` for TypeScript projects using `moduleResolution: "node"` (node10), which ignores `exports`: every subpath now resolves to its type declarations there.
+- `@types/react` is declared as an optional peer dependency (the `./react` declarations import `react`).
+
 ## [1.1.1] - 2026-12-01
 
 ### Fixed

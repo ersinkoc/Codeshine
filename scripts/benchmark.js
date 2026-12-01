@@ -8,8 +8,8 @@ import { performance } from 'perf_hooks';
 
 // Dynamic import for ESM
 const runBenchmarks = async () => {
-  const { highlight, Codeshine } = await import('../dist/esm/index.js');
-  const { themes } = await import('../dist/esm/themes/index.js');
+  const { highlight, Codeshine } = await import('../dist/index.js');
+  const { themes } = await import('../dist/themes/index.js');
 
   console.log('\n========================================');
   console.log('  Codeshine Performance Benchmarks');

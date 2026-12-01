@@ -17,7 +17,7 @@ export function useHighlight(
 ): UseHighlightResult {
   const html = useMemo(() => {
     return highlight(code, options);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- options is compared by value (callers pass a new object each render)
   }, [code, JSON.stringify(options)]);
 
   const tokens = useMemo(() => {

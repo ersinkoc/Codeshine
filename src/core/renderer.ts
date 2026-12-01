@@ -47,7 +47,7 @@ export function renderToken(token: Token, theme: Theme): string {
   const color = theme.colors.tokens[token.type as keyof typeof theme.colors.tokens];
   const escapedValue = escapeHtml(token.value);
   
-  let html = '';
+  let html: string;
   if (color) {
     html = `<span class="${className}" style="color:${escapeAttribute(color)}">${escapedValue}</span>`;
   } else {
@@ -422,7 +422,6 @@ export function render(lines: LineData[], options: RenderOptions): string {
     options.defaultCollapsed && `${PREFIX}-collapsed`
   );
 
-  let style = '';
   const styles: string[] = [];
 
   styles.push(`background:${options.theme.colors.background}`);
@@ -454,7 +453,7 @@ export function render(lines: LineData[], options: RenderOptions): string {
   }
 
   // Theme and option values are written into a double-quoted attribute.
-  style = escapeAttribute(styles.join(';'));
+  const style = escapeAttribute(styles.join(';'));
 
   let collapseButton = '';
   if (options.collapsible) {

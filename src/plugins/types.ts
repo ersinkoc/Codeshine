@@ -2,6 +2,8 @@
  * Plugin types for Codeshine
  */
 
+import type { CodeshinePlugin, LineData, Token, Transformer } from '../core/types.js';
+
 export type {
   CodeshinePlugin,
   Transformer,
@@ -15,10 +17,10 @@ export type {
  * Plugin registry interface
  */
 export interface PluginRegistry {
-  register(plugin: import('../core/types.js').CodeshinePlugin): void;
-  get(name: string): import('../core/types.js').CodeshinePlugin | undefined;
+  register(plugin: CodeshinePlugin): void;
+  get(name: string): CodeshinePlugin | undefined;
   has(name: string): boolean;
-  getAll(): import('../core/types.js').CodeshinePlugin[];
+  getAll(): CodeshinePlugin[];
   getNames(): string[];
 }
 
@@ -26,13 +28,13 @@ export interface PluginRegistry {
  * Transformer pipeline interface
  */
 export interface TransformerPipeline {
-  add(transformer: import('../core/types.js').Transformer): void;
+  add(transformer: Transformer): void;
   remove(name: string): boolean;
   runPre(code: string): string;
   runToken(
-    token: import('../core/types.js').Token
-  ): import('../core/types.js').Token | import('../core/types.js').Token[] | null;
-  runTokens(tokens: import('../core/types.js').Token[]): import('../core/types.js').Token[];
-  runLine(line: import('../core/types.js').LineData): import('../core/types.js').LineData;
+    token: Token
+  ): Token | Token[] | null;
+  runTokens(tokens: Token[]): Token[];
+  runLine(line: LineData): LineData;
   runPost(html: string): string;
 }

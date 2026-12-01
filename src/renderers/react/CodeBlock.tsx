@@ -65,7 +65,8 @@ export function CodeBlock({
       // Handle copy button click
       const copyButton = target.closest('.cs-copy-button');
       if (copyButton) {
-        copy(code);
+        // useCopy() catches clipboard failures itself
+        void copy(code);
         onCopy?.(code);
         return;
       }

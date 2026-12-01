@@ -27,70 +27,2013 @@
     "highlight.js"
   ],
   "type": "module",
-  "main": "./dist/cjs/index.js",
-  "module": "./dist/esm/index.js",
-  "types": "./dist/types/index.d.ts",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "unpkg": "./dist/browser/codeshine.iife.min.js",
   "jsdelivr": "./dist/browser/codeshine.iife.min.js",
+  "typesVersions": {
+    "*": {
+      "react": [
+        "./dist/renderers/react/index.d.ts"
+      ],
+      "languages": [
+        "./dist/languages/index.d.ts"
+      ],
+      "languages/builtin": [
+        "./dist/languages/builtin.d.ts"
+      ],
+      "languages/define-lang": [
+        "./dist/languages/define-lang.d.ts"
+      ],
+      "languages/index": [
+        "./dist/languages/index.d.ts"
+      ],
+      "languages/registry": [
+        "./dist/languages/registry.d.ts"
+      ],
+      "languages/tier1/css": [
+        "./dist/languages/tier1/css.d.ts"
+      ],
+      "languages/tier1/html": [
+        "./dist/languages/tier1/html.d.ts"
+      ],
+      "languages/tier1/index": [
+        "./dist/languages/tier1/index.d.ts"
+      ],
+      "languages/tier1/javascript": [
+        "./dist/languages/tier1/javascript.d.ts"
+      ],
+      "languages/tier1/json": [
+        "./dist/languages/tier1/json.d.ts"
+      ],
+      "languages/tier1/jsx": [
+        "./dist/languages/tier1/jsx.d.ts"
+      ],
+      "languages/tier1/markdown": [
+        "./dist/languages/tier1/markdown.d.ts"
+      ],
+      "languages/tier1/tsx": [
+        "./dist/languages/tier1/tsx.d.ts"
+      ],
+      "languages/tier1/typescript": [
+        "./dist/languages/tier1/typescript.d.ts"
+      ],
+      "languages/tier2/c": [
+        "./dist/languages/tier2/c.d.ts"
+      ],
+      "languages/tier2/cpp": [
+        "./dist/languages/tier2/cpp.d.ts"
+      ],
+      "languages/tier2/csharp": [
+        "./dist/languages/tier2/csharp.d.ts"
+      ],
+      "languages/tier2/go": [
+        "./dist/languages/tier2/go.d.ts"
+      ],
+      "languages/tier2/index": [
+        "./dist/languages/tier2/index.d.ts"
+      ],
+      "languages/tier2/java": [
+        "./dist/languages/tier2/java.d.ts"
+      ],
+      "languages/tier2/kotlin": [
+        "./dist/languages/tier2/kotlin.d.ts"
+      ],
+      "languages/tier2/php": [
+        "./dist/languages/tier2/php.d.ts"
+      ],
+      "languages/tier2/python": [
+        "./dist/languages/tier2/python.d.ts"
+      ],
+      "languages/tier2/ruby": [
+        "./dist/languages/tier2/ruby.d.ts"
+      ],
+      "languages/tier2/rust": [
+        "./dist/languages/tier2/rust.d.ts"
+      ],
+      "languages/tier2/swift": [
+        "./dist/languages/tier2/swift.d.ts"
+      ],
+      "languages/tier3/bash": [
+        "./dist/languages/tier3/bash.d.ts"
+      ],
+      "languages/tier3/graphql": [
+        "./dist/languages/tier3/graphql.d.ts"
+      ],
+      "languages/tier3/index": [
+        "./dist/languages/tier3/index.d.ts"
+      ],
+      "languages/tier3/powershell": [
+        "./dist/languages/tier3/powershell.d.ts"
+      ],
+      "languages/tier3/sql": [
+        "./dist/languages/tier3/sql.d.ts"
+      ],
+      "languages/tier3/toml": [
+        "./dist/languages/tier3/toml.d.ts"
+      ],
+      "languages/tier3/xml": [
+        "./dist/languages/tier3/xml.d.ts"
+      ],
+      "languages/tier3/yaml": [
+        "./dist/languages/tier3/yaml.d.ts"
+      ],
+      "languages/tier4/csv": [
+        "./dist/languages/tier4/csv.d.ts"
+      ],
+      "languages/tier4/diff": [
+        "./dist/languages/tier4/diff.d.ts"
+      ],
+      "languages/tier4/index": [
+        "./dist/languages/tier4/index.d.ts"
+      ],
+      "languages/tier4/json5": [
+        "./dist/languages/tier4/json5.d.ts"
+      ],
+      "languages/tier4/regex": [
+        "./dist/languages/tier4/regex.d.ts"
+      ],
+      "languages/tier5/apache": [
+        "./dist/languages/tier5/apache.d.ts"
+      ],
+      "languages/tier5/assembly": [
+        "./dist/languages/tier5/assembly.d.ts"
+      ],
+      "languages/tier5/clojure": [
+        "./dist/languages/tier5/clojure.d.ts"
+      ],
+      "languages/tier5/dart": [
+        "./dist/languages/tier5/dart.d.ts"
+      ],
+      "languages/tier5/dockerfile": [
+        "./dist/languages/tier5/dockerfile.d.ts"
+      ],
+      "languages/tier5/dotenv": [
+        "./dist/languages/tier5/dotenv.d.ts"
+      ],
+      "languages/tier5/elixir": [
+        "./dist/languages/tier5/elixir.d.ts"
+      ],
+      "languages/tier5/fsharp": [
+        "./dist/languages/tier5/fsharp.d.ts"
+      ],
+      "languages/tier5/glsl": [
+        "./dist/languages/tier5/glsl.d.ts"
+      ],
+      "languages/tier5/haskell": [
+        "./dist/languages/tier5/haskell.d.ts"
+      ],
+      "languages/tier5/hlsl": [
+        "./dist/languages/tier5/hlsl.d.ts"
+      ],
+      "languages/tier5/index": [
+        "./dist/languages/tier5/index.d.ts"
+      ],
+      "languages/tier5/ini": [
+        "./dist/languages/tier5/ini.d.ts"
+      ],
+      "languages/tier5/latex": [
+        "./dist/languages/tier5/latex.d.ts"
+      ],
+      "languages/tier5/lua": [
+        "./dist/languages/tier5/lua.d.ts"
+      ],
+      "languages/tier5/move": [
+        "./dist/languages/tier5/move.d.ts"
+      ],
+      "languages/tier5/nginx": [
+        "./dist/languages/tier5/nginx.d.ts"
+      ],
+      "languages/tier5/nim": [
+        "./dist/languages/tier5/nim.d.ts"
+      ],
+      "languages/tier5/objectivec": [
+        "./dist/languages/tier5/objectivec.d.ts"
+      ],
+      "languages/tier5/odin": [
+        "./dist/languages/tier5/odin.d.ts"
+      ],
+      "languages/tier5/perl": [
+        "./dist/languages/tier5/perl.d.ts"
+      ],
+      "languages/tier5/prisma": [
+        "./dist/languages/tier5/prisma.d.ts"
+      ],
+      "languages/tier5/r": [
+        "./dist/languages/tier5/r.d.ts"
+      ],
+      "languages/tier5/scala": [
+        "./dist/languages/tier5/scala.d.ts"
+      ],
+      "languages/tier5/solidity": [
+        "./dist/languages/tier5/solidity.d.ts"
+      ],
+      "languages/tier5/vlang": [
+        "./dist/languages/tier5/vlang.d.ts"
+      ],
+      "languages/tier5/wasm": [
+        "./dist/languages/tier5/wasm.d.ts"
+      ],
+      "languages/tier5/zig": [
+        "./dist/languages/tier5/zig.d.ts"
+      ],
+      "languages/tier6/ada": [
+        "./dist/languages/tier6/ada.d.ts"
+      ],
+      "languages/tier6/ansible": [
+        "./dist/languages/tier6/ansible.d.ts"
+      ],
+      "languages/tier6/batch": [
+        "./dist/languages/tier6/batch.d.ts"
+      ],
+      "languages/tier6/cmake": [
+        "./dist/languages/tier6/cmake.d.ts"
+      ],
+      "languages/tier6/cobol": [
+        "./dist/languages/tier6/cobol.d.ts"
+      ],
+      "languages/tier6/coffeescript": [
+        "./dist/languages/tier6/coffeescript.d.ts"
+      ],
+      "languages/tier6/commonlisp": [
+        "./dist/languages/tier6/commonlisp.d.ts"
+      ],
+      "languages/tier6/crystal": [
+        "./dist/languages/tier6/crystal.d.ts"
+      ],
+      "languages/tier6/d": [
+        "./dist/languages/tier6/d.d.ts"
+      ],
+      "languages/tier6/docker": [
+        "./dist/languages/tier6/docker.d.ts"
+      ],
+      "languages/tier6/ejs": [
+        "./dist/languages/tier6/ejs.d.ts"
+      ],
+      "languages/tier6/elm": [
+        "./dist/languages/tier6/elm.d.ts"
+      ],
+      "languages/tier6/erlang": [
+        "./dist/languages/tier6/erlang.d.ts"
+      ],
+      "languages/tier6/fortran": [
+        "./dist/languages/tier6/fortran.d.ts"
+      ],
+      "languages/tier6/gradle": [
+        "./dist/languages/tier6/gradle.d.ts"
+      ],
+      "languages/tier6/groovy": [
+        "./dist/languages/tier6/groovy.d.ts"
+      ],
+      "languages/tier6/handlebars": [
+        "./dist/languages/tier6/handlebars.d.ts"
+      ],
+      "languages/tier6/index": [
+        "./dist/languages/tier6/index.d.ts"
+      ],
+      "languages/tier6/julia": [
+        "./dist/languages/tier6/julia.d.ts"
+      ],
+      "languages/tier6/less": [
+        "./dist/languages/tier6/less.d.ts"
+      ],
+      "languages/tier6/liquid": [
+        "./dist/languages/tier6/liquid.d.ts"
+      ],
+      "languages/tier6/makefile": [
+        "./dist/languages/tier6/makefile.d.ts"
+      ],
+      "languages/tier6/matlab": [
+        "./dist/languages/tier6/matlab.d.ts"
+      ],
+      "languages/tier6/nunjucks": [
+        "./dist/languages/tier6/nunjucks.d.ts"
+      ],
+      "languages/tier6/ocaml": [
+        "./dist/languages/tier6/ocaml.d.ts"
+      ],
+      "languages/tier6/pascal": [
+        "./dist/languages/tier6/pascal.d.ts"
+      ],
+      "languages/tier6/protobuf": [
+        "./dist/languages/tier6/protobuf.d.ts"
+      ],
+      "languages/tier6/pug": [
+        "./dist/languages/tier6/pug.d.ts"
+      ],
+      "languages/tier6/purescript": [
+        "./dist/languages/tier6/purescript.d.ts"
+      ],
+      "languages/tier6/reasonml": [
+        "./dist/languages/tier6/reasonml.d.ts"
+      ],
+      "languages/tier6/rescript": [
+        "./dist/languages/tier6/rescript.d.ts"
+      ],
+      "languages/tier6/scheme": [
+        "./dist/languages/tier6/scheme.d.ts"
+      ],
+      "languages/tier6/scss": [
+        "./dist/languages/tier6/scss.d.ts"
+      ],
+      "languages/tier6/svelte": [
+        "./dist/languages/tier6/svelte.d.ts"
+      ],
+      "languages/tier6/terraform": [
+        "./dist/languages/tier6/terraform.d.ts"
+      ],
+      "languages/tier6/twig": [
+        "./dist/languages/tier6/twig.d.ts"
+      ],
+      "languages/tier6/verilog": [
+        "./dist/languages/tier6/verilog.d.ts"
+      ],
+      "languages/tier6/vue": [
+        "./dist/languages/tier6/vue.d.ts"
+      ],
+      "languages/tier7/angelscript": [
+        "./dist/languages/tier7/angelscript.d.ts"
+      ],
+      "languages/tier7/applescript": [
+        "./dist/languages/tier7/applescript.d.ts"
+      ],
+      "languages/tier7/arm": [
+        "./dist/languages/tier7/arm.d.ts"
+      ],
+      "languages/tier7/autohotkey": [
+        "./dist/languages/tier7/autohotkey.d.ts"
+      ],
+      "languages/tier7/autoit": [
+        "./dist/languages/tier7/autoit.d.ts"
+      ],
+      "languages/tier7/awk": [
+        "./dist/languages/tier7/awk.d.ts"
+      ],
+      "languages/tier7/basic": [
+        "./dist/languages/tier7/basic.d.ts"
+      ],
+      "languages/tier7/befunge": [
+        "./dist/languages/tier7/befunge.d.ts"
+      ],
+      "languages/tier7/brainfuck": [
+        "./dist/languages/tier7/brainfuck.d.ts"
+      ],
+      "languages/tier7/cassandra": [
+        "./dist/languages/tier7/cassandra.d.ts"
+      ],
+      "languages/tier7/clipper": [
+        "./dist/languages/tier7/clipper.d.ts"
+      ],
+      "languages/tier7/cue": [
+        "./dist/languages/tier7/cue.d.ts"
+      ],
+      "languages/tier7/dhall": [
+        "./dist/languages/tier7/dhall.d.ts"
+      ],
+      "languages/tier7/examples": [
+        "./dist/languages/tier7/examples.d.ts"
+      ],
+      "languages/tier7/fish": [
+        "./dist/languages/tier7/fish.d.ts"
+      ],
+      "languages/tier7/foxpro": [
+        "./dist/languages/tier7/foxpro.d.ts"
+      ],
+      "languages/tier7/gdscript": [
+        "./dist/languages/tier7/gdscript.d.ts"
+      ],
+      "languages/tier7/hcl": [
+        "./dist/languages/tier7/hcl.d.ts"
+      ],
+      "languages/tier7/hiveql": [
+        "./dist/languages/tier7/hiveql.d.ts"
+      ],
+      "languages/tier7/hocon": [
+        "./dist/languages/tier7/hocon.d.ts"
+      ],
+      "languages/tier7/index": [
+        "./dist/languages/tier7/index.d.ts"
+      ],
+      "languages/tier7/jq": [
+        "./dist/languages/tier7/jq.d.ts"
+      ],
+      "languages/tier7/jsonnet": [
+        "./dist/languages/tier7/jsonnet.d.ts"
+      ],
+      "languages/tier7/ksh": [
+        "./dist/languages/tier7/ksh.d.ts"
+      ],
+      "languages/tier7/maxima": [
+        "./dist/languages/tier7/maxima.d.ts"
+      ],
+      "languages/tier7/mips": [
+        "./dist/languages/tier7/mips.d.ts"
+      ],
+      "languages/tier7/mongodb": [
+        "./dist/languages/tier7/mongodb.d.ts"
+      ],
+      "languages/tier7/nasm": [
+        "./dist/languages/tier7/nasm.d.ts"
+      ],
+      "languages/tier7/postcss": [
+        "./dist/languages/tier7/postcss.d.ts"
+      ],
+      "languages/tier7/redis": [
+        "./dist/languages/tier7/redis.d.ts"
+      ],
+      "languages/tier7/sas": [
+        "./dist/languages/tier7/sas.d.ts"
+      ],
+      "languages/tier7/sass": [
+        "./dist/languages/tier7/sass.d.ts"
+      ],
+      "languages/tier7/sed": [
+        "./dist/languages/tier7/sed.d.ts"
+      ],
+      "languages/tier7/sparql": [
+        "./dist/languages/tier7/sparql.d.ts"
+      ],
+      "languages/tier7/stata": [
+        "./dist/languages/tier7/stata.d.ts"
+      ],
+      "languages/tier7/stylus": [
+        "./dist/languages/tier7/stylus.d.ts"
+      ],
+      "languages/tier7/systemverilog": [
+        "./dist/languages/tier7/systemverilog.d.ts"
+      ],
+      "languages/tier7/tcl": [
+        "./dist/languages/tier7/tcl.d.ts"
+      ],
+      "languages/tier7/tcsh": [
+        "./dist/languages/tier7/tcsh.d.ts"
+      ],
+      "languages/tier7/unrealscript": [
+        "./dist/languages/tier7/unrealscript.d.ts"
+      ],
+      "languages/tier7/vhdl": [
+        "./dist/languages/tier7/vhdl.d.ts"
+      ],
+      "languages/tier7/whitespace": [
+        "./dist/languages/tier7/whitespace.d.ts"
+      ],
+      "languages/tier7/xpath": [
+        "./dist/languages/tier7/xpath.d.ts"
+      ],
+      "languages/tier7/xquery": [
+        "./dist/languages/tier7/xquery.d.ts"
+      ],
+      "languages/tier7/zsh": [
+        "./dist/languages/tier7/zsh.d.ts"
+      ],
+      "themes": [
+        "./dist/themes/index.d.ts"
+      ],
+      "transformers": [
+        "./dist/plugins/transformer.d.ts"
+      ]
+    }
+  },
   "exports": {
     ".": {
       "import": {
-        "types": "./dist/types/index.d.ts",
-        "default": "./dist/esm/index.js"
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
       },
       "require": {
-        "types": "./dist/cjs/index.d.ts",
-        "default": "./dist/cjs/index.js"
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
       }
     },
     "./react": {
       "import": {
-        "types": "./dist/types/renderers/react/index.d.ts",
-        "default": "./dist/esm/renderers/react/index.js"
+        "types": "./dist/renderers/react/index.d.ts",
+        "default": "./dist/renderers/react/index.js"
       },
       "require": {
-        "types": "./dist/cjs/renderers/react/index.d.ts",
-        "default": "./dist/cjs/renderers/react/index.js"
+        "types": "./dist/renderers/react/index.d.cts",
+        "default": "./dist/renderers/react/index.cjs"
       }
     },
     "./languages": {
       "import": {
-        "types": "./dist/types/languages/index.d.ts",
-        "default": "./dist/esm/languages/index.js"
+        "types": "./dist/languages/index.d.ts",
+        "default": "./dist/languages/index.js"
       },
       "require": {
-        "types": "./dist/cjs/languages/index.d.ts",
-        "default": "./dist/cjs/languages/index.js"
+        "types": "./dist/languages/index.d.cts",
+        "default": "./dist/languages/index.cjs"
       }
     },
-    "./languages/*": {
+    "./languages/builtin": {
       "import": {
-        "types": "./dist/types/languages/*.d.ts",
-        "default": "./dist/esm/languages/*.js"
+        "types": "./dist/languages/builtin.d.ts",
+        "default": "./dist/languages/builtin.js"
       },
       "require": {
-        "types": "./dist/cjs/languages/*.d.ts",
-        "default": "./dist/cjs/languages/*.js"
+        "types": "./dist/languages/builtin.d.cts",
+        "default": "./dist/languages/builtin.cjs"
+      }
+    },
+    "./languages/define-lang": {
+      "import": {
+        "types": "./dist/languages/define-lang.d.ts",
+        "default": "./dist/languages/define-lang.js"
+      },
+      "require": {
+        "types": "./dist/languages/define-lang.d.cts",
+        "default": "./dist/languages/define-lang.cjs"
+      }
+    },
+    "./languages/index": {
+      "import": {
+        "types": "./dist/languages/index.d.ts",
+        "default": "./dist/languages/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/index.d.cts",
+        "default": "./dist/languages/index.cjs"
+      }
+    },
+    "./languages/registry": {
+      "import": {
+        "types": "./dist/languages/registry.d.ts",
+        "default": "./dist/languages/registry.js"
+      },
+      "require": {
+        "types": "./dist/languages/registry.d.cts",
+        "default": "./dist/languages/registry.cjs"
+      }
+    },
+    "./languages/tier1/css": {
+      "import": {
+        "types": "./dist/languages/tier1/css.d.ts",
+        "default": "./dist/languages/tier1/css.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/css.d.cts",
+        "default": "./dist/languages/tier1/css.cjs"
+      }
+    },
+    "./languages/tier1/html": {
+      "import": {
+        "types": "./dist/languages/tier1/html.d.ts",
+        "default": "./dist/languages/tier1/html.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/html.d.cts",
+        "default": "./dist/languages/tier1/html.cjs"
+      }
+    },
+    "./languages/tier1/index": {
+      "import": {
+        "types": "./dist/languages/tier1/index.d.ts",
+        "default": "./dist/languages/tier1/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/index.d.cts",
+        "default": "./dist/languages/tier1/index.cjs"
+      }
+    },
+    "./languages/tier1/javascript": {
+      "import": {
+        "types": "./dist/languages/tier1/javascript.d.ts",
+        "default": "./dist/languages/tier1/javascript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/javascript.d.cts",
+        "default": "./dist/languages/tier1/javascript.cjs"
+      }
+    },
+    "./languages/tier1/json": {
+      "import": {
+        "types": "./dist/languages/tier1/json.d.ts",
+        "default": "./dist/languages/tier1/json.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/json.d.cts",
+        "default": "./dist/languages/tier1/json.cjs"
+      }
+    },
+    "./languages/tier1/jsx": {
+      "import": {
+        "types": "./dist/languages/tier1/jsx.d.ts",
+        "default": "./dist/languages/tier1/jsx.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/jsx.d.cts",
+        "default": "./dist/languages/tier1/jsx.cjs"
+      }
+    },
+    "./languages/tier1/markdown": {
+      "import": {
+        "types": "./dist/languages/tier1/markdown.d.ts",
+        "default": "./dist/languages/tier1/markdown.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/markdown.d.cts",
+        "default": "./dist/languages/tier1/markdown.cjs"
+      }
+    },
+    "./languages/tier1/tsx": {
+      "import": {
+        "types": "./dist/languages/tier1/tsx.d.ts",
+        "default": "./dist/languages/tier1/tsx.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/tsx.d.cts",
+        "default": "./dist/languages/tier1/tsx.cjs"
+      }
+    },
+    "./languages/tier1/typescript": {
+      "import": {
+        "types": "./dist/languages/tier1/typescript.d.ts",
+        "default": "./dist/languages/tier1/typescript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier1/typescript.d.cts",
+        "default": "./dist/languages/tier1/typescript.cjs"
+      }
+    },
+    "./languages/tier2/c": {
+      "import": {
+        "types": "./dist/languages/tier2/c.d.ts",
+        "default": "./dist/languages/tier2/c.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/c.d.cts",
+        "default": "./dist/languages/tier2/c.cjs"
+      }
+    },
+    "./languages/tier2/cpp": {
+      "import": {
+        "types": "./dist/languages/tier2/cpp.d.ts",
+        "default": "./dist/languages/tier2/cpp.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/cpp.d.cts",
+        "default": "./dist/languages/tier2/cpp.cjs"
+      }
+    },
+    "./languages/tier2/csharp": {
+      "import": {
+        "types": "./dist/languages/tier2/csharp.d.ts",
+        "default": "./dist/languages/tier2/csharp.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/csharp.d.cts",
+        "default": "./dist/languages/tier2/csharp.cjs"
+      }
+    },
+    "./languages/tier2/go": {
+      "import": {
+        "types": "./dist/languages/tier2/go.d.ts",
+        "default": "./dist/languages/tier2/go.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/go.d.cts",
+        "default": "./dist/languages/tier2/go.cjs"
+      }
+    },
+    "./languages/tier2/index": {
+      "import": {
+        "types": "./dist/languages/tier2/index.d.ts",
+        "default": "./dist/languages/tier2/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/index.d.cts",
+        "default": "./dist/languages/tier2/index.cjs"
+      }
+    },
+    "./languages/tier2/java": {
+      "import": {
+        "types": "./dist/languages/tier2/java.d.ts",
+        "default": "./dist/languages/tier2/java.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/java.d.cts",
+        "default": "./dist/languages/tier2/java.cjs"
+      }
+    },
+    "./languages/tier2/kotlin": {
+      "import": {
+        "types": "./dist/languages/tier2/kotlin.d.ts",
+        "default": "./dist/languages/tier2/kotlin.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/kotlin.d.cts",
+        "default": "./dist/languages/tier2/kotlin.cjs"
+      }
+    },
+    "./languages/tier2/php": {
+      "import": {
+        "types": "./dist/languages/tier2/php.d.ts",
+        "default": "./dist/languages/tier2/php.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/php.d.cts",
+        "default": "./dist/languages/tier2/php.cjs"
+      }
+    },
+    "./languages/tier2/python": {
+      "import": {
+        "types": "./dist/languages/tier2/python.d.ts",
+        "default": "./dist/languages/tier2/python.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/python.d.cts",
+        "default": "./dist/languages/tier2/python.cjs"
+      }
+    },
+    "./languages/tier2/ruby": {
+      "import": {
+        "types": "./dist/languages/tier2/ruby.d.ts",
+        "default": "./dist/languages/tier2/ruby.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/ruby.d.cts",
+        "default": "./dist/languages/tier2/ruby.cjs"
+      }
+    },
+    "./languages/tier2/rust": {
+      "import": {
+        "types": "./dist/languages/tier2/rust.d.ts",
+        "default": "./dist/languages/tier2/rust.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/rust.d.cts",
+        "default": "./dist/languages/tier2/rust.cjs"
+      }
+    },
+    "./languages/tier2/swift": {
+      "import": {
+        "types": "./dist/languages/tier2/swift.d.ts",
+        "default": "./dist/languages/tier2/swift.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier2/swift.d.cts",
+        "default": "./dist/languages/tier2/swift.cjs"
+      }
+    },
+    "./languages/tier3/bash": {
+      "import": {
+        "types": "./dist/languages/tier3/bash.d.ts",
+        "default": "./dist/languages/tier3/bash.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/bash.d.cts",
+        "default": "./dist/languages/tier3/bash.cjs"
+      }
+    },
+    "./languages/tier3/graphql": {
+      "import": {
+        "types": "./dist/languages/tier3/graphql.d.ts",
+        "default": "./dist/languages/tier3/graphql.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/graphql.d.cts",
+        "default": "./dist/languages/tier3/graphql.cjs"
+      }
+    },
+    "./languages/tier3/index": {
+      "import": {
+        "types": "./dist/languages/tier3/index.d.ts",
+        "default": "./dist/languages/tier3/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/index.d.cts",
+        "default": "./dist/languages/tier3/index.cjs"
+      }
+    },
+    "./languages/tier3/powershell": {
+      "import": {
+        "types": "./dist/languages/tier3/powershell.d.ts",
+        "default": "./dist/languages/tier3/powershell.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/powershell.d.cts",
+        "default": "./dist/languages/tier3/powershell.cjs"
+      }
+    },
+    "./languages/tier3/sql": {
+      "import": {
+        "types": "./dist/languages/tier3/sql.d.ts",
+        "default": "./dist/languages/tier3/sql.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/sql.d.cts",
+        "default": "./dist/languages/tier3/sql.cjs"
+      }
+    },
+    "./languages/tier3/toml": {
+      "import": {
+        "types": "./dist/languages/tier3/toml.d.ts",
+        "default": "./dist/languages/tier3/toml.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/toml.d.cts",
+        "default": "./dist/languages/tier3/toml.cjs"
+      }
+    },
+    "./languages/tier3/xml": {
+      "import": {
+        "types": "./dist/languages/tier3/xml.d.ts",
+        "default": "./dist/languages/tier3/xml.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/xml.d.cts",
+        "default": "./dist/languages/tier3/xml.cjs"
+      }
+    },
+    "./languages/tier3/yaml": {
+      "import": {
+        "types": "./dist/languages/tier3/yaml.d.ts",
+        "default": "./dist/languages/tier3/yaml.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier3/yaml.d.cts",
+        "default": "./dist/languages/tier3/yaml.cjs"
+      }
+    },
+    "./languages/tier4/csv": {
+      "import": {
+        "types": "./dist/languages/tier4/csv.d.ts",
+        "default": "./dist/languages/tier4/csv.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier4/csv.d.cts",
+        "default": "./dist/languages/tier4/csv.cjs"
+      }
+    },
+    "./languages/tier4/diff": {
+      "import": {
+        "types": "./dist/languages/tier4/diff.d.ts",
+        "default": "./dist/languages/tier4/diff.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier4/diff.d.cts",
+        "default": "./dist/languages/tier4/diff.cjs"
+      }
+    },
+    "./languages/tier4/index": {
+      "import": {
+        "types": "./dist/languages/tier4/index.d.ts",
+        "default": "./dist/languages/tier4/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier4/index.d.cts",
+        "default": "./dist/languages/tier4/index.cjs"
+      }
+    },
+    "./languages/tier4/json5": {
+      "import": {
+        "types": "./dist/languages/tier4/json5.d.ts",
+        "default": "./dist/languages/tier4/json5.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier4/json5.d.cts",
+        "default": "./dist/languages/tier4/json5.cjs"
+      }
+    },
+    "./languages/tier4/regex": {
+      "import": {
+        "types": "./dist/languages/tier4/regex.d.ts",
+        "default": "./dist/languages/tier4/regex.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier4/regex.d.cts",
+        "default": "./dist/languages/tier4/regex.cjs"
+      }
+    },
+    "./languages/tier5/apache": {
+      "import": {
+        "types": "./dist/languages/tier5/apache.d.ts",
+        "default": "./dist/languages/tier5/apache.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/apache.d.cts",
+        "default": "./dist/languages/tier5/apache.cjs"
+      }
+    },
+    "./languages/tier5/assembly": {
+      "import": {
+        "types": "./dist/languages/tier5/assembly.d.ts",
+        "default": "./dist/languages/tier5/assembly.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/assembly.d.cts",
+        "default": "./dist/languages/tier5/assembly.cjs"
+      }
+    },
+    "./languages/tier5/clojure": {
+      "import": {
+        "types": "./dist/languages/tier5/clojure.d.ts",
+        "default": "./dist/languages/tier5/clojure.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/clojure.d.cts",
+        "default": "./dist/languages/tier5/clojure.cjs"
+      }
+    },
+    "./languages/tier5/dart": {
+      "import": {
+        "types": "./dist/languages/tier5/dart.d.ts",
+        "default": "./dist/languages/tier5/dart.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/dart.d.cts",
+        "default": "./dist/languages/tier5/dart.cjs"
+      }
+    },
+    "./languages/tier5/dockerfile": {
+      "import": {
+        "types": "./dist/languages/tier5/dockerfile.d.ts",
+        "default": "./dist/languages/tier5/dockerfile.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/dockerfile.d.cts",
+        "default": "./dist/languages/tier5/dockerfile.cjs"
+      }
+    },
+    "./languages/tier5/dotenv": {
+      "import": {
+        "types": "./dist/languages/tier5/dotenv.d.ts",
+        "default": "./dist/languages/tier5/dotenv.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/dotenv.d.cts",
+        "default": "./dist/languages/tier5/dotenv.cjs"
+      }
+    },
+    "./languages/tier5/elixir": {
+      "import": {
+        "types": "./dist/languages/tier5/elixir.d.ts",
+        "default": "./dist/languages/tier5/elixir.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/elixir.d.cts",
+        "default": "./dist/languages/tier5/elixir.cjs"
+      }
+    },
+    "./languages/tier5/fsharp": {
+      "import": {
+        "types": "./dist/languages/tier5/fsharp.d.ts",
+        "default": "./dist/languages/tier5/fsharp.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/fsharp.d.cts",
+        "default": "./dist/languages/tier5/fsharp.cjs"
+      }
+    },
+    "./languages/tier5/glsl": {
+      "import": {
+        "types": "./dist/languages/tier5/glsl.d.ts",
+        "default": "./dist/languages/tier5/glsl.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/glsl.d.cts",
+        "default": "./dist/languages/tier5/glsl.cjs"
+      }
+    },
+    "./languages/tier5/haskell": {
+      "import": {
+        "types": "./dist/languages/tier5/haskell.d.ts",
+        "default": "./dist/languages/tier5/haskell.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/haskell.d.cts",
+        "default": "./dist/languages/tier5/haskell.cjs"
+      }
+    },
+    "./languages/tier5/hlsl": {
+      "import": {
+        "types": "./dist/languages/tier5/hlsl.d.ts",
+        "default": "./dist/languages/tier5/hlsl.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/hlsl.d.cts",
+        "default": "./dist/languages/tier5/hlsl.cjs"
+      }
+    },
+    "./languages/tier5/index": {
+      "import": {
+        "types": "./dist/languages/tier5/index.d.ts",
+        "default": "./dist/languages/tier5/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/index.d.cts",
+        "default": "./dist/languages/tier5/index.cjs"
+      }
+    },
+    "./languages/tier5/ini": {
+      "import": {
+        "types": "./dist/languages/tier5/ini.d.ts",
+        "default": "./dist/languages/tier5/ini.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/ini.d.cts",
+        "default": "./dist/languages/tier5/ini.cjs"
+      }
+    },
+    "./languages/tier5/latex": {
+      "import": {
+        "types": "./dist/languages/tier5/latex.d.ts",
+        "default": "./dist/languages/tier5/latex.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/latex.d.cts",
+        "default": "./dist/languages/tier5/latex.cjs"
+      }
+    },
+    "./languages/tier5/lua": {
+      "import": {
+        "types": "./dist/languages/tier5/lua.d.ts",
+        "default": "./dist/languages/tier5/lua.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/lua.d.cts",
+        "default": "./dist/languages/tier5/lua.cjs"
+      }
+    },
+    "./languages/tier5/move": {
+      "import": {
+        "types": "./dist/languages/tier5/move.d.ts",
+        "default": "./dist/languages/tier5/move.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/move.d.cts",
+        "default": "./dist/languages/tier5/move.cjs"
+      }
+    },
+    "./languages/tier5/nginx": {
+      "import": {
+        "types": "./dist/languages/tier5/nginx.d.ts",
+        "default": "./dist/languages/tier5/nginx.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/nginx.d.cts",
+        "default": "./dist/languages/tier5/nginx.cjs"
+      }
+    },
+    "./languages/tier5/nim": {
+      "import": {
+        "types": "./dist/languages/tier5/nim.d.ts",
+        "default": "./dist/languages/tier5/nim.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/nim.d.cts",
+        "default": "./dist/languages/tier5/nim.cjs"
+      }
+    },
+    "./languages/tier5/objectivec": {
+      "import": {
+        "types": "./dist/languages/tier5/objectivec.d.ts",
+        "default": "./dist/languages/tier5/objectivec.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/objectivec.d.cts",
+        "default": "./dist/languages/tier5/objectivec.cjs"
+      }
+    },
+    "./languages/tier5/odin": {
+      "import": {
+        "types": "./dist/languages/tier5/odin.d.ts",
+        "default": "./dist/languages/tier5/odin.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/odin.d.cts",
+        "default": "./dist/languages/tier5/odin.cjs"
+      }
+    },
+    "./languages/tier5/perl": {
+      "import": {
+        "types": "./dist/languages/tier5/perl.d.ts",
+        "default": "./dist/languages/tier5/perl.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/perl.d.cts",
+        "default": "./dist/languages/tier5/perl.cjs"
+      }
+    },
+    "./languages/tier5/prisma": {
+      "import": {
+        "types": "./dist/languages/tier5/prisma.d.ts",
+        "default": "./dist/languages/tier5/prisma.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/prisma.d.cts",
+        "default": "./dist/languages/tier5/prisma.cjs"
+      }
+    },
+    "./languages/tier5/r": {
+      "import": {
+        "types": "./dist/languages/tier5/r.d.ts",
+        "default": "./dist/languages/tier5/r.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/r.d.cts",
+        "default": "./dist/languages/tier5/r.cjs"
+      }
+    },
+    "./languages/tier5/scala": {
+      "import": {
+        "types": "./dist/languages/tier5/scala.d.ts",
+        "default": "./dist/languages/tier5/scala.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/scala.d.cts",
+        "default": "./dist/languages/tier5/scala.cjs"
+      }
+    },
+    "./languages/tier5/solidity": {
+      "import": {
+        "types": "./dist/languages/tier5/solidity.d.ts",
+        "default": "./dist/languages/tier5/solidity.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/solidity.d.cts",
+        "default": "./dist/languages/tier5/solidity.cjs"
+      }
+    },
+    "./languages/tier5/vlang": {
+      "import": {
+        "types": "./dist/languages/tier5/vlang.d.ts",
+        "default": "./dist/languages/tier5/vlang.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/vlang.d.cts",
+        "default": "./dist/languages/tier5/vlang.cjs"
+      }
+    },
+    "./languages/tier5/wasm": {
+      "import": {
+        "types": "./dist/languages/tier5/wasm.d.ts",
+        "default": "./dist/languages/tier5/wasm.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/wasm.d.cts",
+        "default": "./dist/languages/tier5/wasm.cjs"
+      }
+    },
+    "./languages/tier5/zig": {
+      "import": {
+        "types": "./dist/languages/tier5/zig.d.ts",
+        "default": "./dist/languages/tier5/zig.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier5/zig.d.cts",
+        "default": "./dist/languages/tier5/zig.cjs"
+      }
+    },
+    "./languages/tier6/ada": {
+      "import": {
+        "types": "./dist/languages/tier6/ada.d.ts",
+        "default": "./dist/languages/tier6/ada.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/ada.d.cts",
+        "default": "./dist/languages/tier6/ada.cjs"
+      }
+    },
+    "./languages/tier6/ansible": {
+      "import": {
+        "types": "./dist/languages/tier6/ansible.d.ts",
+        "default": "./dist/languages/tier6/ansible.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/ansible.d.cts",
+        "default": "./dist/languages/tier6/ansible.cjs"
+      }
+    },
+    "./languages/tier6/batch": {
+      "import": {
+        "types": "./dist/languages/tier6/batch.d.ts",
+        "default": "./dist/languages/tier6/batch.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/batch.d.cts",
+        "default": "./dist/languages/tier6/batch.cjs"
+      }
+    },
+    "./languages/tier6/cmake": {
+      "import": {
+        "types": "./dist/languages/tier6/cmake.d.ts",
+        "default": "./dist/languages/tier6/cmake.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/cmake.d.cts",
+        "default": "./dist/languages/tier6/cmake.cjs"
+      }
+    },
+    "./languages/tier6/cobol": {
+      "import": {
+        "types": "./dist/languages/tier6/cobol.d.ts",
+        "default": "./dist/languages/tier6/cobol.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/cobol.d.cts",
+        "default": "./dist/languages/tier6/cobol.cjs"
+      }
+    },
+    "./languages/tier6/coffeescript": {
+      "import": {
+        "types": "./dist/languages/tier6/coffeescript.d.ts",
+        "default": "./dist/languages/tier6/coffeescript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/coffeescript.d.cts",
+        "default": "./dist/languages/tier6/coffeescript.cjs"
+      }
+    },
+    "./languages/tier6/commonlisp": {
+      "import": {
+        "types": "./dist/languages/tier6/commonlisp.d.ts",
+        "default": "./dist/languages/tier6/commonlisp.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/commonlisp.d.cts",
+        "default": "./dist/languages/tier6/commonlisp.cjs"
+      }
+    },
+    "./languages/tier6/crystal": {
+      "import": {
+        "types": "./dist/languages/tier6/crystal.d.ts",
+        "default": "./dist/languages/tier6/crystal.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/crystal.d.cts",
+        "default": "./dist/languages/tier6/crystal.cjs"
+      }
+    },
+    "./languages/tier6/d": {
+      "import": {
+        "types": "./dist/languages/tier6/d.d.ts",
+        "default": "./dist/languages/tier6/d.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/d.d.cts",
+        "default": "./dist/languages/tier6/d.cjs"
+      }
+    },
+    "./languages/tier6/docker": {
+      "import": {
+        "types": "./dist/languages/tier6/docker.d.ts",
+        "default": "./dist/languages/tier6/docker.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/docker.d.cts",
+        "default": "./dist/languages/tier6/docker.cjs"
+      }
+    },
+    "./languages/tier6/ejs": {
+      "import": {
+        "types": "./dist/languages/tier6/ejs.d.ts",
+        "default": "./dist/languages/tier6/ejs.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/ejs.d.cts",
+        "default": "./dist/languages/tier6/ejs.cjs"
+      }
+    },
+    "./languages/tier6/elm": {
+      "import": {
+        "types": "./dist/languages/tier6/elm.d.ts",
+        "default": "./dist/languages/tier6/elm.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/elm.d.cts",
+        "default": "./dist/languages/tier6/elm.cjs"
+      }
+    },
+    "./languages/tier6/erlang": {
+      "import": {
+        "types": "./dist/languages/tier6/erlang.d.ts",
+        "default": "./dist/languages/tier6/erlang.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/erlang.d.cts",
+        "default": "./dist/languages/tier6/erlang.cjs"
+      }
+    },
+    "./languages/tier6/fortran": {
+      "import": {
+        "types": "./dist/languages/tier6/fortran.d.ts",
+        "default": "./dist/languages/tier6/fortran.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/fortran.d.cts",
+        "default": "./dist/languages/tier6/fortran.cjs"
+      }
+    },
+    "./languages/tier6/gradle": {
+      "import": {
+        "types": "./dist/languages/tier6/gradle.d.ts",
+        "default": "./dist/languages/tier6/gradle.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/gradle.d.cts",
+        "default": "./dist/languages/tier6/gradle.cjs"
+      }
+    },
+    "./languages/tier6/groovy": {
+      "import": {
+        "types": "./dist/languages/tier6/groovy.d.ts",
+        "default": "./dist/languages/tier6/groovy.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/groovy.d.cts",
+        "default": "./dist/languages/tier6/groovy.cjs"
+      }
+    },
+    "./languages/tier6/handlebars": {
+      "import": {
+        "types": "./dist/languages/tier6/handlebars.d.ts",
+        "default": "./dist/languages/tier6/handlebars.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/handlebars.d.cts",
+        "default": "./dist/languages/tier6/handlebars.cjs"
+      }
+    },
+    "./languages/tier6/index": {
+      "import": {
+        "types": "./dist/languages/tier6/index.d.ts",
+        "default": "./dist/languages/tier6/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/index.d.cts",
+        "default": "./dist/languages/tier6/index.cjs"
+      }
+    },
+    "./languages/tier6/julia": {
+      "import": {
+        "types": "./dist/languages/tier6/julia.d.ts",
+        "default": "./dist/languages/tier6/julia.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/julia.d.cts",
+        "default": "./dist/languages/tier6/julia.cjs"
+      }
+    },
+    "./languages/tier6/less": {
+      "import": {
+        "types": "./dist/languages/tier6/less.d.ts",
+        "default": "./dist/languages/tier6/less.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/less.d.cts",
+        "default": "./dist/languages/tier6/less.cjs"
+      }
+    },
+    "./languages/tier6/liquid": {
+      "import": {
+        "types": "./dist/languages/tier6/liquid.d.ts",
+        "default": "./dist/languages/tier6/liquid.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/liquid.d.cts",
+        "default": "./dist/languages/tier6/liquid.cjs"
+      }
+    },
+    "./languages/tier6/makefile": {
+      "import": {
+        "types": "./dist/languages/tier6/makefile.d.ts",
+        "default": "./dist/languages/tier6/makefile.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/makefile.d.cts",
+        "default": "./dist/languages/tier6/makefile.cjs"
+      }
+    },
+    "./languages/tier6/matlab": {
+      "import": {
+        "types": "./dist/languages/tier6/matlab.d.ts",
+        "default": "./dist/languages/tier6/matlab.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/matlab.d.cts",
+        "default": "./dist/languages/tier6/matlab.cjs"
+      }
+    },
+    "./languages/tier6/nunjucks": {
+      "import": {
+        "types": "./dist/languages/tier6/nunjucks.d.ts",
+        "default": "./dist/languages/tier6/nunjucks.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/nunjucks.d.cts",
+        "default": "./dist/languages/tier6/nunjucks.cjs"
+      }
+    },
+    "./languages/tier6/ocaml": {
+      "import": {
+        "types": "./dist/languages/tier6/ocaml.d.ts",
+        "default": "./dist/languages/tier6/ocaml.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/ocaml.d.cts",
+        "default": "./dist/languages/tier6/ocaml.cjs"
+      }
+    },
+    "./languages/tier6/pascal": {
+      "import": {
+        "types": "./dist/languages/tier6/pascal.d.ts",
+        "default": "./dist/languages/tier6/pascal.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/pascal.d.cts",
+        "default": "./dist/languages/tier6/pascal.cjs"
+      }
+    },
+    "./languages/tier6/protobuf": {
+      "import": {
+        "types": "./dist/languages/tier6/protobuf.d.ts",
+        "default": "./dist/languages/tier6/protobuf.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/protobuf.d.cts",
+        "default": "./dist/languages/tier6/protobuf.cjs"
+      }
+    },
+    "./languages/tier6/pug": {
+      "import": {
+        "types": "./dist/languages/tier6/pug.d.ts",
+        "default": "./dist/languages/tier6/pug.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/pug.d.cts",
+        "default": "./dist/languages/tier6/pug.cjs"
+      }
+    },
+    "./languages/tier6/purescript": {
+      "import": {
+        "types": "./dist/languages/tier6/purescript.d.ts",
+        "default": "./dist/languages/tier6/purescript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/purescript.d.cts",
+        "default": "./dist/languages/tier6/purescript.cjs"
+      }
+    },
+    "./languages/tier6/reasonml": {
+      "import": {
+        "types": "./dist/languages/tier6/reasonml.d.ts",
+        "default": "./dist/languages/tier6/reasonml.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/reasonml.d.cts",
+        "default": "./dist/languages/tier6/reasonml.cjs"
+      }
+    },
+    "./languages/tier6/rescript": {
+      "import": {
+        "types": "./dist/languages/tier6/rescript.d.ts",
+        "default": "./dist/languages/tier6/rescript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/rescript.d.cts",
+        "default": "./dist/languages/tier6/rescript.cjs"
+      }
+    },
+    "./languages/tier6/scheme": {
+      "import": {
+        "types": "./dist/languages/tier6/scheme.d.ts",
+        "default": "./dist/languages/tier6/scheme.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/scheme.d.cts",
+        "default": "./dist/languages/tier6/scheme.cjs"
+      }
+    },
+    "./languages/tier6/scss": {
+      "import": {
+        "types": "./dist/languages/tier6/scss.d.ts",
+        "default": "./dist/languages/tier6/scss.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/scss.d.cts",
+        "default": "./dist/languages/tier6/scss.cjs"
+      }
+    },
+    "./languages/tier6/svelte": {
+      "import": {
+        "types": "./dist/languages/tier6/svelte.d.ts",
+        "default": "./dist/languages/tier6/svelte.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/svelte.d.cts",
+        "default": "./dist/languages/tier6/svelte.cjs"
+      }
+    },
+    "./languages/tier6/terraform": {
+      "import": {
+        "types": "./dist/languages/tier6/terraform.d.ts",
+        "default": "./dist/languages/tier6/terraform.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/terraform.d.cts",
+        "default": "./dist/languages/tier6/terraform.cjs"
+      }
+    },
+    "./languages/tier6/twig": {
+      "import": {
+        "types": "./dist/languages/tier6/twig.d.ts",
+        "default": "./dist/languages/tier6/twig.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/twig.d.cts",
+        "default": "./dist/languages/tier6/twig.cjs"
+      }
+    },
+    "./languages/tier6/verilog": {
+      "import": {
+        "types": "./dist/languages/tier6/verilog.d.ts",
+        "default": "./dist/languages/tier6/verilog.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/verilog.d.cts",
+        "default": "./dist/languages/tier6/verilog.cjs"
+      }
+    },
+    "./languages/tier6/vue": {
+      "import": {
+        "types": "./dist/languages/tier6/vue.d.ts",
+        "default": "./dist/languages/tier6/vue.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier6/vue.d.cts",
+        "default": "./dist/languages/tier6/vue.cjs"
+      }
+    },
+    "./languages/tier7/angelscript": {
+      "import": {
+        "types": "./dist/languages/tier7/angelscript.d.ts",
+        "default": "./dist/languages/tier7/angelscript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/angelscript.d.cts",
+        "default": "./dist/languages/tier7/angelscript.cjs"
+      }
+    },
+    "./languages/tier7/applescript": {
+      "import": {
+        "types": "./dist/languages/tier7/applescript.d.ts",
+        "default": "./dist/languages/tier7/applescript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/applescript.d.cts",
+        "default": "./dist/languages/tier7/applescript.cjs"
+      }
+    },
+    "./languages/tier7/arm": {
+      "import": {
+        "types": "./dist/languages/tier7/arm.d.ts",
+        "default": "./dist/languages/tier7/arm.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/arm.d.cts",
+        "default": "./dist/languages/tier7/arm.cjs"
+      }
+    },
+    "./languages/tier7/autohotkey": {
+      "import": {
+        "types": "./dist/languages/tier7/autohotkey.d.ts",
+        "default": "./dist/languages/tier7/autohotkey.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/autohotkey.d.cts",
+        "default": "./dist/languages/tier7/autohotkey.cjs"
+      }
+    },
+    "./languages/tier7/autoit": {
+      "import": {
+        "types": "./dist/languages/tier7/autoit.d.ts",
+        "default": "./dist/languages/tier7/autoit.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/autoit.d.cts",
+        "default": "./dist/languages/tier7/autoit.cjs"
+      }
+    },
+    "./languages/tier7/awk": {
+      "import": {
+        "types": "./dist/languages/tier7/awk.d.ts",
+        "default": "./dist/languages/tier7/awk.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/awk.d.cts",
+        "default": "./dist/languages/tier7/awk.cjs"
+      }
+    },
+    "./languages/tier7/basic": {
+      "import": {
+        "types": "./dist/languages/tier7/basic.d.ts",
+        "default": "./dist/languages/tier7/basic.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/basic.d.cts",
+        "default": "./dist/languages/tier7/basic.cjs"
+      }
+    },
+    "./languages/tier7/befunge": {
+      "import": {
+        "types": "./dist/languages/tier7/befunge.d.ts",
+        "default": "./dist/languages/tier7/befunge.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/befunge.d.cts",
+        "default": "./dist/languages/tier7/befunge.cjs"
+      }
+    },
+    "./languages/tier7/brainfuck": {
+      "import": {
+        "types": "./dist/languages/tier7/brainfuck.d.ts",
+        "default": "./dist/languages/tier7/brainfuck.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/brainfuck.d.cts",
+        "default": "./dist/languages/tier7/brainfuck.cjs"
+      }
+    },
+    "./languages/tier7/cassandra": {
+      "import": {
+        "types": "./dist/languages/tier7/cassandra.d.ts",
+        "default": "./dist/languages/tier7/cassandra.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/cassandra.d.cts",
+        "default": "./dist/languages/tier7/cassandra.cjs"
+      }
+    },
+    "./languages/tier7/clipper": {
+      "import": {
+        "types": "./dist/languages/tier7/clipper.d.ts",
+        "default": "./dist/languages/tier7/clipper.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/clipper.d.cts",
+        "default": "./dist/languages/tier7/clipper.cjs"
+      }
+    },
+    "./languages/tier7/cue": {
+      "import": {
+        "types": "./dist/languages/tier7/cue.d.ts",
+        "default": "./dist/languages/tier7/cue.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/cue.d.cts",
+        "default": "./dist/languages/tier7/cue.cjs"
+      }
+    },
+    "./languages/tier7/dhall": {
+      "import": {
+        "types": "./dist/languages/tier7/dhall.d.ts",
+        "default": "./dist/languages/tier7/dhall.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/dhall.d.cts",
+        "default": "./dist/languages/tier7/dhall.cjs"
+      }
+    },
+    "./languages/tier7/examples": {
+      "import": {
+        "types": "./dist/languages/tier7/examples.d.ts",
+        "default": "./dist/languages/tier7/examples.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/examples.d.cts",
+        "default": "./dist/languages/tier7/examples.cjs"
+      }
+    },
+    "./languages/tier7/fish": {
+      "import": {
+        "types": "./dist/languages/tier7/fish.d.ts",
+        "default": "./dist/languages/tier7/fish.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/fish.d.cts",
+        "default": "./dist/languages/tier7/fish.cjs"
+      }
+    },
+    "./languages/tier7/foxpro": {
+      "import": {
+        "types": "./dist/languages/tier7/foxpro.d.ts",
+        "default": "./dist/languages/tier7/foxpro.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/foxpro.d.cts",
+        "default": "./dist/languages/tier7/foxpro.cjs"
+      }
+    },
+    "./languages/tier7/gdscript": {
+      "import": {
+        "types": "./dist/languages/tier7/gdscript.d.ts",
+        "default": "./dist/languages/tier7/gdscript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/gdscript.d.cts",
+        "default": "./dist/languages/tier7/gdscript.cjs"
+      }
+    },
+    "./languages/tier7/hcl": {
+      "import": {
+        "types": "./dist/languages/tier7/hcl.d.ts",
+        "default": "./dist/languages/tier7/hcl.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/hcl.d.cts",
+        "default": "./dist/languages/tier7/hcl.cjs"
+      }
+    },
+    "./languages/tier7/hiveql": {
+      "import": {
+        "types": "./dist/languages/tier7/hiveql.d.ts",
+        "default": "./dist/languages/tier7/hiveql.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/hiveql.d.cts",
+        "default": "./dist/languages/tier7/hiveql.cjs"
+      }
+    },
+    "./languages/tier7/hocon": {
+      "import": {
+        "types": "./dist/languages/tier7/hocon.d.ts",
+        "default": "./dist/languages/tier7/hocon.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/hocon.d.cts",
+        "default": "./dist/languages/tier7/hocon.cjs"
+      }
+    },
+    "./languages/tier7/index": {
+      "import": {
+        "types": "./dist/languages/tier7/index.d.ts",
+        "default": "./dist/languages/tier7/index.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/index.d.cts",
+        "default": "./dist/languages/tier7/index.cjs"
+      }
+    },
+    "./languages/tier7/jq": {
+      "import": {
+        "types": "./dist/languages/tier7/jq.d.ts",
+        "default": "./dist/languages/tier7/jq.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/jq.d.cts",
+        "default": "./dist/languages/tier7/jq.cjs"
+      }
+    },
+    "./languages/tier7/jsonnet": {
+      "import": {
+        "types": "./dist/languages/tier7/jsonnet.d.ts",
+        "default": "./dist/languages/tier7/jsonnet.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/jsonnet.d.cts",
+        "default": "./dist/languages/tier7/jsonnet.cjs"
+      }
+    },
+    "./languages/tier7/ksh": {
+      "import": {
+        "types": "./dist/languages/tier7/ksh.d.ts",
+        "default": "./dist/languages/tier7/ksh.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/ksh.d.cts",
+        "default": "./dist/languages/tier7/ksh.cjs"
+      }
+    },
+    "./languages/tier7/maxima": {
+      "import": {
+        "types": "./dist/languages/tier7/maxima.d.ts",
+        "default": "./dist/languages/tier7/maxima.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/maxima.d.cts",
+        "default": "./dist/languages/tier7/maxima.cjs"
+      }
+    },
+    "./languages/tier7/mips": {
+      "import": {
+        "types": "./dist/languages/tier7/mips.d.ts",
+        "default": "./dist/languages/tier7/mips.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/mips.d.cts",
+        "default": "./dist/languages/tier7/mips.cjs"
+      }
+    },
+    "./languages/tier7/mongodb": {
+      "import": {
+        "types": "./dist/languages/tier7/mongodb.d.ts",
+        "default": "./dist/languages/tier7/mongodb.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/mongodb.d.cts",
+        "default": "./dist/languages/tier7/mongodb.cjs"
+      }
+    },
+    "./languages/tier7/nasm": {
+      "import": {
+        "types": "./dist/languages/tier7/nasm.d.ts",
+        "default": "./dist/languages/tier7/nasm.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/nasm.d.cts",
+        "default": "./dist/languages/tier7/nasm.cjs"
+      }
+    },
+    "./languages/tier7/postcss": {
+      "import": {
+        "types": "./dist/languages/tier7/postcss.d.ts",
+        "default": "./dist/languages/tier7/postcss.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/postcss.d.cts",
+        "default": "./dist/languages/tier7/postcss.cjs"
+      }
+    },
+    "./languages/tier7/redis": {
+      "import": {
+        "types": "./dist/languages/tier7/redis.d.ts",
+        "default": "./dist/languages/tier7/redis.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/redis.d.cts",
+        "default": "./dist/languages/tier7/redis.cjs"
+      }
+    },
+    "./languages/tier7/sas": {
+      "import": {
+        "types": "./dist/languages/tier7/sas.d.ts",
+        "default": "./dist/languages/tier7/sas.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/sas.d.cts",
+        "default": "./dist/languages/tier7/sas.cjs"
+      }
+    },
+    "./languages/tier7/sass": {
+      "import": {
+        "types": "./dist/languages/tier7/sass.d.ts",
+        "default": "./dist/languages/tier7/sass.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/sass.d.cts",
+        "default": "./dist/languages/tier7/sass.cjs"
+      }
+    },
+    "./languages/tier7/sed": {
+      "import": {
+        "types": "./dist/languages/tier7/sed.d.ts",
+        "default": "./dist/languages/tier7/sed.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/sed.d.cts",
+        "default": "./dist/languages/tier7/sed.cjs"
+      }
+    },
+    "./languages/tier7/sparql": {
+      "import": {
+        "types": "./dist/languages/tier7/sparql.d.ts",
+        "default": "./dist/languages/tier7/sparql.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/sparql.d.cts",
+        "default": "./dist/languages/tier7/sparql.cjs"
+      }
+    },
+    "./languages/tier7/stata": {
+      "import": {
+        "types": "./dist/languages/tier7/stata.d.ts",
+        "default": "./dist/languages/tier7/stata.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/stata.d.cts",
+        "default": "./dist/languages/tier7/stata.cjs"
+      }
+    },
+    "./languages/tier7/stylus": {
+      "import": {
+        "types": "./dist/languages/tier7/stylus.d.ts",
+        "default": "./dist/languages/tier7/stylus.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/stylus.d.cts",
+        "default": "./dist/languages/tier7/stylus.cjs"
+      }
+    },
+    "./languages/tier7/systemverilog": {
+      "import": {
+        "types": "./dist/languages/tier7/systemverilog.d.ts",
+        "default": "./dist/languages/tier7/systemverilog.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/systemverilog.d.cts",
+        "default": "./dist/languages/tier7/systemverilog.cjs"
+      }
+    },
+    "./languages/tier7/tcl": {
+      "import": {
+        "types": "./dist/languages/tier7/tcl.d.ts",
+        "default": "./dist/languages/tier7/tcl.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/tcl.d.cts",
+        "default": "./dist/languages/tier7/tcl.cjs"
+      }
+    },
+    "./languages/tier7/tcsh": {
+      "import": {
+        "types": "./dist/languages/tier7/tcsh.d.ts",
+        "default": "./dist/languages/tier7/tcsh.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/tcsh.d.cts",
+        "default": "./dist/languages/tier7/tcsh.cjs"
+      }
+    },
+    "./languages/tier7/unrealscript": {
+      "import": {
+        "types": "./dist/languages/tier7/unrealscript.d.ts",
+        "default": "./dist/languages/tier7/unrealscript.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/unrealscript.d.cts",
+        "default": "./dist/languages/tier7/unrealscript.cjs"
+      }
+    },
+    "./languages/tier7/vhdl": {
+      "import": {
+        "types": "./dist/languages/tier7/vhdl.d.ts",
+        "default": "./dist/languages/tier7/vhdl.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/vhdl.d.cts",
+        "default": "./dist/languages/tier7/vhdl.cjs"
+      }
+    },
+    "./languages/tier7/whitespace": {
+      "import": {
+        "types": "./dist/languages/tier7/whitespace.d.ts",
+        "default": "./dist/languages/tier7/whitespace.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/whitespace.d.cts",
+        "default": "./dist/languages/tier7/whitespace.cjs"
+      }
+    },
+    "./languages/tier7/xpath": {
+      "import": {
+        "types": "./dist/languages/tier7/xpath.d.ts",
+        "default": "./dist/languages/tier7/xpath.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/xpath.d.cts",
+        "default": "./dist/languages/tier7/xpath.cjs"
+      }
+    },
+    "./languages/tier7/xquery": {
+      "import": {
+        "types": "./dist/languages/tier7/xquery.d.ts",
+        "default": "./dist/languages/tier7/xquery.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/xquery.d.cts",
+        "default": "./dist/languages/tier7/xquery.cjs"
+      }
+    },
+    "./languages/tier7/zsh": {
+      "import": {
+        "types": "./dist/languages/tier7/zsh.d.ts",
+        "default": "./dist/languages/tier7/zsh.js"
+      },
+      "require": {
+        "types": "./dist/languages/tier7/zsh.d.cts",
+        "default": "./dist/languages/tier7/zsh.cjs"
       }
     },
     "./themes": {
       "import": {
-        "types": "./dist/types/themes/index.d.ts",
-        "default": "./dist/esm/themes/index.js"
+        "types": "./dist/themes/index.d.ts",
+        "default": "./dist/themes/index.js"
       },
       "require": {
-        "types": "./dist/cjs/themes/index.d.ts",
-        "default": "./dist/cjs/themes/index.js"
+        "types": "./dist/themes/index.d.cts",
+        "default": "./dist/themes/index.cjs"
       }
     },
     "./transformers": {
       "import": {
-        "types": "./dist/types/plugins/transformer.d.ts",
-        "default": "./dist/esm/plugins/transformer.js"
+        "types": "./dist/plugins/transformer.d.ts",
+        "default": "./dist/plugins/transformer.js"
       },
       "require": {
-        "types": "./dist/cjs/plugins/transformer.d.ts",
-        "default": "./dist/cjs/plugins/transformer.js"
+        "types": "./dist/plugins/transformer.d.cts",
+        "default": "./dist/plugins/transformer.cjs"
       }
     },
     "./package.json": "./package.json"
@@ -106,14 +2049,11 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:package": "node scripts/check-package.mjs",
-    "typecheck": "tsc --noEmit -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
     "lint": "eslint src tests --max-warnings=0",
     "check": "npm run lint && npm run typecheck && npm run test:coverage",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
-    "build": "npm run clean && npm run build:esm && npm run build:cjs && npm run build:types && npm run build:browser",
-    "build:esm": "tsc -p tsconfig.build.json --outDir dist/esm",
-    "build:cjs": "tsc -p tsconfig.cjs.json --outDir dist/cjs && node -e \"require('fs').writeFileSync('dist/cjs/package.json', JSON.stringify({type:'commonjs'})+'\\\\n')\"",
-    "build:types": "tsc -p tsconfig.build.json --outDir dist/types --declaration --emitDeclarationOnly",
+    "build": "tsup && npm run build:browser",
     "build:browser": "node scripts/build-browser.js",
     "format": "prettier --write .",
     "prepublishOnly": "npm run check && npm run build && npm run test:package",
@@ -124,28 +2064,37 @@
     "website:build": "npm run build && npm run website:sync && cd website && npm run build"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=18"
   },
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.0",
     "@types/node": "^20.10.0",
     "@types/react": "^18.2.45",
     "@types/react-dom": "^18.2.18",
-    "@typescript-eslint/eslint-plugin": "^8.74.0",
-    "@typescript-eslint/parser": "^8.74.0",
     "@vitest/coverage-v8": "^4.1.12",
     "esbuild": "^0.27.2",
-    "eslint": "^8.57.1",
+    "eslint": "^10.0.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.0.0",
     "prettier": "^3.1.1",
+    "publint": "^0.3.25",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "typescript": "^5.3.3",
+    "tsup": "^8.5.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
     "vitest": "^4.1.12"
   },
   "peerDependencies": {
+    "@types/react": ">=17.0.0",
     "react": ">=17.0.0",
     "react-dom": ">=17.0.0"
   },
   "peerDependenciesMeta": {
+    "@types/react": {
+      "optional": true
+    },
     "react": {
       "optional": true
     },

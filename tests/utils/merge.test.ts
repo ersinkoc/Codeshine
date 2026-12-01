@@ -139,7 +139,7 @@ describe('mergeWithDefaults', () => {
 describe('deepMerge prototype safety', () => {
   it('ignores __proto__ keys from parsed JSON', () => {
     const source = JSON.parse('{"__proto__":{"polluted":true},"a":1}') as Record<string, unknown>;
-    const result = deepMerge({} as Record<string, unknown>, source);
+    const result = deepMerge({}, source);
 
     expect(Object.getPrototypeOf(result)).toBe(Object.prototype);
     expect((result as { polluted?: boolean }).polluted).toBeUndefined();
@@ -152,7 +152,7 @@ describe('deepMerge prototype safety', () => {
       string,
       unknown
     >;
-    const result = deepMerge({ keep: 1 } as Record<string, unknown>, source);
+    const result = deepMerge({ keep: 1 }, source);
 
     expect(result).toEqual({ keep: 1 });
     expect(result.constructor).toBe(Object);
@@ -164,7 +164,7 @@ describe('deepMerge prototype safety', () => {
       string,
       unknown
     >;
-    const result = deepMerge({ colors: { fg: '#fff' } } as Record<string, unknown>, source);
+    const result = deepMerge({ colors: { fg: '#fff' } }, source);
 
     expect(result.colors).toEqual({ fg: '#fff', bg: '#000' });
     expect(Object.getPrototypeOf(result.colors)).toBe(Object.prototype);

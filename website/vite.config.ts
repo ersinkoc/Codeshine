@@ -13,10 +13,10 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, './src'),
       // Use local codeshine build instead of npm package
-      '@oxog/codeshine/react': resolve(__dirname, './lib/codeshine/esm/renderers/react/index.js'),
-      '@oxog/codeshine/themes': resolve(__dirname, './lib/codeshine/esm/themes/index.js'),
-      '@oxog/codeshine/languages': resolve(__dirname, './lib/codeshine/esm/languages/index.js'),
-      '@oxog/codeshine': resolve(__dirname, './lib/codeshine/esm/index.js'),
+      '@oxog/codeshine/react': resolve(__dirname, './lib/codeshine/renderers/react/index.js'),
+      '@oxog/codeshine/themes': resolve(__dirname, './lib/codeshine/themes/index.js'),
+      '@oxog/codeshine/languages': resolve(__dirname, './lib/codeshine/languages/index.js'),
+      '@oxog/codeshine': resolve(__dirname, './lib/codeshine/index.js'),
     },
   },
   build: {

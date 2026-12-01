@@ -2,6 +2,8 @@
  * Theme types for Codeshine
  */
 
+import type { Theme } from '../core/types.js';
+
 export type {
   Theme,
   ThemeColors,
@@ -15,10 +17,10 @@ export type {
  * Theme registry interface
  */
 export interface ThemeRegistry {
-  register(theme: import('../core/types.js').Theme): void;
-  get(name: string): import('../core/types.js').Theme | undefined;
+  register(theme: Theme): void;
+  get(name: string): Theme | undefined;
   has(name: string): boolean;
-  getAll(): import('../core/types.js').Theme[];
+  getAll(): Theme[];
   getNames(): string[];
 }
 

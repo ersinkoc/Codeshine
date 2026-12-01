@@ -3,7 +3,7 @@
  */
 
 import type { ReactNode, CSSProperties } from 'react';
-import type { HighlightOptions, Theme, LineRange, DiffLines, HighlightRange } from '../../core/types.js';
+import type { HighlightOptions, Theme, LineRange, DiffLines, HighlightRange, Token } from '../../core/types.js';
 
 /**
  * CodeBlock component props
@@ -81,7 +81,7 @@ export interface UseHighlightOptions extends Omit<HighlightOptions, 'theme'> {
  */
 export interface UseHighlightResult {
   html: string;
-  tokens: import('../../core/types.js').Token[];
+  tokens: Token[];
   loading: boolean;
 }
 

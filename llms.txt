@@ -256,11 +256,11 @@ interface Theme {
 
 | Format | Path | Description |
 |--------|------|-------------|
-| ESM | dist/esm/index.js | Modern ES modules |
-| CJS | dist/cjs/index.js | CommonJS for Node.js |
+| ESM | dist/index.js | Modern ES modules |
+| CJS | dist/index.cjs | CommonJS for Node.js |
 | Browser ESM | dist/browser/codeshine.esm.min.js | Minified ESM for browsers |
 | Browser IIFE | dist/browser/codeshine.iife.min.js | For older browsers |
-| Types | dist/types/index.d.ts | TypeScript declarations |
+| Types | dist/index.d.ts, dist/index.d.cts | TypeScript declarations (ESM, CommonJS) |
 
 ## CDN Usage
 
