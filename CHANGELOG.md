@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-02
+
 ### Changed
 
 - Built with tsup instead of `tsc`: ESM `.js` and CommonJS `.cjs` files with `.d.ts`/`.d.cts` declarations directly under `dist/` (was `dist/esm`, `dist/cjs` and `dist/types`), with shared chunks so every entry point uses the same registries and classes. `main`, `module`, `types` and every `exports` target point to the new files; the exported names and types of every entry point are unchanged, and `dist/browser/*` (CDN bundles, `unpkg`/`jsdelivr`) is unchanged. Deep imports of `dist/esm/…`, `dist/cjs/…` or `dist/types/…` files (outside `exports`) no longer resolve.
@@ -187,4 +189,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/ersinkoc/Codeshine/compare/v1.1.1...v1.2.0
