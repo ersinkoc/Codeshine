@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-02
+
 ### Documentation
 - README examples are run by the test suite (`tests/readme/readme-examples.test.tsx`), which fails when a README example changes without the test. Fixed the examples that did not work as written: the Themes example now imports `highlight`; the Diff View code no longer starts with an empty line (which shifted `removed: [2]` onto the `function` line) or carries literal `-`/`+` prefixes (the diff gutter adds the markers); the Custom Plugins transformer uses the `post(html)` hook, since `phase: 'post'` / `transform` are not `Transformer` fields and were silently ignored.
 
@@ -216,7 +218,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.4.0...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.4.1...HEAD
+[1.4.1]: https://github.com/ersinkoc/Codeshine/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ersinkoc/Codeshine/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ersinkoc/Codeshine/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/ersinkoc/Codeshine/compare/v1.2.0...v1.2.1
