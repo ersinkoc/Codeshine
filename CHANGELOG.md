@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-02
+
 ### Fixed
 - `highlightWords` with an empty string (`highlightWords: ['']`, e.g. an empty search box) no longer hangs: the word matched at the same position forever and grew the output until it failed with `RangeError: Invalid string length`. Empty words are ignored.
 - `highlightWords` entries that start with `&`, `<`, `>`, `"` or `'` (`'&&'`, `'<'`, `"'q'"`) are highlighted; they never matched before.
@@ -194,5 +196,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/ersinkoc/Codeshine/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ersinkoc/Codeshine/compare/v1.1.1...v1.2.0
