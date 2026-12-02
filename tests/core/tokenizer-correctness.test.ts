@@ -12,6 +12,7 @@ import { jsx } from '../../src/languages/tier1/jsx.js';
 import { tsx } from '../../src/languages/tier1/tsx.js';
 import { vue } from '../../src/languages/tier6/vue.js';
 import { html } from '../../src/languages/tier1/html.js';
+import { markdown } from '../../src/languages/tier1/markdown.js';
 import type { Token } from '../../src/core/types.js';
 
 const ofType = (tokens: Token[], type: string) =>
@@ -80,6 +81,40 @@ describe('template literals', () => {
     expect(tokens.some((t) => t.line === 4 && t.type === 'keyword' && t.value === 'const')).toBe(
       true
     );
+  });
+
+  it('recognises interpolations on every line of a multi-line template literal', () => {
+    for (const language of [javascript, typescript]) {
+      const code = 'const s = `a ${x}\n  ${y}\n  ${"`"} b`; const n = 1;';
+      const tokens = tokenize(code, language);
+
+      expect(joined(tokens)).toBe(code);
+      expect(
+        tokens.filter((t) => t.type === 'interpolation').map((t) => `${t.line}:${t.value}`)
+      ).toEqual(['1:${x}', '2:${y}', '3:${"`"}']);
+      // The backtick inside `${"`"}` does not end the literal; ` b`` does.
+      expect(tokens.some((t) => t.line === 3 && t.type === 'keyword' && t.value === 'const')).toBe(
+        true
+      );
+    }
+  });
+});
+
+describe('markdown fences', () => {
+  const typeOf = (code: string, needle: string) =>
+    tokenize(code, markdown).find((t) => t.value.includes(needle))?.type;
+
+  it('opens a fence only at the start of a line', () => {
+    expect(typeOf('Wrap code in ``` fences.\n\n# Heading', '# Heading')).toBe('keyword');
+    expect(typeOf('The PID is in $$ here.\n\n# Heading', '# Heading')).toBe('keyword');
+    expect(typeOf('a $$x^2$$ b', '$$x^2$$')).toBe('string');
+  });
+
+  it('closes a fence only at the start of a line', () => {
+    const code = '```js\nconst s = "```";\n  ```\n\n# Heading';
+    expect(joined(tokenize(code, markdown))).toBe(code);
+    expect(typeOf(code, 'const s')).toBe('string');
+    expect(typeOf(code, '# Heading')).toBe('keyword');
   });
 });
 

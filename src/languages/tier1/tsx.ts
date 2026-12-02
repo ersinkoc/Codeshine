@@ -13,7 +13,9 @@ export const tsx = extendLang(typescript, {
 
   patterns: [
     // JSX self-closing tags
-    { pattern: /<[A-Z][\w.]*\s*[^>]*\/>/, type: 'tag' },
+    // (same rule as `<[A-Z][\w.]*\s*[^>]*\/>`, without its quadratic
+    // backtracking over a long tag name)
+    { pattern: /<[A-Z][^>]*\/>/, type: 'tag' },
 
     // JSX opening tags
     { pattern: /<[A-Z][\w.]*/, type: 'tag' },

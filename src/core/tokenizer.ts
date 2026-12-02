@@ -96,11 +96,14 @@ function isContextualCall(
 function findStringStart(
   code: string,
   pos: number,
-  strings: StringDefinition[] | undefined
+  strings: StringDefinition[] | undefined,
+  lineIndent: number
 ): StringDefinition | null {
   if (!strings) return null;
 
   for (const strDef of strings) {
+    // `lineIndent` is the index of the line's first non-whitespace character.
+    if (strDef.lineStart && pos !== lineIndent) continue;
     if (typeof strDef.start === 'string') {
       if (code.slice(pos, pos + strDef.start.length) === strDef.start) {
         return strDef;
@@ -365,6 +368,75 @@ function isStringEnd(
 }
 
 /**
+ * Scan string contents from `from` to the end delimiter or the end of the line.
+ *
+ * Shared by a string opened on this line and one continued from a previous
+ * line, so interpolations are recognised on every line of a multi-line string.
+ * With `endAt`, only an end delimiter starting at that index counts.
+ */
+function scanString(
+  line: string,
+  from: number,
+  strDef: StringDefinition,
+  lineNumber: number,
+  endAt?: number
+): { endIndex: number; interpolations: Token[] } {
+  const interpolations: Token[] = [];
+  let i = from;
+  let escaped = false;
+
+  while (i < line.length) {
+    if (escaped) {
+      escaped = false;
+      i++;
+      continue;
+    }
+
+    if (strDef.escape && line[i] === strDef.escape) {
+      escaped = true;
+      i++;
+      continue;
+    }
+
+    // Check for interpolation
+    if (strDef.interpolation) {
+      const interpStart = strDef.interpolation.start;
+      if (interpStart.length > 0 && line.slice(i, i + interpStart.length) === interpStart) {
+        // Find matching end
+        let depth = 1;
+        let interpEnd = i + interpStart.length;
+        while (interpEnd < line.length && depth > 0) {
+          if (
+            line.slice(interpEnd, interpEnd + strDef.interpolation.end.length) ===
+            strDef.interpolation.end
+          ) {
+            depth--;
+            if (depth === 0) {
+              interpEnd += strDef.interpolation.end.length;
+              break;
+            }
+          } else if (line[interpEnd] === '{') {
+            depth++;
+          }
+          interpEnd++;
+        }
+        interpolations.push(createToken('interpolation', line.slice(i, interpEnd), i, lineNumber));
+        i = interpEnd;
+        continue;
+      }
+    }
+
+    if ((endAt === undefined || i === endAt) && isStringEnd(line, i, strDef, escaped)) {
+      return { endIndex: i, interpolations };
+    }
+
+    i++;
+  }
+
+  return { endIndex: -1, interpolations };
+}
+
+/**
  * Tokenize a single line
  */
 export function tokenizeLine(
@@ -377,6 +449,26 @@ export function tokenizeLine(
   const tokens: Token[] = [];
   let pos = 0;
   const currentState = { ...state };
+
+  // Index of the first non-whitespace character (line-start strings).
+  const lineIndent = line.length - line.trimStart().length;
+
+  // Add string tokens for line[from, to), split around its interpolations
+  const pushString = (from: number, to: number, interpolations: Token[]): void => {
+    let lastEnd = from;
+    for (const interpToken of interpolations) {
+      if (interpToken.start > lastEnd) {
+        tokens.push(
+          createToken('string', line.slice(lastEnd, interpToken.start), lastEnd, lineNumber)
+        );
+      }
+      tokens.push(interpToken);
+      lastEnd = interpToken.end;
+    }
+    if (lastEnd < to) {
+      tokens.push(createToken('string', line.slice(lastEnd, to), lastEnd, lineNumber));
+    }
+  };
 
   // Helper to add plain token for unmatched text
   const addPlainToken = (value: string, start: number): void => {
@@ -474,36 +566,24 @@ export function tokenizeLine(
     });
 
     if (strDef) {
-      let escaped = false;
-      let foundEnd = false;
-      let endPos = 0;
+      // A line-start string (a Markdown fence) closes only at the line start.
+      const scan = scanString(
+        line,
+        pos,
+        strDef,
+        lineNumber,
+        strDef.lineStart ? lineIndent : undefined
+      );
 
-      for (let i = pos; i < line.length; i++) {
-        if (escaped) {
-          escaped = false;
-          continue;
-        }
-
-        if (strDef.escape && line[i] === strDef.escape) {
-          escaped = true;
-          continue;
-        }
-
-        if (isStringEnd(line, i, strDef, escaped)) {
-          const endStr = typeof strDef.end === 'string' ? strDef.end : '';
-          endPos = i + endStr.length;
-          foundEnd = true;
-          break;
-        }
-      }
-
-      if (foundEnd) {
-        tokens.push(createToken('string', line.slice(0, endPos), 0, lineNumber));
+      if (scan.endIndex !== -1) {
+        const endStr = typeof strDef.end === 'string' ? strDef.end : '';
+        const endPos = scan.endIndex + endStr.length;
+        pushString(0, endPos, scan.interpolations);
         pos = endPos;
         currentState.inString = false;
         currentState.stringDelimiter = undefined;
       } else {
-        tokens.push(createToken('string', line, 0, lineNumber));
+        pushString(0, line.length, scan.interpolations);
         return { tokens, state: currentState };
       }
     }
@@ -551,97 +631,19 @@ export function tokenizeLine(
     }
 
     // Check for string start
-    const strDef = findStringStart(line, pos, language.strings);
+    const strDef = findStringStart(line, pos, language.strings, lineIndent);
     if (strDef) {
       const startStr = typeof strDef.start === 'string' ? strDef.start : '';
       const startLen = startStr.length || 1;
-      let strEnd = pos + startLen;
-      let escaped = false;
-      let foundEnd = false;
-      let hasInterpolation = false;
-      const interpolationTokens: Token[] = [];
+      const scan = scanString(line, pos + startLen, strDef, lineNumber);
 
-      while (strEnd < line.length) {
-        if (escaped) {
-          escaped = false;
-          strEnd++;
-          continue;
-        }
-
-        const currentChar = line[strEnd];
-
-        if (strDef.escape && currentChar === strDef.escape) {
-          escaped = true;
-          strEnd++;
-          continue;
-        }
-
-        // Check for interpolation
-        if (strDef.interpolation) {
-          const interpStart = strDef.interpolation.start;
-          if (
-            interpStart.length > 0 &&
-            line.slice(strEnd, strEnd + interpStart.length) === interpStart
-          ) {
-            hasInterpolation = true;
-            // Find matching end
-            let depth = 1;
-            let interpEnd = strEnd + interpStart.length;
-            while (interpEnd < line.length && depth > 0) {
-              if (
-                line.slice(interpEnd, interpEnd + strDef.interpolation.end.length) ===
-                strDef.interpolation.end
-              ) {
-                depth--;
-                if (depth === 0) {
-                  interpEnd += strDef.interpolation.end.length;
-                  break;
-                }
-              } else if (line[interpEnd] === '{') {
-                depth++;
-              }
-              interpEnd++;
-            }
-            interpolationTokens.push(
-              createToken('interpolation', line.slice(strEnd, interpEnd), strEnd, lineNumber)
-            );
-            strEnd = interpEnd;
-            continue;
-          }
-        }
-
-        if (isStringEnd(line, strEnd, strDef, escaped)) {
-          const endStr = typeof strDef.end === 'string' ? strDef.end : '';
-          strEnd += endStr.length || 1;
-          foundEnd = true;
-          break;
-        }
-
-        strEnd++;
-      }
-
-      if (foundEnd || !strDef.multiline) {
-        if (hasInterpolation && interpolationTokens.length > 0) {
-          // Split string around interpolations
-          let lastEnd = pos;
-          for (const interpToken of interpolationTokens) {
-            if (interpToken.start > lastEnd) {
-              tokens.push(
-                createToken('string', line.slice(lastEnd, interpToken.start), lastEnd, lineNumber)
-              );
-            }
-            tokens.push(interpToken);
-            lastEnd = interpToken.end;
-          }
-          if (lastEnd < strEnd) {
-            tokens.push(createToken('string', line.slice(lastEnd, strEnd), lastEnd, lineNumber));
-          }
-        } else {
-          tokens.push(createToken('string', line.slice(pos, strEnd), pos, lineNumber));
-        }
+      if (scan.endIndex !== -1 || !strDef.multiline) {
+        const endStr = typeof strDef.end === 'string' ? strDef.end : '';
+        const strEnd = scan.endIndex === -1 ? line.length : scan.endIndex + (endStr.length || 1);
+        pushString(pos, strEnd, scan.interpolations);
         pos = strEnd;
       } else {
-        tokens.push(createToken('string', line.slice(pos), pos, lineNumber));
+        pushString(pos, line.length, scan.interpolations);
         currentState.inString = true;
         currentState.stringDelimiter = startStr;
         break;

@@ -29,8 +29,9 @@ export const html = defineLang({
     // Closing tags
     { pattern: /<\/[\w-]+>/, type: 'tag' },
 
-    // Self-closing tags
-    { pattern: /<[\w-]+[^<>]*\/>/, type: 'tag' },
+    // Self-closing tags (`<[\w-]+[^<>]*` would backtrack quadratically over a
+    // long tag name; `[\w-]` is a subset of `[^<>]`, so this is the same rule)
+    { pattern: /<[\w-][^<>]*\/>/, type: 'tag' },
 
     // Opening tags (start)
     { pattern: /<[\w-]+/, type: 'tag' },

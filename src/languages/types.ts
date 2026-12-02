@@ -22,6 +22,12 @@ export interface StringDefinition {
   end: string | RegExp;
   escape?: string;
   multiline?: boolean;
+  /**
+   * The string opens only where nothing but whitespace precedes it on the
+   * line, and on later lines it closes only there too (Markdown code fences:
+   * a ``` inside prose or inside the fenced code is text).
+   */
+  lineStart?: boolean;
   interpolation?: {
     start: string;
     end: string;

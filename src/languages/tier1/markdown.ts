@@ -57,8 +57,9 @@ export const markdown = defineLang({
     // Task lists
     { pattern: /\[[ xX]\]/, type: 'constant' },
 
-    // HTML tags
-    { pattern: /<\/?[\w-]+[^<>]*>/, type: 'tag' },
+    // HTML tags (same rule as `<\/?[\w-]+[^<>]*>`, without its quadratic
+    // backtracking over a long tag name)
+    { pattern: /<\/?[\w-][^<>]*>/, type: 'tag' },
 
     // Autolinks
     { pattern: /<https?:\/\/[^>]+>/, type: 'function' },
@@ -69,6 +70,9 @@ export const markdown = defineLang({
     // Footnotes
     { pattern: /\[\^[^\]]+\]/, type: 'meta' },
 
+    // Display math written on one line, inside text (`a $$x$$ b`)
+    { pattern: /\$\$[^$\n]+\$\$/, type: 'string' },
+
     // Inline math
     { pattern: /\$[^$\n]+\$/, type: 'string' },
   ],
@@ -76,16 +80,20 @@ export const markdown = defineLang({
   // Fenced code blocks and `$$` display math are multi-line constructs.
   // Patterns are matched against a single line, so a construct written across
   // lines can only be tracked through the tokenizer's multi-line string state.
+  // Both open and close only at the start of a line: a ``` or $$ inside prose
+  // (or inside the fenced code) must not swallow the rest of the document.
   strings: [
     {
       start: '```',
       end: '```',
       multiline: true,
+      lineStart: true,
     },
     {
       start: '$$',
       end: '$$',
       multiline: true,
+      lineStart: true,
     },
   ],
 

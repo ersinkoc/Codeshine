@@ -32,6 +32,8 @@ const adversarialLines: Record<string, string> = {
   lessThan: '<'.repeat(SIZE),
   scriptOpeners: '<script'.repeat(SIZE / 7),
   slashes: '/ '.repeat(SIZE / 2),
+  longTagName: '<' + 'a'.repeat(SIZE),
+  longComponentName: '<A' + 'a'.repeat(SIZE),
 };
 
 describe('tokenizer on very long lines', () => {

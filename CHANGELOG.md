@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Markdown: a ```` ``` ```` or `$$` in the middle of a line (``Wrap code in ``` fences.``) no longer opens a code block or math block that highlights the rest of the document as a string. Fences and `$$` blocks open, and on later lines close, only at the start of a line (after indentation), so a ```` ``` ```` inside fenced code no longer ends the block either. One-line `$$x$$` inside text is still highlighted. Language definitions can opt into this with the new `lineStart` option of a string definition.
+- JavaScript/TypeScript: `${…}` interpolations are highlighted on every line of a multi-line template literal, not only when the literal opens and closes on the same line; a backtick inside such an interpolation (`` ${"`"} ``) no longer ends the literal.
+- HTML, Markdown, JSX and TSX: a very long tag name without a closing `>` (`<aaaa…`, 100 KB) highlights in milliseconds instead of about 7 seconds; the tag rules backtracked quadratically. Matches are unchanged.
+
 ## [1.2.1] - 2026-12-02
 
 ### Fixed
