@@ -26,10 +26,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
 /**
  * Deep merge two objects
  */
-export function deepMerge<T extends Record<string, unknown>>(
-  target: T,
-  source: DeepPartial<T>
-): T {
+export function deepMerge<T extends Record<string, unknown>>(target: T, source: DeepPartial<T>): T {
   const result = { ...target };
 
   for (const key in source) {

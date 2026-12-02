@@ -26,9 +26,7 @@ export const brainfuck = defineLang({
   ],
   strings: [],
   comments: {},
-  brackets: [
-    { open: '[', close: ']' },
-  ],
+  brackets: [{ open: '[', close: ']' }],
 });
 
 export default brainfuck;

@@ -87,7 +87,11 @@ export const go = defineLang({
     { pattern: /^\s*\w+(?=\s+\w)/, type: 'property' },
 
     // Built-in functions
-    { pattern: /\b(?:append|cap|close|complex|copy|delete|imag|len|make|new|panic|print|println|real|recover)\b(?=\s*\()/, type: 'function' },
+    {
+      pattern:
+        /\b(?:append|cap|close|complex|copy|delete|imag|len|make|new|panic|print|println|real|recover)\b(?=\s*\()/,
+      type: 'function',
+    },
 
     // Function calls
     { pattern: /\b\w+(?=\s*\()/, type: 'function' },

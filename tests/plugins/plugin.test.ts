@@ -15,7 +15,13 @@ import {
   normalizeWhitespaceTransformer,
   trimTrailingWhitespaceTransformer,
 } from '../../src/plugins/index.js';
-import type { CodeshinePlugin, Transformer, Token, LineData, HighlightOptions } from '../../src/core/types.js';
+import type {
+  CodeshinePlugin,
+  Transformer,
+  Token,
+  LineData,
+  HighlightOptions,
+} from '../../src/core/types.js';
 import { Codeshine } from '../../src/core/engine.js';
 
 describe('createPluginRegistry', () => {
@@ -292,9 +298,7 @@ describe('createTransformerPipeline', () => {
     // Second transformer processes the array and returns array for each
     pipeline.add({
       name: 'wrap',
-      token: (token) => [
-        { ...token, type: 'wrapped' as unknown as Token['type'] },
-      ],
+      token: (token) => [{ ...token, type: 'wrapped' as unknown as Token['type'] }],
     });
 
     const token: Token = { type: 'plain', value: 'hello', start: 0, end: 5 };
@@ -481,7 +485,9 @@ describe('plugin with hooks', () => {
       code: code.toUpperCase(),
       options,
     }));
-    const codeshine = new Codeshine({ plugins: [{ name: 'hook-test', version: '1.0.0', onBeforeHighlight }] });
+    const codeshine = new Codeshine({
+      plugins: [{ name: 'hook-test', version: '1.0.0', onBeforeHighlight }],
+    });
 
     const html = codeshine.highlight('abc', { language: 'javascript' });
 

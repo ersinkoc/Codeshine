@@ -161,11 +161,9 @@ export const AsyncCodeBlock = defineComponent({
       }
     };
 
-    watch(
-      () => [props.code, props.language, props.theme, props.lineNumbers],
-      updateHighlight,
-      { immediate: true }
-    );
+    watch(() => [props.code, props.language, props.theme, props.lineNumbers], updateHighlight, {
+      immediate: true,
+    });
 
     return () =>
       loading.value

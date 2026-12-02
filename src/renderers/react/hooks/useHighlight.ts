@@ -11,10 +11,7 @@ import { getLanguage } from '../../../languages/index.js';
 /**
  * Hook for highlighting code
  */
-export function useHighlight(
-  code: string,
-  options: UseHighlightOptions = {}
-): UseHighlightResult {
+export function useHighlight(code: string, options: UseHighlightOptions = {}): UseHighlightResult {
   const html = useMemo(() => {
     return highlight(code, options);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- options is compared by value (callers pass a new object each render)

@@ -27,7 +27,10 @@ assert.ok(!evil.includes('<svg'));
 assert.ok(evil.includes('&amp;'));
 
 // Unknown language falls back to escaped plain text.
-assert.match(highlight('a < b', { language: 'no-such-language' }), /<span class="cs-plain">a &lt; b<\/span>/);
+assert.match(
+  highlight('a < b', { language: 'no-such-language' }),
+  /<span class="cs-plain">a &lt; b<\/span>/
+);
 
 // One module instance across entry points: a language registered through the
 // subpath is visible to highlight() from the main entry.
@@ -46,17 +49,27 @@ const browserCheck = `
   langs.registerLanguage(langs.python);
   if (!main.highlight('def f(): pass', { language: 'python' }).includes('cs-keyword')) throw new Error('registry not shared');
 `;
-execFileSync(process.execPath, ['--conditions=browser', '--input-type=module', '-e', browserCheck], { stdio: 'inherit' });
+execFileSync(
+  process.execPath,
+  ['--conditions=browser', '--input-type=module', '-e', browserCheck],
+  { stdio: 'inherit' }
+);
 
 // Class API, detection, version metadata.
-assert.match(new Codeshine({ defaultLanguage: 'typescript' }).highlight('let a: number'), /cs-keyword/);
+assert.match(
+  new Codeshine({ defaultLanguage: 'typescript' }).highlight('let a: number'),
+  /cs-keyword/
+);
 assert.equal(detectLanguage('def main():\n    print("hi")\n').language, 'python');
 const require = createRequire(import.meta.url);
 const manifest = JSON.parse(readFileSync(require.resolve('@oxog/codeshine/package.json'), 'utf8'));
 assert.equal(manifest.name, '@oxog/codeshine');
 
 // The CDN bundles are shipped.
-const iife = readFileSync(new URL('./node_modules/@oxog/codeshine/dist/browser/codeshine.iife.min.js', import.meta.url), 'utf8');
+const iife = readFileSync(
+  new URL('./node_modules/@oxog/codeshine/dist/browser/codeshine.iife.min.js', import.meta.url),
+  'utf8'
+);
 assert.ok(iife.includes('Codeshine'));
 
 console.log('ESM smoke ok');

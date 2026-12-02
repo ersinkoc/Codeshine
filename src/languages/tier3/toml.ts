@@ -32,7 +32,10 @@ export const toml = defineLang({
     { pattern: /[+-]?(?:inf|nan)\b/, type: 'number' },
 
     // Dates and times
-    { pattern: /\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?/, type: 'number' },
+    {
+      pattern: /\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?/,
+      type: 'number',
+    },
     { pattern: /\d{2}:\d{2}:\d{2}(?:\.\d+)?/, type: 'number' },
   ],
 

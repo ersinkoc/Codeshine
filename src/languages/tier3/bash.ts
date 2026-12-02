@@ -75,10 +75,18 @@ export const bash = defineLang({
     { pattern: /\s--?[\w-]+/, type: 'attribute' },
 
     // Built-in commands
-    { pattern: /\b(?:echo|printf|read|cd|pwd|pushd|popd|dirs|let|test|getopts|hash|type|bind|builtin|caller|command|compgen|complete|compopt|enable|help|history|jobs|kill|logout|mapfile|readarray|suspend|times|ulimit|umask|wait|bg|fg|disown)\b/, type: 'function' },
+    {
+      pattern:
+        /\b(?:echo|printf|read|cd|pwd|pushd|popd|dirs|let|test|getopts|hash|type|bind|builtin|caller|command|compgen|complete|compopt|enable|help|history|jobs|kill|logout|mapfile|readarray|suspend|times|ulimit|umask|wait|bg|fg|disown)\b/,
+      type: 'function',
+    },
 
     // Common commands
-    { pattern: /\b(?:ls|cat|grep|sed|awk|find|xargs|sort|uniq|wc|head|tail|cut|tr|mkdir|rmdir|rm|cp|mv|ln|chmod|chown|touch|date|curl|wget|tar|gzip|gunzip|zip|unzip|ssh|scp|rsync|git|docker|npm|node|python|pip|make|cmake|gcc|g\+\+)\b/, type: 'function' },
+    {
+      pattern:
+        /\b(?:ls|cat|grep|sed|awk|find|xargs|sort|uniq|wc|head|tail|cut|tr|mkdir|rmdir|rm|cp|mv|ln|chmod|chown|touch|date|curl|wget|tar|gzip|gunzip|zip|unzip|ssh|scp|rsync|git|docker|npm|node|python|pip|make|cmake|gcc|g\+\+)\b/,
+      type: 'function',
+    },
 
     // Numbers
     { pattern: /\b\d+\b/, type: 'number' },

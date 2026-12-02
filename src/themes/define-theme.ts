@@ -177,10 +177,7 @@ export function defineTheme(
 /**
  * Extend an existing theme
  */
-export function extendTheme(
-  base: Theme,
-  overrides: ThemeInput & { name: string }
-): Theme {
+export function extendTheme(base: Theme, overrides: ThemeInput & { name: string }): Theme {
   const mergedColors = overrides.colors
     ? (deepMerge(
         base.colors as unknown as Record<string, unknown>,

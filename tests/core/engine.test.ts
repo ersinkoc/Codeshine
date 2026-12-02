@@ -47,9 +47,7 @@ describe('Codeshine', () => {
 
     codeshine.registerLanguage({
       name: 'custom',
-      patterns: [
-        { pattern: /CUSTOM/, type: 'keyword' },
-      ],
+      patterns: [{ pattern: /CUSTOM/, type: 'keyword' }],
     });
 
     expect(codeshine.getLanguages()).toContain('custom');
@@ -171,9 +169,7 @@ describe('Codeshine', () => {
   });
 
   it('should chain method calls', () => {
-    const codeshine = new Codeshine()
-      .setTheme('dracula')
-      .setLanguage('typescript');
+    const codeshine = new Codeshine().setTheme('dracula').setLanguage('typescript');
 
     expect(codeshine.getTheme().name).toBe('dracula');
   });

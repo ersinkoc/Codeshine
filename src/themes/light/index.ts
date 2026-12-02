@@ -17,12 +17,6 @@ import { solarizedLight } from './solarized-light.js';
 /**
  * All light themes
  */
-export const lightThemes = [
-  githubLight,
-  vscodeLight,
-  oneLight,
-  catppuccinLatte,
-  solarizedLight,
-];
+export const lightThemes = [githubLight, vscodeLight, oneLight, catppuccinLatte, solarizedLight];
 
 export default lightThemes;

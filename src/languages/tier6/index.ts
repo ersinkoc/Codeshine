@@ -103,7 +103,12 @@ import { coffeescript } from './coffeescript.js';
 import { defineBuiltinLang as defineLang } from '../builtin.js';
 
 // Create minimal definitions for additional languages
-const createMinimalLang = (name: string, aliases: string[] = [], extensions: string[] = [], comment = '//') =>
+const createMinimalLang = (
+  name: string,
+  aliases: string[] = [],
+  extensions: string[] = [],
+  comment = '//'
+) =>
   defineLang({
     name,
     aliases,
@@ -137,9 +142,19 @@ export const org = createMinimalLang('org', ['org-mode'], ['.org'], '#');
 
 // Config files
 export const editorconfig = createMinimalLang('editorconfig', [], ['.editorconfig'], '#');
-export const gitignore = createMinimalLang('gitignore', ['gitattributes'], ['.gitignore', '.gitattributes'], '#');
+export const gitignore = createMinimalLang(
+  'gitignore',
+  ['gitattributes'],
+  ['.gitignore', '.gitattributes'],
+  '#'
+);
 export const hosts = createMinimalLang('hosts', [], ['hosts'], '#');
-export const ssh = createMinimalLang('ssh', ['sshconfig'], ['ssh_config', 'sshd_config', 'config'], '#');
+export const ssh = createMinimalLang(
+  'ssh',
+  ['sshconfig'],
+  ['ssh_config', 'sshd_config', 'config'],
+  '#'
+);
 
 // Data formats
 export const thrift = createMinimalLang('thrift', [], ['.thrift']);

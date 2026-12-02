@@ -74,9 +74,14 @@ describe('script-data escape states', () => {
 
   it('carries the escape state across lines', () => {
     // `<script` at the end of a line is followed by a line break, a delimiter.
-    const code = ['<script>', '<!-- <script', '</script>', 'const a', '-->', '</script> const'].join(
-      '\n'
-    );
+    const code = [
+      '<script>',
+      '<!-- <script',
+      '</script>',
+      'const a',
+      '-->',
+      '</script> const',
+    ].join('\n');
     const tokens = tokenize(code, html);
     expect(tokens.filter((t) => t.value === 'const').map((t) => [t.line, t.type])).toEqual([
       [4, 'keyword'],

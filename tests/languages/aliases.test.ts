@@ -34,7 +34,14 @@ describe('bundled language aliases', () => {
       (l.aliases ?? []).filter((a) => names.has(a) && a !== l.name).map((a) => `${a}->${l.name}`)
     );
     expect(fallbacks.sort()).toEqual(
-      ['docker->dockerfile', 'hcl->terraform', 'ksh->bash', 'nasm->assembly', 'sass->scss', 'zsh->bash'].sort()
+      [
+        'docker->dockerfile',
+        'hcl->terraform',
+        'ksh->bash',
+        'nasm->assembly',
+        'sass->scss',
+        'zsh->bash',
+      ].sort()
     );
   });
 

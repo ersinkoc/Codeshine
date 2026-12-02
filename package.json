@@ -127,7 +127,7 @@
     "test:package": "node scripts/check-package.mjs",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src tests --max-warnings=0",
-    "check": "npm run lint && npm run typecheck && npm run test:coverage",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test:coverage",
     "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsup && npm run build:browser",
     "build:browser": "node scripts/build-browser.js",
@@ -137,7 +137,8 @@
     "benchmark": "node scripts/benchmark.js",
     "website:sync": "node scripts/copy-to-website.js",
     "website:dev": "npm run build && npm run website:sync && cd website && npm run dev",
-    "website:build": "npm run build && npm run website:sync && cd website && npm run build"
+    "website:build": "npm run build && npm run website:sync && cd website && npm run build",
+    "format:check": "prettier --check ."
   },
   "engines": {
     "node": ">=18"

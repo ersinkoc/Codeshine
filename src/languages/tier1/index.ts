@@ -23,15 +23,6 @@ import { markdown } from './markdown.js';
 /**
  * All Tier 1 languages
  */
-export const tier1Languages = [
-  javascript,
-  typescript,
-  jsx,
-  tsx,
-  html,
-  css,
-  json,
-  markdown,
-];
+export const tier1Languages = [javascript, typescript, jsx, tsx, html, css, json, markdown];
 
 export default tier1Languages;

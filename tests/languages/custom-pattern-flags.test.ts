@@ -59,7 +59,10 @@ describe('custom language patterns with /g or /y', () => {
   });
 
   it('closes a custom embedded region whose end delimiter has /g', () => {
-    const inner = defineLang({ name: 'flag-inner', patterns: [{ pattern: /\bin\b/g, type: 'keyword' }] });
+    const inner = defineLang({
+      name: 'flag-inner',
+      patterns: [{ pattern: /\bin\b/g, type: 'keyword' }],
+    });
     registerLanguage(inner);
     const outer = defineLang({
       name: 'flag-outer',
@@ -75,7 +78,9 @@ describe('custom language patterns with /g or /y', () => {
   it('leaves the bundled definitions untouched (their /g rules stay inert as in 1.1.0)', () => {
     // Bundled `/g` rules never matched in 1.1.0; enabling them would change
     // the output of ~100 bundled languages in a patch release.
-    const bundledGlobal = allLanguages.flatMap((l) => l.patterns.map((p) => p.pattern)).filter((re) => re.global);
+    const bundledGlobal = allLanguages
+      .flatMap((l) => l.patterns.map((p) => p.pattern))
+      .filter((re) => re.global);
     expect(bundledGlobal.length).toBeGreaterThan(0);
     expect(bundledGlobal.every((re) => isLegacyInertPattern(re))).toBe(true);
     expect(isLegacyInertPattern(/\bif\b/g)).toBe(false);

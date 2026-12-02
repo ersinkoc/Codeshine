@@ -37,7 +37,10 @@ export const yaml = defineLang({
     { pattern: /\.(?:nan|NaN|NAN)\b/, type: 'number' },
 
     // Timestamps
-    { pattern: /\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?/, type: 'number' },
+    {
+      pattern: /\d{4}-\d{2}-\d{2}(?:[T ]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?/,
+      type: 'number',
+    },
   ],
 
   strings: [

@@ -139,7 +139,7 @@ describe('filterTokensByType', () => {
     const tokens = tokenize(code, javascript);
 
     const keywords = filterTokensByType(tokens, ['keyword']);
-    expect(keywords.every(t => t.type === 'keyword')).toBe(true);
+    expect(keywords.every((t) => t.type === 'keyword')).toBe(true);
   });
 });
 

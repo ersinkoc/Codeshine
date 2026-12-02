@@ -74,9 +74,9 @@ describe('template literals', () => {
     const tokens = tokenize(code, javascript);
 
     expect(joined(tokens)).toBe(code);
-    expect(
-      tokens.filter((t) => t.line === 2 && t.value !== '\n').map((t) => t.type)
-    ).toEqual(['string']);
+    expect(tokens.filter((t) => t.line === 2 && t.value !== '\n').map((t) => t.type)).toEqual([
+      'string',
+    ]);
     expect(tokens.some((t) => t.line === 4 && t.type === 'keyword' && t.value === 'const')).toBe(
       true
     );
@@ -96,9 +96,9 @@ describe('unterminated constructs', () => {
     const code = 'a /* open\nstill comment\nconst x = 1;';
     const tokens = tokenize(code, javascript);
     expect(joined(tokens)).toBe(code);
-    expect(tokens.filter((t) => t.line > 1).every((t) => t.type === 'comment' || t.value === '\n')).toBe(
-      true
-    );
+    expect(
+      tokens.filter((t) => t.line > 1).every((t) => t.type === 'comment' || t.value === '\n')
+    ).toBe(true);
   });
 });
 
@@ -142,7 +142,9 @@ describe('embedded languages in a Codeshine instance', () => {
 
     const tokens = tokenize('<script>\nzzz\n</script>', html, resolver);
     expect(requested).toContain('javascript');
-    expect(tokens.some((t) => t.line === 2 && t.type === 'keyword' && t.value === 'zzz')).toBe(true);
+    expect(tokens.some((t) => t.line === 2 && t.type === 'keyword' && t.value === 'zzz')).toBe(
+      true
+    );
 
     const line = tokenizeLine('<script>zzz</script>', 1, html, undefined, resolver);
     expect(line.tokens.some((t) => t.type === 'keyword' && t.value === 'zzz')).toBe(true);

@@ -341,10 +341,7 @@ export interface CodeshinePlugin {
 export interface CodeshineInstance {
   highlight(code: string, options?: HighlightOptions): string;
   highlightAsync(code: string, options?: HighlightOptions): Promise<string>;
-  highlightStream(
-    code: string,
-    options?: StreamOptions
-  ): AsyncGenerator<string, void, unknown>;
+  highlightStream(code: string, options?: StreamOptions): AsyncGenerator<string, void, unknown>;
   setTheme(theme: string | Theme): CodeshineInstance;
   setLanguage(language: string): CodeshineInstance;
   registerLanguage(language: LanguageDefinition): CodeshineInstance;

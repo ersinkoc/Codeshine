@@ -89,7 +89,7 @@ async function build() {
   const sizeReport = {
     version: pkg.version,
     timestamp: new Date().toISOString(),
-    bundles: files.map(file => {
+    bundles: files.map((file) => {
       const content = readFileSync(`./dist/browser/${file}`);
       const gzipped = gzipSync(content);
       return {
@@ -106,11 +106,15 @@ async function build() {
   console.log('\nUsage:');
   console.log('  <!-- ESM (recommended for modern browsers) -->');
   console.log('  <script type="module">');
-  console.log('    import { highlight } from "https://unpkg.com/@oxog/codeshine/dist/browser/codeshine.esm.min.js";');
+  console.log(
+    '    import { highlight } from "https://unpkg.com/@oxog/codeshine/dist/browser/codeshine.esm.min.js";'
+  );
   console.log('  </script>');
   console.log('');
   console.log('  <!-- IIFE (for older browsers) -->');
-  console.log('  <script src="https://unpkg.com/@oxog/codeshine/dist/browser/codeshine.iife.min.js"></script>');
+  console.log(
+    '  <script src="https://unpkg.com/@oxog/codeshine/dist/browser/codeshine.iife.min.js"></script>'
+  );
   console.log('  <script>');
   console.log('    const { highlight } = Codeshine;');
   console.log('  </script>');

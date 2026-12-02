@@ -3,11 +3,7 @@
  */
 
 import type { Token, TokenType, TokenizerState, TokenizeResult } from './types.js';
-import type {
-  EmbeddedLanguage,
-  LanguageDefinition,
-  StringDefinition,
-} from '../languages/types.js';
+import type { EmbeddedLanguage, LanguageDefinition, StringDefinition } from '../languages/types.js';
 import { getLanguage } from '../languages/registry.js';
 import { isLegacyInertPattern } from '../languages/builtin.js';
 import { escapeRegExp } from '../utils/escape.js';
@@ -276,11 +272,7 @@ const SCRIPT_TAG_DELIMITER = /[\t\n\f />]/;
  * at `pos`. The end of the line counts as a delimiter: the tokenizer splits on
  * newlines, and a line break is one of the characters in the spec's set.
  */
-function isScriptTagAt(
-  text: string,
-  pos: number,
-  prefix: '<script' | '</script'
-): boolean {
+function isScriptTagAt(text: string, pos: number, prefix: '<script' | '</script'): boolean {
   if (text.slice(pos, pos + prefix.length).toLowerCase() !== prefix) return false;
   const after = text.charAt(pos + prefix.length);
   return after === '' || SCRIPT_TAG_DELIMITER.test(after);
@@ -461,9 +453,7 @@ export function tokenizeLine(
     if (blockEnd) {
       const endPos = line.indexOf(blockEnd, pos);
       if (endPos !== -1) {
-        tokens.push(
-          createToken('comment', line.slice(0, endPos + blockEnd.length), 0, lineNumber)
-        );
+        tokens.push(createToken('comment', line.slice(0, endPos + blockEnd.length), 0, lineNumber));
         pos = endPos + blockEnd.length;
         currentState.inComment = false;
         currentState.commentType = undefined;
@@ -548,12 +538,7 @@ export function tokenizeLine(
       const endPos = line.indexOf(blockComment.end, pos + blockComment.start.length);
       if (endPos !== -1) {
         tokens.push(
-          createToken(
-            'comment',
-            line.slice(pos, endPos + blockComment.end.length),
-            pos,
-            lineNumber
-          )
+          createToken('comment', line.slice(pos, endPos + blockComment.end.length), pos, lineNumber)
         );
         pos = endPos + blockComment.end.length;
       } else {
@@ -594,13 +579,19 @@ export function tokenizeLine(
         // Check for interpolation
         if (strDef.interpolation) {
           const interpStart = strDef.interpolation.start;
-          if (interpStart.length > 0 && line.slice(strEnd, strEnd + interpStart.length) === interpStart) {
+          if (
+            interpStart.length > 0 &&
+            line.slice(strEnd, strEnd + interpStart.length) === interpStart
+          ) {
             hasInterpolation = true;
             // Find matching end
             let depth = 1;
             let interpEnd = strEnd + interpStart.length;
             while (interpEnd < line.length && depth > 0) {
-              if (line.slice(interpEnd, interpEnd + strDef.interpolation.end.length) === strDef.interpolation.end) {
+              if (
+                line.slice(interpEnd, interpEnd + strDef.interpolation.end.length) ===
+                strDef.interpolation.end
+              ) {
                 depth--;
                 if (depth === 0) {
                   interpEnd += strDef.interpolation.end.length;
@@ -635,7 +626,9 @@ export function tokenizeLine(
           let lastEnd = pos;
           for (const interpToken of interpolationTokens) {
             if (interpToken.start > lastEnd) {
-              tokens.push(createToken('string', line.slice(lastEnd, interpToken.start), lastEnd, lineNumber));
+              tokens.push(
+                createToken('string', line.slice(lastEnd, interpToken.start), lastEnd, lineNumber)
+              );
             }
             tokens.push(interpToken);
             lastEnd = interpToken.end;
@@ -705,7 +698,12 @@ export function tokenizeLine(
     const wordMatch = line.slice(pos).match(/^[a-zA-Z_$][a-zA-Z0-9_$]*/);
     if (wordMatch) {
       const word = wordMatch[0];
-      const keywordType = matchKeyword(word, language.keywords, language.typeKeywords, language.constants);
+      const keywordType = matchKeyword(
+        word,
+        language.keywords,
+        language.typeKeywords,
+        language.constants
+      );
       if (keywordType) {
         tokens.push(createToken(keywordType, word, pos, lineNumber));
       } else {
@@ -724,7 +722,9 @@ export function tokenizeLine(
     }
 
     // Check for number
-    const numMatch = line.slice(pos).match(/^(?:0x[\da-fA-F]+|0b[01]+|0o[0-7]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/);
+    const numMatch = line
+      .slice(pos)
+      .match(/^(?:0x[\da-fA-F]+|0b[01]+|0o[0-7]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/);
     if (numMatch) {
       tokens.push(createToken('number', numMatch[0], pos, lineNumber));
       pos += numMatch[0].length;

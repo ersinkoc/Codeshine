@@ -70,7 +70,9 @@ describe('Codeshine transformers and diff lines', () => {
 
   it('runs per-call transformers and plugin transformers', () => {
     const codeshine = new Codeshine({
-      plugins: [{ name: 'p', version: '1', transformers: [{ name: 'mark', post: (h) => `${h}<!--p-->` }] }],
+      plugins: [
+        { name: 'p', version: '1', transformers: [{ name: 'mark', post: (h) => `${h}<!--p-->` }] },
+      ],
     });
     const html = codeshine.highlight('abc', { language: 'javascript', transformers: [upper] });
     expect(html).toContain('ABC');
@@ -100,7 +102,10 @@ describe('Codeshine transformers and diff lines', () => {
     expect(chunks).toHaveLength(2);
 
     const invalid: string[] = [];
-    for await (const chunk of codeshine.highlightStream(code, { language: 'javascript', chunkSize: 0 })) {
+    for await (const chunk of codeshine.highlightStream(code, {
+      language: 'javascript',
+      chunkSize: 0,
+    })) {
       invalid.push(chunk);
     }
     expect(invalid).toHaveLength(2);

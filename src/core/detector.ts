@@ -64,7 +64,11 @@ const signatures: LanguageSignature[] = [
       { pattern: /^\s*@\w+/g, weight: 2 },
       // Block headers end with a colon; list comprehensions put `for ... in`
       // inside brackets (bash never does).
-      { pattern: /^[ \t]*(?:if|elif|else|for|while|def|class|try|except|finally|with)\b[^\n]*:[ \t]*$/gm, weight: 2 },
+      {
+        pattern:
+          /^[ \t]*(?:if|elif|else|for|while|def|class|try|except|finally|with)\b[^\n]*:[ \t]*$/gm,
+        weight: 2,
+      },
       { pattern: /\[\s*[\w.()]+\s+for\s+\w+\s+in\b/g, weight: 3 },
     ],
   },
@@ -116,14 +120,14 @@ const signatures: LanguageSignature[] = [
   {
     name: 'html',
     patterns: [
-      { pattern: /<!DOCTYPE\s+html>/ig, weight: 10 },
-      { pattern: /<html\b/ig, weight: 5 },
-      { pattern: /<head\b/ig, weight: 3 },
-      { pattern: /<body\b/ig, weight: 3 },
-      { pattern: /<div\b/ig, weight: 2 },
-      { pattern: /<span\b/ig, weight: 2 },
-      { pattern: /<script\b/ig, weight: 2 },
-      { pattern: /<style\b/ig, weight: 2 },
+      { pattern: /<!DOCTYPE\s+html>/gi, weight: 10 },
+      { pattern: /<html\b/gi, weight: 5 },
+      { pattern: /<head\b/gi, weight: 3 },
+      { pattern: /<body\b/gi, weight: 3 },
+      { pattern: /<div\b/gi, weight: 2 },
+      { pattern: /<span\b/gi, weight: 2 },
+      { pattern: /<script\b/gi, weight: 2 },
+      { pattern: /<style\b/gi, weight: 2 },
       { pattern: /<\/\w+>/g, weight: 2 },
       { pattern: /\sclass=["']/g, weight: 2 },
     ],
@@ -162,11 +166,11 @@ const signatures: LanguageSignature[] = [
   {
     name: 'yaml',
     patterns: [
-      { pattern: /^---\s*$/mg, weight: 4 },
-      { pattern: /^\w+:\s*$/mg, weight: 2 },
-      { pattern: /^\s*-\s+\w+/mg, weight: 2 },
-      { pattern: /^\w+:\s+\|/mg, weight: 3 },
-      { pattern: /^\w+:\s+>/mg, weight: 3 },
+      { pattern: /^---\s*$/gm, weight: 4 },
+      { pattern: /^\w+:\s*$/gm, weight: 2 },
+      { pattern: /^\s*-\s+\w+/gm, weight: 2 },
+      { pattern: /^\w+:\s+\|/gm, weight: 3 },
+      { pattern: /^\w+:\s+>/gm, weight: 3 },
       { pattern: /&\w+/g, weight: 2 },
       { pattern: /\*\w+/g, weight: 2 },
     ],
@@ -174,8 +178,8 @@ const signatures: LanguageSignature[] = [
   {
     name: 'markdown',
     patterns: [
-      { pattern: /^#+\s+.+$/mg, weight: 3 },
-      { pattern: /^\s*[-*+]\s+/mg, weight: 2 },
+      { pattern: /^#+\s+.+$/gm, weight: 3 },
+      { pattern: /^\s*[-*+]\s+/gm, weight: 2 },
       // Bracket and paren contents exclude their own delimiters: the former
       // `\[.+\]\(.+\)` backtracked cubically (100 KB of `[a](` took minutes).
       { pattern: /\[[^[\]\n]+\]\([^()\n]+\)/g, weight: 3 },
@@ -183,7 +187,7 @@ const signatures: LanguageSignature[] = [
       { pattern: /```\w*/g, weight: 4 },
       { pattern: /\*\*.+\*\*/g, weight: 2 },
       { pattern: /_.+_/g, weight: 1 },
-      { pattern: /^>\s+/mg, weight: 2 },
+      { pattern: /^>\s+/gm, weight: 2 },
     ],
   },
   {
@@ -205,16 +209,16 @@ const signatures: LanguageSignature[] = [
   {
     name: 'sql',
     patterns: [
-      { pattern: /\bSELECT\b/ig, weight: 3 },
-      { pattern: /\bFROM\b/ig, weight: 2 },
-      { pattern: /\bWHERE\b/ig, weight: 2 },
-      { pattern: /\bINSERT\s+INTO\b/ig, weight: 4 },
-      { pattern: /\bUPDATE\b.*\bSET\b/ig, weight: 4 },
-      { pattern: /\bDELETE\s+FROM\b/ig, weight: 4 },
-      { pattern: /\bCREATE\s+TABLE\b/ig, weight: 4 },
-      { pattern: /\bJOIN\b/ig, weight: 2 },
-      { pattern: /\bGROUP\s+BY\b/ig, weight: 3 },
-      { pattern: /\bORDER\s+BY\b/ig, weight: 3 },
+      { pattern: /\bSELECT\b/gi, weight: 3 },
+      { pattern: /\bFROM\b/gi, weight: 2 },
+      { pattern: /\bWHERE\b/gi, weight: 2 },
+      { pattern: /\bINSERT\s+INTO\b/gi, weight: 4 },
+      { pattern: /\bUPDATE\b.*\bSET\b/gi, weight: 4 },
+      { pattern: /\bDELETE\s+FROM\b/gi, weight: 4 },
+      { pattern: /\bCREATE\s+TABLE\b/gi, weight: 4 },
+      { pattern: /\bJOIN\b/gi, weight: 2 },
+      { pattern: /\bGROUP\s+BY\b/gi, weight: 3 },
+      { pattern: /\bORDER\s+BY\b/gi, weight: 3 },
     ],
   },
 ];

@@ -85,7 +85,8 @@ export function generateCSSVars(theme: Theme): CSSVariables {
   // Spacing
   if (theme.spacing) {
     if (theme.spacing.padding) vars[`${PREFIX}-padding`] = theme.spacing.padding;
-    if (theme.spacing.lineNumberWidth) vars[`${PREFIX}-line-number-width`] = theme.spacing.lineNumberWidth;
+    if (theme.spacing.lineNumberWidth)
+      vars[`${PREFIX}-line-number-width`] = theme.spacing.lineNumberWidth;
     if (theme.spacing.gutterPadding) vars[`${PREFIX}-gutter-padding`] = theme.spacing.gutterPadding;
   }
 
@@ -113,10 +114,7 @@ export function generateCSSString(theme: Theme, selector = ':root'): string {
 /**
  * Inject theme styles into the document (browser only)
  */
-export function injectThemeStyles(
-  theme: Theme,
-  options: ThemeInjectionOptions = {}
-): void {
+export function injectThemeStyles(theme: Theme, options: ThemeInjectionOptions = {}): void {
   if (typeof document === 'undefined') {
     return;
   }

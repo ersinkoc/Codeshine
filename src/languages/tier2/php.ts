@@ -101,7 +101,22 @@ export const php = defineLang({
     'true',
   ],
 
-  constants: ['true', 'false', 'null', 'TRUE', 'FALSE', 'NULL', '__CLASS__', '__DIR__', '__FILE__', '__FUNCTION__', '__LINE__', '__METHOD__', '__NAMESPACE__', '__TRAIT__'],
+  constants: [
+    'true',
+    'false',
+    'null',
+    'TRUE',
+    'FALSE',
+    'NULL',
+    '__CLASS__',
+    '__DIR__',
+    '__FILE__',
+    '__FUNCTION__',
+    '__LINE__',
+    '__METHOD__',
+    '__NAMESPACE__',
+    '__TRAIT__',
+  ],
 
   operators: /[+\-*/%&|^!<>=.]+|&&|\|\||\?\?|<=>|\.\.\.|\?\->/,
 
@@ -153,7 +168,7 @@ export const php = defineLang({
   ],
 
   strings: [
-    { start: '<<<\'', end: "'", multiline: true }, // Nowdoc
+    { start: "<<<'", end: "'", multiline: true }, // Nowdoc
     { start: '<<<', end: '', multiline: true }, // Heredoc
     { start: '"', end: '"', escape: '\\', interpolation: { start: '{$', end: '}' } },
     { start: "'", end: "'", escape: '\\' },

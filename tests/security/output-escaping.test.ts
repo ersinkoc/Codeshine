@@ -100,7 +100,9 @@ describe('code content', () => {
 
   it('escapes the filename', () => {
     const html = highlight('x', { filename: '<b>"a&b"</b>' });
-    expect(html).toContain('<span class="cs-filename">&lt;b&gt;&quot;a&amp;b&quot;&lt;/b&gt;</span>');
+    expect(html).toContain(
+      '<span class="cs-filename">&lt;b&gt;&quot;a&amp;b&quot;&lt;/b&gt;</span>'
+    );
   });
 });
 

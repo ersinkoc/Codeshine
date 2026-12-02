@@ -46,7 +46,7 @@ export function renderToken(token: Token, theme: Theme): string {
   const className = getTokenClass(token.type);
   const color = theme.colors.tokens[token.type as keyof typeof theme.colors.tokens];
   const escapedValue = escapeHtml(token.value);
-  
+
   let html: string;
   if (color) {
     html = `<span class="${className}" style="color:${escapeAttribute(color)}">${escapedValue}</span>`;
@@ -84,32 +84,32 @@ function applyWordHighlighting(html: string, words: string[]): string {
   // forever and grow the output until the engine runs out of memory.
   const searchWords = words.filter((word) => word.length > 0);
   if (searchWords.length === 0) return html;
-  
+
   // Create a set for O(1) lookup if words are simple, but we need partial matches?
   // Usually word highlighting is for exact matches of the search term.
   // The original implementation used regex with escaping, so it supported exact string match.
-  
+
   let result = '';
   let i = 0;
   let inTag = false;
-  
+
   while (i < html.length) {
     const char = html[i];
-    
+
     if (char === '<') {
       inTag = true;
       result += char;
       i++;
       continue;
     }
-    
+
     if (char === '>') {
       inTag = false;
       result += char;
       i++;
       continue;
     }
-    
+
     if (inTag) {
       result += char;
       i++;
@@ -127,7 +127,7 @@ function applyWordHighlighting(html: string, words: string[]): string {
       // Let's assume we match against the *raw* value?
       // No, we are modifying HTML. We must match against escaped value.
       const escapedWord = escapeHtml(word);
-      
+
       if (html.startsWith(escapedWord, i)) {
         result += `<span class="${PREFIX}-word-highlighted">${escapedWord}</span>`;
         i += escapedWord.length;
@@ -135,7 +135,7 @@ function applyWordHighlighting(html: string, words: string[]): string {
         break;
       }
     }
-    
+
     if (matched) continue;
 
     // Copy HTML entities through untouched, otherwise a word that is a
@@ -154,7 +154,7 @@ function applyWordHighlighting(html: string, words: string[]): string {
     result += char;
     i++;
   }
-  
+
   return result;
 }
 
@@ -168,21 +168,14 @@ function applyWordHighlighting(html: string, words: string[]): string {
 function isSafeAttributeName(name: string): boolean {
   const lower = name.toLowerCase();
 
-  return (
-    /^[a-zA-Z][a-zA-Z0-9_.:-]*$/.test(name) &&
-    !lower.startsWith('on') &&
-    lower !== 'style'
-  );
+  return /^[a-zA-Z][a-zA-Z0-9_.:-]*$/.test(name) && !lower.startsWith('on') && lower !== 'style';
 }
 
 /**
  * Render line number
  */
 function renderLineNumber(number: number, isActive: boolean): string {
-  const classes = classnames(
-    `${PREFIX}-line-number`,
-    isActive && `${PREFIX}-line-number--active`
-  );
+  const classes = classnames(`${PREFIX}-line-number`, isActive && `${PREFIX}-line-number--active`);
   return `<span class="${classes}">${number}</span>`;
 }
 
@@ -199,65 +192,65 @@ function renderDiffMarker(type: 'added' | 'removed' | 'modified'): string {
  */
 function applyRangeHighlightsToTokens(tokens: Token[], ranges: HighlightRange[]): Token[] {
   if (!ranges || ranges.length === 0) return tokens;
-  
+
   let result: Token[] = [...tokens];
-  
+
   for (const range of ranges) {
     // An empty or inverted range (end <= start) highlights nothing; splitting a
     // token on it used to emit the overlapping text twice.
     if (!(range.end > range.start)) continue;
 
     const newResult: Token[] = [];
-    
+
     for (const token of result) {
       // Intersection check
       const tokenStart = token.start;
       const tokenEnd = token.end;
       const rangeStart = range.start;
       const rangeEnd = range.end;
-      
+
       // If no overlap
       if (tokenEnd <= rangeStart || tokenStart >= rangeEnd) {
         newResult.push(token);
         continue;
       }
-      
+
       // Calculate overlap
       const overlapStart = Math.max(tokenStart, rangeStart);
       const overlapEnd = Math.min(tokenEnd, rangeEnd);
-      
+
       // Split
       // Part before
       if (overlapStart > tokenStart) {
         newResult.push({
           ...token,
           end: overlapStart,
-          value: token.value.slice(0, overlapStart - tokenStart)
+          value: token.value.slice(0, overlapStart - tokenStart),
         });
       }
-      
+
       // Overlap part
       const overlappingToken: RenderableToken = {
         ...token,
         start: overlapStart,
         end: overlapEnd,
         value: token.value.slice(overlapStart - tokenStart, overlapEnd - tokenStart),
-        rangeHighlight: range
+        rangeHighlight: range,
       };
       newResult.push(overlappingToken);
-      
+
       // Part after
       if (overlapEnd < tokenEnd) {
         newResult.push({
           ...token,
           start: overlapEnd,
-          value: token.value.slice(overlapEnd - tokenStart)
+          value: token.value.slice(overlapEnd - tokenStart),
         });
       }
     }
     result = newResult;
   }
-  
+
   return result;
 }
 
@@ -353,14 +346,14 @@ function renderHeader(options: RenderOptions): string {
   if (options.copyButton) {
     parts.push(
       `<button class="${PREFIX}-copy-button" type="button">` +
-      `<span class="${PREFIX}-copy-icon">` +
-      `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
-      `<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>` +
-      `<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>` +
-      `</svg>` +
-      `</span>` +
-      `<span class="${PREFIX}-copy-text">Copy</span>` +
-      `</button>`
+        `<span class="${PREFIX}-copy-icon">` +
+        `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">` +
+        `<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>` +
+        `<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>` +
+        `</svg>` +
+        `</span>` +
+        `<span class="${PREFIX}-copy-text">Copy</span>` +
+        `</button>`
     );
   }
 

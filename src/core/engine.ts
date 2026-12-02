@@ -12,7 +12,11 @@ import type {
   Transformer,
 } from './types.js';
 import type { LanguageDefinition } from '../languages/types.js';
-import { highlight as _highlight, highlightAsync as _highlightAsync, resolveTheme as _resolveTheme } from './highlighter.js';
+import {
+  highlight as _highlight,
+  highlightAsync as _highlightAsync,
+  resolveTheme as _resolveTheme,
+} from './highlighter.js';
 import { createChunkLineOptions, resolveChunkEnd } from './streaming.js';
 import { tokenize } from './tokenizer.js';
 import { parseTokensToLines } from './parser.js';
@@ -27,11 +31,7 @@ import {
   getLanguage as getGlobalLanguage,
   tier1Languages,
 } from '../languages/index.js';
-import {
-  createThemeRegistry,
-  allThemes,
-  githubDark,
-} from '../themes/index.js';
+import { createThemeRegistry, allThemes, githubDark } from '../themes/index.js';
 
 /**
  * Codeshine class for reusable highlighting
@@ -256,10 +256,7 @@ export class Codeshine implements CodeshineInstance {
   /**
    * Highlight code asynchronously
    */
-  async highlightAsync(
-    code: string,
-    options: HighlightOptions = {}
-  ): Promise<string> {
+  async highlightAsync(code: string, options: HighlightOptions = {}): Promise<string> {
     return new Promise((resolve) => {
       resolve(this.highlight(code, options));
     });

@@ -127,10 +127,18 @@ export const sql = defineLang({
     { pattern: /(?<=\s+AS\s+)\w+/i, type: 'variable' },
 
     // Function calls
-    { pattern: /\b(?:COUNT|SUM|AVG|MIN|MAX|COALESCE|NULLIF|CAST|CONVERT|CONCAT|SUBSTRING|LENGTH|UPPER|LOWER|TRIM|NOW|DATE|YEAR|MONTH|DAY|HOUR|MINUTE|SECOND)\b(?=\s*\()/i, type: 'function' },
+    {
+      pattern:
+        /\b(?:COUNT|SUM|AVG|MIN|MAX|COALESCE|NULLIF|CAST|CONVERT|CONCAT|SUBSTRING|LENGTH|UPPER|LOWER|TRIM|NOW|DATE|YEAR|MONTH|DAY|HOUR|MINUTE|SECOND)\b(?=\s*\()/i,
+      type: 'function',
+    },
 
     // Aggregate/window functions
-    { pattern: /\b(?:OVER|PARTITION|ROW_NUMBER|RANK|DENSE_RANK|NTILE|LEAD|LAG|FIRST_VALUE|LAST_VALUE)\b/i, type: 'function' },
+    {
+      pattern:
+        /\b(?:OVER|PARTITION|ROW_NUMBER|RANK|DENSE_RANK|NTILE|LEAD|LAG|FIRST_VALUE|LAST_VALUE)\b/i,
+      type: 'function',
+    },
 
     // Numbers
     { pattern: /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/, type: 'number' },
@@ -152,9 +160,7 @@ export const sql = defineLang({
     block: { start: '/*', end: '*/' },
   },
 
-  brackets: [
-    { open: '(', close: ')' },
-  ],
+  brackets: [{ open: '(', close: ')' }],
 });
 
 export default sql;

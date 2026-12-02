@@ -54,7 +54,8 @@ export function UserProfile({ userId }: { userId: number }) {
     `.trim(),
 
     large: Array(100)
-      .fill(`
+      .fill(
+        `
 function processData(data) {
   // Process each item
   return data.map(item => {
@@ -63,7 +64,8 @@ function processData(data) {
     return result;
   });
 }
-      `.trim())
+      `.trim()
+      )
       .join('\n\n'),
   };
 
@@ -159,12 +161,8 @@ function processData(data) {
 
   // Print results
   console.log('Results:\n');
-  console.log(
-    '| Benchmark | Avg | Min | Max | p95 | Ops/sec |'
-  );
-  console.log(
-    '|-----------|-----|-----|-----|-----|---------|'
-  );
+  console.log('| Benchmark | Avg | Min | Max | p95 | Ops/sec |');
+  console.log('|-----------|-----|-----|-----|-----|---------|');
 
   for (const r of results) {
     const opsPerSec = Math.round(1000 / r.avg);

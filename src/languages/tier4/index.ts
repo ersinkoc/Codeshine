@@ -15,11 +15,6 @@ import { diff } from './diff.js';
 /**
  * All Tier 4 languages
  */
-export const tier4Languages = [
-  json5,
-  csv,
-  regex,
-  diff,
-];
+export const tier4Languages = [json5, csv, regex, diff];
 
 export default tier4Languages;

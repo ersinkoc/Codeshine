@@ -81,7 +81,10 @@ export const ruby = defineLang({
     { pattern: /<<[-~]?['"]?\w+['"]?/, type: 'string' },
 
     // Percent strings
-    { pattern: /%[qQwWiIxsr]?(?:\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|<[^>]*>|[^\w\s].*?(?=[^\w\s]))/, type: 'string' },
+    {
+      pattern: /%[qQwWiIxsr]?(?:\([^)]*\)|\[[^\]]*\]|\{[^}]*\}|<[^>]*>|[^\w\s].*?(?=[^\w\s]))/,
+      type: 'string',
+    },
 
     // Regex
     { pattern: /\/(?:[^/\\]|\\.)*\/[imxouesn]*/, type: 'regexp' },

@@ -59,9 +59,7 @@ export const xml = defineLang({
     block: { start: '<!--', end: '-->' },
   },
 
-  brackets: [
-    { open: '<', close: '>' },
-  ],
+  brackets: [{ open: '<', close: '>' }],
 });
 
 export default xml;

@@ -60,17 +60,7 @@ export const java = defineLang({
     'yield',
   ],
 
-  typeKeywords: [
-    'boolean',
-    'byte',
-    'char',
-    'double',
-    'float',
-    'int',
-    'long',
-    'short',
-    'void',
-  ],
+  typeKeywords: ['boolean', 'byte', 'char', 'double', 'float', 'int', 'long', 'short', 'void'],
 
   constants: ['true', 'false', 'null'],
 

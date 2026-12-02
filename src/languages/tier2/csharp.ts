@@ -157,7 +157,11 @@ export const csharp = defineLang({
     { pattern: /(?<=\.)\w+(?!\s*\()/, type: 'property' },
 
     // LINQ keywords
-    { pattern: /\b(?:from|select|where|orderby|descending|ascending|join|on|equals|into|group|by|let)\b/, type: 'keyword' },
+    {
+      pattern:
+        /\b(?:from|select|where|orderby|descending|ascending|join|on|equals|into|group|by|let)\b/,
+      type: 'keyword',
+    },
 
     // Class names (PascalCase)
     { pattern: /\b[A-Z]\w*\b/, type: 'class' },

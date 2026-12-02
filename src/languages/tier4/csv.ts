@@ -23,9 +23,7 @@ export const csv = defineLang({
     { pattern: /[,;\t|]/, type: 'punctuation' },
   ],
 
-  strings: [
-    { start: '"', end: '"', escape: '""' },
-  ],
+  strings: [{ start: '"', end: '"', escape: '""' }],
 
   comments: {},
 

@@ -3,7 +3,14 @@
  */
 
 import type { ReactNode, CSSProperties } from 'react';
-import type { HighlightOptions, Theme, LineRange, DiffLines, HighlightRange, Token } from '../../core/types.js';
+import type {
+  HighlightOptions,
+  Theme,
+  LineRange,
+  DiffLines,
+  HighlightRange,
+  Token,
+} from '../../core/types.js';
 
 /**
  * CodeBlock component props

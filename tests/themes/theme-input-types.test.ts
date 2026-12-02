@@ -67,6 +67,8 @@ export const a = defineTheme({ name: 'a', type: 'dark', colors: { tokens: { keyw
     expect(theme.colors.tokens.string).toBe('#0f0');
     expect(theme.colors.tokens.keyword).toBe(githubDark.colors.tokens.keyword);
     expect(theme.colors.background).toBe(githubDark.colors.background);
-    expect(defineTheme({ name: 'd', type: 'dark', colors: { background: '#000' } }).colors.tokens.keyword).toBeTruthy();
+    expect(
+      defineTheme({ name: 'd', type: 'dark', colors: { background: '#000' } }).colors.tokens.keyword
+    ).toBeTruthy();
   });
 });

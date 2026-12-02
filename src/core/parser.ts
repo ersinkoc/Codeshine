@@ -73,11 +73,7 @@ export function mergeAdjacentTokens(tokens: Token[]): Token[] {
   for (let i = 1; i < tokens.length; i++) {
     const token = tokens[i]!;
 
-    if (
-      token.type === current.type &&
-      token.line === current.line &&
-      token.start === current.end
-    ) {
+    if (token.type === current.type && token.line === current.line && token.start === current.end) {
       // Merge with current token
       current.value += token.value;
       current.end = token.end;
@@ -113,7 +109,5 @@ export function getTokenAtPosition(
   line: number,
   column: number
 ): Token | undefined {
-  return tokens.find(
-    (t) => t.line === line && t.start <= column && t.end > column
-  );
+  return tokens.find((t) => t.line === line && t.start <= column && t.end > column);
 }

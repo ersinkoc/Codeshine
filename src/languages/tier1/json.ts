@@ -25,9 +25,7 @@ export const json = defineLang({
     { pattern: /-?\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?\b/, type: 'number' },
   ],
 
-  strings: [
-    { start: '"', end: '"', escape: '\\' },
-  ],
+  strings: [{ start: '"', end: '"', escape: '\\' }],
 
   comments: {
     line: '//',

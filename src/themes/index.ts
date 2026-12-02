@@ -60,16 +60,29 @@ export {
 } from './light/index.js';
 
 // Special themes
-export {
-  highContrastDark,
-  highContrastLight,
-  specialThemes,
-} from './special/index.js';
+export { highContrastDark, highContrastLight, specialThemes } from './special/index.js';
 
 // Combined exports
 import type { Theme } from './types.js';
-import { darkThemes, githubDark, vscodeDark, monokai, dracula, oneDark, nord, tokyoNight, catppuccinMocha } from './dark/index.js';
-import { lightThemes, githubLight, vscodeLight, oneLight, catppuccinLatte, solarizedLight } from './light/index.js';
+import {
+  darkThemes,
+  githubDark,
+  vscodeDark,
+  monokai,
+  dracula,
+  oneDark,
+  nord,
+  tokyoNight,
+  catppuccinMocha,
+} from './dark/index.js';
+import {
+  lightThemes,
+  githubLight,
+  vscodeLight,
+  oneLight,
+  catppuccinLatte,
+  solarizedLight,
+} from './light/index.js';
 import { specialThemes, highContrastDark, highContrastLight } from './special/index.js';
 
 /**
@@ -78,7 +91,11 @@ import { specialThemes, highContrastDark, highContrastLight } from './special/in
  * Built with a call annotated as pure so that a bundler can drop it when
  * `allThemes` is not imported.
  */
-export const allThemes: Theme[] = /* @__PURE__ */ ([] as Theme[]).concat(darkThemes, lightThemes, specialThemes);
+export const allThemes: Theme[] = /* @__PURE__ */ ([] as Theme[]).concat(
+  darkThemes,
+  lightThemes,
+  specialThemes
+);
 
 /**
  * Themes object for easy access

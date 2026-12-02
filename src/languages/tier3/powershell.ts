@@ -72,7 +72,8 @@ export const powershell = defineLang({
 
   constants: ['$true', '$false', '$null'],
 
-  operators: /[+\-*/%=<>!&|^]+|-(?:eq|ne|gt|ge|lt|le|like|notlike|match|notmatch|contains|notcontains|in|notin|replace|split|join|and|or|xor|not|band|bor|bxor|bnot|shl|shr)\b/i,
+  operators:
+    /[+\-*/%=<>!&|^]+|-(?:eq|ne|gt|ge|lt|le|like|notlike|match|notmatch|contains|notcontains|in|notin|replace|split|join|and|or|xor|not|band|bor|bxor|bnot|shl|shr)\b/i,
 
   patterns: [
     // Variables
@@ -102,7 +103,11 @@ export const powershell = defineLang({
     { pattern: /\b\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?:d|D|l|L)?\b/, type: 'number' },
 
     // Common aliases
-    { pattern: /\b(?:ls|dir|cd|pwd|cat|echo|rm|del|cp|copy|mv|move|mkdir|md|rmdir|rd|cls|clear|man|help|write|read|set|get)\b/i, type: 'function' },
+    {
+      pattern:
+        /\b(?:ls|dir|cd|pwd|cat|echo|rm|del|cp|copy|mv|move|mkdir|md|rmdir|rd|cls|clear|man|help|write|read|set|get)\b/i,
+      type: 'function',
+    },
   ],
 
   strings: [

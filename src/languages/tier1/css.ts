@@ -10,15 +10,7 @@ export const css = defineLang({
   extensions: ['.css'],
   mimeTypes: ['text/css'],
 
-  keywords: [
-    'important',
-    'and',
-    'or',
-    'not',
-    'only',
-    'from',
-    'to',
-  ],
+  keywords: ['important', 'and', 'or', 'not', 'only', 'from', 'to'],
 
   patterns: [
     // At-rules
@@ -43,7 +35,11 @@ export const css = defineLang({
     { pattern: /[\w-]+(?=\s*:)/, type: 'property' },
 
     // Values with units
-    { pattern: /\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|vmin|vmax|ch|ex|cm|mm|in|pt|pc|deg|rad|turn|s|ms|Hz|kHz|dpi|dpcm|dppx)\b/, type: 'number' },
+    {
+      pattern:
+        /\b\d+(?:\.\d+)?(?:px|em|rem|%|vh|vw|vmin|vmax|ch|ex|cm|mm|in|pt|pc|deg|rad|turn|s|ms|Hz|kHz|dpi|dpcm|dppx)\b/,
+      type: 'number',
+    },
 
     // Hex colors
     { pattern: /#(?:[\da-fA-F]{3,4}|[\da-fA-F]{6}|[\da-fA-F]{8})\b/, type: 'constant' },

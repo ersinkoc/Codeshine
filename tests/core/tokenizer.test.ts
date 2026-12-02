@@ -12,81 +12,81 @@ describe('tokenize', () => {
     const tokens = tokenize(code, javascript);
 
     expect(tokens.length).toBeGreaterThan(0);
-    expect(tokens.some(t => t.type === 'keyword' && t.value === 'const')).toBe(true);
-    expect(tokens.some(t => t.type === 'number' && t.value === '42')).toBe(true);
+    expect(tokens.some((t) => t.type === 'keyword' && t.value === 'const')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '42')).toBe(true);
   });
 
   it('should handle strings', () => {
     const code = 'const s = "hello";';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'string' && t.value.includes('hello'))).toBe(true);
+    expect(tokens.some((t) => t.type === 'string' && t.value.includes('hello'))).toBe(true);
   });
 
   it('should handle template literals', () => {
     const code = 'const s = `hello ${name}`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'string' || t.type === 'interpolation')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string' || t.type === 'interpolation')).toBe(true);
   });
 
   it('should handle comments', () => {
     const code = '// this is a comment\nconst x = 1;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'comment')).toBe(true);
+    expect(tokens.some((t) => t.type === 'comment')).toBe(true);
   });
 
   it('should handle block comments', () => {
     const code = '/* block\ncomment */\nconst x = 1;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'comment')).toBe(true);
+    expect(tokens.some((t) => t.type === 'comment')).toBe(true);
   });
 
   it('should handle multi-line strings', () => {
     const code = 'const s = `line1\nline2`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle functions', () => {
     const code = 'function foo() {}';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'keyword' && t.value === 'function')).toBe(true);
-    expect(tokens.some(t => t.type === 'function' && t.value === 'foo')).toBe(true);
+    expect(tokens.some((t) => t.type === 'keyword' && t.value === 'function')).toBe(true);
+    expect(tokens.some((t) => t.type === 'function' && t.value === 'foo')).toBe(true);
   });
 
   it('should handle classes', () => {
     const code = 'class MyClass {}';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'keyword' && t.value === 'class')).toBe(true);
-    expect(tokens.some(t => t.type === 'class' && t.value === 'MyClass')).toBe(true);
+    expect(tokens.some((t) => t.type === 'keyword' && t.value === 'class')).toBe(true);
+    expect(tokens.some((t) => t.type === 'class' && t.value === 'MyClass')).toBe(true);
   });
 
   it('should handle regex', () => {
     const code = 'const re = /test/gi;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'regexp')).toBe(true);
+    expect(tokens.some((t) => t.type === 'regexp')).toBe(true);
   });
 
   it('should handle numbers', () => {
     const code = 'const n = 0xFF;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '0xFF')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '0xFF')).toBe(true);
   });
 
   it('should track line numbers', () => {
     const code = 'const a = 1;\nconst b = 2;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.line === 1)).toBe(true);
-    expect(tokens.some(t => t.line === 2)).toBe(true);
+    expect(tokens.some((t) => t.line === 1)).toBe(true);
+    expect(tokens.some((t) => t.line === 2)).toBe(true);
   });
 
   it('should track positions', () => {
@@ -131,14 +131,14 @@ describe('tokenizer edge cases', () => {
     const code = '/* start\nmiddle\nend */\nconst x = 1;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'comment')).toBe(true);
-    expect(tokens.some(t => t.type === 'keyword' && t.value === 'const')).toBe(true);
+    expect(tokens.some((t) => t.type === 'comment')).toBe(true);
+    expect(tokens.some((t) => t.type === 'keyword' && t.value === 'const')).toBe(true);
   });
 
   it('should handle block comment that does not end on same line', () => {
     const result = tokenizeLine('/* comment start', 1, javascript);
 
-    expect(result.tokens.some(t => t.type === 'comment')).toBe(true);
+    expect(result.tokens.some((t) => t.type === 'comment')).toBe(true);
     expect(result.state.inComment).toBe(true);
     expect(result.state.commentType).toBe('block');
   });
@@ -147,7 +147,7 @@ describe('tokenizer edge cases', () => {
     const result1 = tokenizeLine('/* comment', 1, javascript);
     const result2 = tokenizeLine('still comment */', 2, javascript, result1.state);
 
-    expect(result2.tokens.some(t => t.type === 'comment')).toBe(true);
+    expect(result2.tokens.some((t) => t.type === 'comment')).toBe(true);
     expect(result2.state.inComment).toBe(false);
   });
 
@@ -155,7 +155,7 @@ describe('tokenizer edge cases', () => {
     const result1 = tokenizeLine('/* comment', 1, javascript);
     const result2 = tokenizeLine('still comment', 2, javascript, result1.state);
 
-    expect(result2.tokens.some(t => t.type === 'comment')).toBe(true);
+    expect(result2.tokens.some((t) => t.type === 'comment')).toBe(true);
     expect(result2.state.inComment).toBe(true);
   });
 
@@ -167,14 +167,14 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('a + b === c', langWithArrayOps);
 
-    expect(tokens.some(t => t.type === 'operator' && t.value === '+')).toBe(true);
-    expect(tokens.some(t => t.type === 'operator' && t.value === '===')).toBe(true);
+    expect(tokens.some((t) => t.type === 'operator' && t.value === '+')).toBe(true);
+    expect(tokens.some((t) => t.type === 'operator' && t.value === '===')).toBe(true);
   });
 
   it('should handle operators as regex', () => {
     const tokens = tokenize('x + y - z', javascript);
 
-    expect(tokens.some(t => t.type === 'operator')).toBe(true);
+    expect(tokens.some((t) => t.type === 'operator')).toBe(true);
   });
 
   it('should handle type keywords', () => {
@@ -185,7 +185,7 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('int x', langWithTypes);
 
-    expect(tokens.some(t => t.type === 'type' && t.value === 'int')).toBe(true);
+    expect(tokens.some((t) => t.type === 'type' && t.value === 'int')).toBe(true);
   });
 
   it('should handle constants', () => {
@@ -196,31 +196,31 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('TRUE', langWithConsts);
 
-    expect(tokens.some(t => t.type === 'constant' && t.value === 'TRUE')).toBe(true);
+    expect(tokens.some((t) => t.type === 'constant' && t.value === 'TRUE')).toBe(true);
   });
 
   it('should handle binary numbers', () => {
     const tokens = tokenize('const b = 0b1010;', javascript);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '0b1010')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '0b1010')).toBe(true);
   });
 
   it('should handle octal numbers', () => {
     const tokens = tokenize('const o = 0o755;', javascript);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '0o755')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '0o755')).toBe(true);
   });
 
   it('should handle scientific notation', () => {
     const tokens = tokenize('const e = 1.5e10;', javascript);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '1.5e10')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '1.5e10')).toBe(true);
   });
 
   it('should handle escaped characters in strings', () => {
     const tokens = tokenize('const s = "hello\\nworld";', javascript);
 
-    expect(tokens.some(t => t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle string with regex end pattern', () => {
@@ -237,7 +237,7 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize("const s = 'test';", langWithRegexEnd);
 
-    expect(tokens.some(t => t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle string with regex start pattern', () => {
@@ -254,7 +254,7 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('r"test"', langWithRegexStart);
 
-    expect(tokens.some(t => t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle multi-line string continuation', () => {
@@ -303,21 +303,21 @@ describe('tokenizer edge cases', () => {
     // Continue with escaped char and then end quote
     const result2 = tokenizeLine('\\n more" rest', 2, langWithEscape, result1.state);
     expect(result2.state.inString).toBe(false);
-    expect(result2.tokens.some(t => t.type === 'string')).toBe(true);
+    expect(result2.tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle block comment that ends on same line', () => {
     // Tests lines 222-230, 237-238 - block comment found and ends on same line
     const tokens = tokenize('/* comment */ const x = 1;', javascript);
 
-    expect(tokens.some(t => t.type === 'comment' && t.value === '/* comment */')).toBe(true);
-    expect(tokens.some(t => t.type === 'keyword' && t.value === 'const')).toBe(true);
+    expect(tokens.some((t) => t.type === 'comment' && t.value === '/* comment */')).toBe(true);
+    expect(tokens.some((t) => t.type === 'keyword' && t.value === 'const')).toBe(true);
   });
 
   it('should handle string without closing', () => {
     const tokens = tokenize('const s = "unclosed', javascript);
 
-    expect(tokens.some(t => t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle empty line', () => {
@@ -342,19 +342,19 @@ describe('tokenizer edge cases', () => {
   it('should handle unknown characters as plain', () => {
     const tokens = tokenize('const x = @;', javascript);
 
-    expect(tokens.some(t => t.value === '@')).toBe(true);
+    expect(tokens.some((t) => t.value === '@')).toBe(true);
   });
 
   it('should handle variables starting with uppercase as class', () => {
     const tokens = tokenize('MyClass.method()', javascript);
 
-    expect(tokens.some(t => t.type === 'class' && t.value === 'MyClass')).toBe(true);
+    expect(tokens.some((t) => t.type === 'class' && t.value === 'MyClass')).toBe(true);
   });
 
   it('should handle function calls', () => {
     const tokens = tokenize('myFunc()', javascript);
 
-    expect(tokens.some(t => t.type === 'function' && t.value === 'myFunc')).toBe(true);
+    expect(tokens.some((t) => t.type === 'function' && t.value === 'myFunc')).toBe(true);
   });
 
   it('should handle custom pattern scopes', () => {
@@ -370,35 +370,35 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('SCOPED', langWithScopes);
 
-    expect(tokens.some(t => t.scopes?.includes('meta.keyword'))).toBe(true);
+    expect(tokens.some((t) => t.scopes?.includes('meta.keyword'))).toBe(true);
   });
 
   it('should handle interpolation in template strings', () => {
     const code = 'const msg = `Hello, ${name}!`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'interpolation')).toBe(true);
+    expect(tokens.some((t) => t.type === 'interpolation')).toBe(true);
   });
 
   it('should handle nested braces in interpolation', () => {
     const code = 'const msg = `${obj.nested}`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'interpolation' || t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'interpolation' || t.type === 'string')).toBe(true);
   });
 
   it('should handle deeply nested braces in interpolation', () => {
     const code = 'const msg = `${foo({ bar: { baz: 1 } })}`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'interpolation' || t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'interpolation' || t.type === 'string')).toBe(true);
   });
 
   it('should handle standalone numbers', () => {
     const code = '42 3.14 0xff 0b101 1e10';
     const tokens = tokenize(code, javascript);
 
-    const numberTokens = tokens.filter(t => t.type === 'number');
+    const numberTokens = tokens.filter((t) => t.type === 'number');
     expect(numberTokens.length).toBe(5);
   });
 
@@ -415,7 +415,7 @@ describe('tokenizer edge cases', () => {
   it('should handle code with only operators', () => {
     const tokens = tokenize('+ - * / = ==', javascript);
 
-    expect(tokens.some(t => t.type === 'operator')).toBe(true);
+    expect(tokens.some((t) => t.type === 'operator')).toBe(true);
   });
 
   it('should handle nested interpolation with extra braces', () => {
@@ -423,27 +423,27 @@ describe('tokenizer edge cases', () => {
     const code = 'const msg = `${obj.map(x => { return x; })}`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'interpolation' || t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'interpolation' || t.type === 'string')).toBe(true);
   });
 
   it('should tokenize function call followed by property', () => {
     const code = 'myFunc().property';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'function' && t.value === 'myFunc')).toBe(true);
+    expect(tokens.some((t) => t.type === 'function' && t.value === 'myFunc')).toBe(true);
   });
 
   it('should tokenize pure number expression', () => {
     // Tests standalone number tokenization
     const tokens = tokenize('12345', javascript);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '12345')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '12345')).toBe(true);
   });
 
   it('should handle code starting with number', () => {
     const tokens = tokenize('0xff + 10', javascript);
 
-    const numberTokens = tokens.filter(t => t.type === 'number');
+    const numberTokens = tokens.filter((t) => t.type === 'number');
     expect(numberTokens.length).toBe(2);
   });
 
@@ -452,8 +452,8 @@ describe('tokenizer edge cases', () => {
     const code = 'const msg = `Result: ${fn({ a: { b: 1 } })}`;';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'interpolation')).toBe(true);
-    expect(tokens.some(t => t.type === 'string')).toBe(true);
+    expect(tokens.some((t) => t.type === 'interpolation')).toBe(true);
+    expect(tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle nested object braces inside template interpolation', () => {
@@ -462,7 +462,7 @@ describe('tokenizer edge cases', () => {
     const code = '`${{}}`';
     const tokens = tokenize(code, javascript);
 
-    const interpToken = tokens.find(t => t.type === 'interpolation');
+    const interpToken = tokens.find((t) => t.type === 'interpolation');
     expect(interpToken).toBeDefined();
     expect(interpToken?.value).toBe('${{}}');
   });
@@ -471,27 +471,25 @@ describe('tokenizer edge cases', () => {
     const code = '`${a ? { x: { y: 1 }} : {}}`';
     const tokens = tokenize(code, javascript);
 
-    expect(tokens.some(t => t.type === 'interpolation')).toBe(true);
+    expect(tokens.some((t) => t.type === 'interpolation')).toBe(true);
   });
 
   it('should break out of pattern loop after match', () => {
     // Tests line 338 - matching a pattern and breaking
     const langWithPattern = {
       name: 'pattern-test',
-      patterns: [
-        { pattern: /SPECIAL_WORD/, type: 'keyword' as const },
-      ],
+      patterns: [{ pattern: /SPECIAL_WORD/, type: 'keyword' as const }],
     };
     const tokens = tokenize('SPECIAL_WORD', langWithPattern);
 
-    expect(tokens.some(t => t.type === 'keyword' && t.value === 'SPECIAL_WORD')).toBe(true);
+    expect(tokens.some((t) => t.type === 'keyword' && t.value === 'SPECIAL_WORD')).toBe(true);
   });
 
   it('should detect function calls with parenthesis', () => {
     // Tests line 354 specifically - function call detection
     const tokens = tokenize('doSomething()', javascript);
 
-    expect(tokens.some(t => t.type === 'function' && t.value === 'doSomething')).toBe(true);
+    expect(tokens.some((t) => t.type === 'function' && t.value === 'doSomething')).toBe(true);
   });
 
   it('should tokenize number at start of expression without preceding code', () => {
@@ -507,7 +505,7 @@ describe('tokenizer edge cases', () => {
     // Another test for number branch
     const tokens = tokenize('= 100', javascript);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '100')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '100')).toBe(true);
   });
 
   it('should detect function call without patterns', () => {
@@ -519,7 +517,7 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('myFunc()', minimalLang);
 
-    expect(tokens.some(t => t.type === 'function' && t.value === 'myFunc')).toBe(true);
+    expect(tokens.some((t) => t.type === 'function' && t.value === 'myFunc')).toBe(true);
   });
 
   it('should tokenize number without patterns or keywords', () => {
@@ -530,7 +528,7 @@ describe('tokenizer edge cases', () => {
     };
     const tokens = tokenize('123.456', minimalLang);
 
-    expect(tokens.some(t => t.type === 'number' && t.value === '123.456')).toBe(true);
+    expect(tokens.some((t) => t.type === 'number' && t.value === '123.456')).toBe(true);
   });
 
   it('should handle regex start string that does not end on line', () => {
@@ -550,7 +548,7 @@ describe('tokenizer edge cases', () => {
 
     // Multi-line strings with regex starts complete on same line
     const result = tokenizeLine('r"complete"', 1, langWithRegexStart);
-    expect(result.tokens.some(t => t.type === 'string')).toBe(true);
+    expect(result.tokens.some((t) => t.type === 'string')).toBe(true);
   });
 
   it('should handle string continuation with mismatched delimiter', () => {
@@ -561,12 +559,12 @@ describe('tokenizer edge cases', () => {
       patterns: [],
       strings: [
         {
-          start: /r"/,  // Regex start - will set stringDelimiter to ''
+          start: /r"/, // Regex start - will set stringDelimiter to ''
           end: '"',
           multiline: true,
         },
         {
-          start: "'",  // String start
+          start: "'", // String start
           end: "'",
           multiline: true,
         },
@@ -576,7 +574,7 @@ describe('tokenizer edge cases', () => {
     // Create a state that simulates being in a string with a delimiter that doesn't match
     const continuationState = {
       inString: true,
-      stringDelimiter: 'NONEXISTENT',  // This won't match any string definition
+      stringDelimiter: 'NONEXISTENT', // This won't match any string definition
       inComment: false,
       commentType: undefined,
     };

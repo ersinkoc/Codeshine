@@ -21,14 +21,6 @@ import { powershell } from './powershell.js';
 /**
  * All Tier 3 languages
  */
-export const tier3Languages = [
-  yaml,
-  toml,
-  xml,
-  graphql,
-  sql,
-  bash,
-  powershell,
-];
+export const tier3Languages = [yaml, toml, xml, graphql, sql, bash, powershell];
 
 export default tier3Languages;

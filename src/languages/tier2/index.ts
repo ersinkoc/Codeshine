@@ -29,18 +29,6 @@ import { kotlin } from './kotlin.js';
 /**
  * All Tier 2 languages
  */
-export const tier2Languages = [
-  python,
-  java,
-  c,
-  cpp,
-  csharp,
-  go,
-  rust,
-  ruby,
-  php,
-  swift,
-  kotlin,
-];
+export const tier2Languages = [python, java, c, cpp, csharp, go, rust, ruby, php, swift, kotlin];
 
 export default tier2Languages;

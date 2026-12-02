@@ -70,8 +70,7 @@ export function createChunkLineOptions(
     removed: parseLineRanges(options.diffLines.removed),
     modified: parseLineRanges(options.diffLines.modified),
   };
-  const shift = (lines: number[], offset: number): number[] =>
-    lines.map((line) => line - offset);
+  const shift = (lines: number[], offset: number): number[] => lines.map((line) => line - offset);
 
   return (offset) => ({
     highlightLines: shift(highlightLines, offset),
@@ -262,7 +261,7 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
         }
 
         yield html;
-        
+
         // Yield to event loop to allow UI updates
         await new Promise((resolve) => setTimeout(resolve, 0));
       }

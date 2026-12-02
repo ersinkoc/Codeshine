@@ -26,7 +26,16 @@ describe('global registries on a fresh import', { timeout: 30_000 }, () => {
     expect(hasLanguage('typescript')).toBe(true);
     expect(getLanguage('ts')?.name).toBe('typescript');
     expect(getLanguageNames()).toEqual(
-      expect.arrayContaining(['javascript', 'typescript', 'jsx', 'tsx', 'html', 'css', 'json', 'markdown'])
+      expect.arrayContaining([
+        'javascript',
+        'typescript',
+        'jsx',
+        'tsx',
+        'html',
+        'css',
+        'json',
+        'markdown',
+      ])
     );
   });
 
@@ -38,15 +47,20 @@ describe('global registries on a fresh import', { timeout: 30_000 }, () => {
   });
 
   it('keep a theme registered under a built-in name before the first highlight()', async () => {
-    const { registerTheme, extendTheme, githubDark, getTheme, highlight } = await import('../../src/index.js');
-    const custom = extendTheme(githubDark, { name: 'github-dark', colors: { background: '#000001' } });
+    const { registerTheme, extendTheme, githubDark, getTheme, highlight } =
+      await import('../../src/index.js');
+    const custom = extendTheme(githubDark, {
+      name: 'github-dark',
+      colors: { background: '#000001' },
+    });
     registerTheme(custom);
     highlight('const a = 1', { language: 'javascript' });
     expect(getTheme('github-dark')).toBe(custom);
   });
 
   it('keep a language registered under a default name before the first highlight()', async () => {
-    const { registerLanguage, defineLang, getLanguage, highlight } = await import('../../src/index.js');
+    const { registerLanguage, defineLang, getLanguage, highlight } =
+      await import('../../src/index.js');
     const custom = defineLang({ name: 'json', patterns: [{ pattern: /x/, type: 'keyword' }] });
     registerLanguage(custom);
     highlight('{}', { language: 'json' });
@@ -61,7 +75,8 @@ describe('global registries on a fresh import', { timeout: 30_000 }, () => {
   });
 
   it('let <ThemeProvider theme="dracula"> resolve the name before any highlight() call', async () => {
-    const { ThemeProvider, ThemeContext } = await import('../../src/renderers/react/ThemeProvider.js');
+    const { ThemeProvider, ThemeContext } =
+      await import('../../src/renderers/react/ThemeProvider.js');
     const Probe = () => {
       const ctx = useContext(ThemeContext);
       return h('i', null, `${ctx?.theme.name} / ${ctx?.themes.length}`);

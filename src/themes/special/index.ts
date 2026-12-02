@@ -11,9 +11,6 @@ import { highContrastLight } from './high-contrast-light.js';
 /**
  * All special themes
  */
-export const specialThemes = [
-  highContrastDark,
-  highContrastLight,
-];
+export const specialThemes = [highContrastDark, highContrastLight];
 
 export default specialThemes;

@@ -72,7 +72,11 @@ export { render, renderLine, renderToken, renderTokens, getTokenClass } from './
 export { detectLanguage } from './core/detector.js';
 
 // Streaming
-export { highlightStream, highlightWithProgress, createStreamingHighlighter } from './core/streaming.js';
+export {
+  highlightStream,
+  highlightWithProgress,
+  createStreamingHighlighter,
+} from './core/streaming.js';
 
 // Languages
 export {

@@ -6,7 +6,15 @@ import { defineBuiltinLang as defineLang } from '../builtin.js';
 export const dotenv = defineLang({
   name: 'dotenv',
   aliases: ['env', 'environment'],
-  extensions: ['.env', '.env.local', '.env.development', '.env.production', '.env.test', '.env.staging', '.env.example'],
+  extensions: [
+    '.env',
+    '.env.local',
+    '.env.development',
+    '.env.production',
+    '.env.test',
+    '.env.staging',
+    '.env.example',
+  ],
   keywords: [],
   patterns: [
     // Variable names (keys)

@@ -8,14 +8,33 @@ export const handlebars = defineLang({
   aliases: ['hbs', 'mustache'],
   extensions: ['.hbs', '.handlebars', '.mustache'],
   keywords: [
-    'if', 'else', 'unless', 'each', 'with', 'lookup', 'log', 'blockHelperMissing',
-    'helperMissing', 'as', 'this',
+    'if',
+    'else',
+    'unless',
+    'each',
+    'with',
+    'lookup',
+    'log',
+    'blockHelperMissing',
+    'helperMissing',
+    'as',
+    'this',
   ],
   builtins: [
     // Built-in helpers
-    'if', 'unless', 'each', 'with', 'lookup', 'log',
+    'if',
+    'unless',
+    'each',
+    'with',
+    'lookup',
+    'log',
     // Subexpressions
-    '@index', '@key', '@first', '@last', '@root', '@level',
+    '@index',
+    '@key',
+    '@first',
+    '@last',
+    '@root',
+    '@level',
   ],
   patterns: [
     // Comments
@@ -54,9 +73,7 @@ export const handlebars = defineLang({
     { open: '{{#', close: '}}' },
     { open: '{{/', close: '}}' },
   ],
-  embedded: [
-    { language: 'html', start: '', end: '' },
-  ],
+  embedded: [{ language: 'html', start: '', end: '' }],
 });
 
 export default handlebars;

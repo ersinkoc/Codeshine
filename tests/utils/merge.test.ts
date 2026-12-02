@@ -148,10 +148,9 @@ describe('deepMerge prototype safety', () => {
   });
 
   it('ignores constructor and prototype keys', () => {
-    const source = JSON.parse('{"constructor":{"prototype":{"polluted":true}},"prototype":{"x":1}}') as Record<
-      string,
-      unknown
-    >;
+    const source = JSON.parse(
+      '{"constructor":{"prototype":{"polluted":true}},"prototype":{"x":1}}'
+    ) as Record<string, unknown>;
     const result = deepMerge({ keep: 1 }, source);
 
     expect(result).toEqual({ keep: 1 });

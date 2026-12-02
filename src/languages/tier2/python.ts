@@ -98,7 +98,11 @@ export const python = defineLang({
     { pattern: /(?<=class\s+)\w+/, type: 'class' },
 
     // Built-in functions
-    { pattern: /\b(?:print|len|range|type|int|str|float|list|dict|set|tuple|bool|abs|all|any|bin|callable|chr|classmethod|compile|complex|delattr|dir|divmod|enumerate|eval|exec|filter|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|map|max|memoryview|min|next|object|oct|open|ord|pow|print|property|repr|reversed|round|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|vars|zip|__import__|ascii|breakpoint)\b(?=\s*\()/, type: 'function' },
+    {
+      pattern:
+        /\b(?:print|len|range|type|int|str|float|list|dict|set|tuple|bool|abs|all|any|bin|callable|chr|classmethod|compile|complex|delattr|dir|divmod|enumerate|eval|exec|filter|format|frozenset|getattr|globals|hasattr|hash|help|hex|id|input|isinstance|issubclass|iter|len|locals|map|max|memoryview|min|next|object|oct|open|ord|pow|print|property|repr|reversed|round|setattr|slice|sorted|staticmethod|str|sum|super|tuple|type|vars|zip|__import__|ascii|breakpoint)\b(?=\s*\()/,
+      type: 'function',
+    },
 
     // Magic methods
     { pattern: /__\w+__/, type: 'meta' },

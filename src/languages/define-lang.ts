@@ -32,9 +32,7 @@ export function defineLang(definition: LanguageDefinition): LanguageDefinition {
     ...definition,
     patterns: Object.freeze(definition.patterns.map((p) => Object.freeze(p))),
     keywords: definition.keywords ? Object.freeze([...definition.keywords]) : undefined,
-    typeKeywords: definition.typeKeywords
-      ? Object.freeze([...definition.typeKeywords])
-      : undefined,
+    typeKeywords: definition.typeKeywords ? Object.freeze([...definition.typeKeywords]) : undefined,
     constants: definition.constants ? Object.freeze([...definition.constants]) : undefined,
     aliases: definition.aliases ? Object.freeze([...definition.aliases]) : undefined,
     extensions: definition.extensions ? Object.freeze([...definition.extensions]) : undefined,

@@ -34,9 +34,7 @@ export const befunge = defineLang({
     // Space (no-op)
     { pattern: / /g, type: 'default' },
   ],
-  strings: [
-    { start: '"', end: '"', escape: '' },
-  ],
+  strings: [{ start: '"', end: '"', escape: '' }],
   comments: {},
   brackets: [],
 });

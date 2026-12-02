@@ -122,7 +122,9 @@ describe('Codeshine class', () => {
     });
 
     expect(instance.getTheme()).toBe(githubLight);
-    expect(instance.highlight('const x = 1;')).toMatch(/<span class="cs-keyword"[^>]*>const<\/span>/);
+    expect(instance.highlight('const x = 1;')).toMatch(
+      /<span class="cs-keyword"[^>]*>const<\/span>/
+    );
   });
 
   it('should highlight code with instance', () => {
@@ -332,9 +334,7 @@ const x = 1;
   });
 
   it('should handle code with many lines', () => {
-    const manyLines = Array(100)
-      .fill('const x = 1;')
-      .join('\n');
+    const manyLines = Array(100).fill('const x = 1;').join('\n');
 
     const html = highlight(manyLines, { language: 'javascript' });
 

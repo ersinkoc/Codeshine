@@ -111,9 +111,18 @@ export const rust = defineLang({
     { pattern: /\b\w+(?=\s*[!(<])/, type: 'function' },
 
     // Numbers
-    { pattern: /\b0x[\da-fA-F_]+(?:u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize)?\b/, type: 'number' },
-    { pattern: /\b0o[0-7_]+(?:u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize)?\b/, type: 'number' },
-    { pattern: /\b0b[01_]+(?:u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize)?\b/, type: 'number' },
+    {
+      pattern: /\b0x[\da-fA-F_]+(?:u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize)?\b/,
+      type: 'number',
+    },
+    {
+      pattern: /\b0o[0-7_]+(?:u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize)?\b/,
+      type: 'number',
+    },
+    {
+      pattern: /\b0b[01_]+(?:u8|u16|u32|u64|u128|usize|i8|i16|i32|i64|i128|isize)?\b/,
+      type: 'number',
+    },
     { pattern: /\b\d[\d_]*(?:\.[\d_]+)?(?:[eE][+-]?[\d_]+)?(?:f32|f64)?\b/, type: 'number' },
 
     // Field access

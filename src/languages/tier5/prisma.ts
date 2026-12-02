@@ -7,30 +7,66 @@ export const prisma = defineLang({
   name: 'prisma',
   aliases: [],
   extensions: ['.prisma'],
-  keywords: [
-    'datasource', 'generator', 'model', 'enum', 'type', 'view',
-  ],
+  keywords: ['datasource', 'generator', 'model', 'enum', 'type', 'view'],
   typeKeywords: [
     // Scalar types
-    'String', 'Boolean', 'Int', 'BigInt', 'Float', 'Decimal', 'DateTime', 'Json', 'Bytes',
+    'String',
+    'Boolean',
+    'Int',
+    'BigInt',
+    'Float',
+    'Decimal',
+    'DateTime',
+    'Json',
+    'Bytes',
     // Unsupported type
     'Unsupported',
   ],
-  constants: [
-    'true', 'false', 'null',
-  ],
+  constants: ['true', 'false', 'null'],
   builtins: [
     // Attributes
-    '@id', '@unique', '@default', '@relation', '@map', '@updatedAt', '@ignore', '@db',
-    '@@id', '@@unique', '@@index', '@@map', '@@ignore', '@@fulltext', '@@schema',
+    '@id',
+    '@unique',
+    '@default',
+    '@relation',
+    '@map',
+    '@updatedAt',
+    '@ignore',
+    '@db',
+    '@@id',
+    '@@unique',
+    '@@index',
+    '@@map',
+    '@@ignore',
+    '@@fulltext',
+    '@@schema',
     // Functions
-    'autoincrement', 'cuid', 'uuid', 'now', 'dbgenerated', 'env',
+    'autoincrement',
+    'cuid',
+    'uuid',
+    'now',
+    'dbgenerated',
+    'env',
     // Database specific
-    'postgresql', 'mysql', 'sqlite', 'sqlserver', 'mongodb', 'cockroachdb',
+    'postgresql',
+    'mysql',
+    'sqlite',
+    'sqlserver',
+    'mongodb',
+    'cockroachdb',
     // Relation actions
-    'Cascade', 'Restrict', 'NoAction', 'SetNull', 'SetDefault',
+    'Cascade',
+    'Restrict',
+    'NoAction',
+    'SetNull',
+    'SetDefault',
     // Index types
-    'Hash', 'BTree', 'Gist', 'SpGist', 'Gin', 'Brin',
+    'Hash',
+    'BTree',
+    'Gist',
+    'SpGist',
+    'Gin',
+    'Brin',
   ],
   patterns: [
     // Attributes
@@ -46,9 +82,7 @@ export const prisma = defineLang({
     // Operators
     { pattern: /[=:]/g, type: 'operator' },
   ],
-  strings: [
-    { start: '"', end: '"', escape: '\\' },
-  ],
+  strings: [{ start: '"', end: '"', escape: '\\' }],
   comments: {
     line: '//',
     block: { start: '/*', end: '*/' },
