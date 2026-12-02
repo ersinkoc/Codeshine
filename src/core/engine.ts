@@ -18,7 +18,7 @@ import {
   resolveTheme as _resolveTheme,
 } from './highlighter.js';
 import { createChunkLineOptions, resolveChunkEnd } from './streaming.js';
-import { tokenize } from './tokenizer.js';
+import { tokenize, resolveMatchWindow } from './tokenizer.js';
 import { parseTokensToLines } from './parser.js';
 import { render } from './renderer.js';
 import { detectLanguage } from './detector.js';
@@ -43,8 +43,11 @@ export class Codeshine implements CodeshineInstance {
   private defaultLanguage: string | undefined;
   private plugins: CodeshinePlugin[] = [];
   private transformers: Transformer[] = [];
+  private readonly matchWindow: number;
 
   constructor(options: CodeshineOptions = {}) {
+    this.matchWindow = resolveMatchWindow(options.matchWindow);
+
     // Initialize with tier 1 languages
     for (const lang of tier1Languages) {
       this.languageRegistry.register(lang);
@@ -130,6 +133,12 @@ export class Codeshine implements CodeshineInstance {
       pipeline.add(transformer);
     }
 
+    // A per-call (or plugin-set) matchWindow overrides the instance default
+    const matchWindow =
+      processedOptions.matchWindow === undefined
+        ? this.matchWindow
+        : resolveMatchWindow(processedOptions.matchWindow);
+
     processedCode = pipeline.runPre(expandTabs(processedCode, processedOptions.tabSize));
 
     // Resolve language
@@ -148,7 +157,9 @@ export class Codeshine implements CodeshineInstance {
     }
 
     // Tokenize
-    let tokens = pipeline.runTokens(tokenize(processedCode, language, this.resolveEmbedded));
+    let tokens = pipeline.runTokens(
+      tokenize(processedCode, language, this.resolveEmbedded, { matchWindow })
+    );
 
     // Apply plugin token processing
     for (const plugin of this.plugins) {
@@ -286,6 +297,10 @@ export class Codeshine implements CodeshineInstance {
     const streamLanguage = streamOptions.language
       ? this.languageRegistry.resolve(streamOptions.language)
       : undefined;
+    const matchWindow =
+      options.matchWindow === undefined
+        ? this.matchWindow
+        : resolveMatchWindow(options.matchWindow);
     const chunkLineOptions = createChunkLineOptions(options);
 
     let processed = 0;
@@ -299,7 +314,8 @@ export class Codeshine implements CodeshineInstance {
         processed,
         Math.min(processed + chunkSize, totalLines),
         streamLanguage,
-        this.resolveEmbedded
+        this.resolveEmbedded,
+        matchWindow
       );
       const chunk = lines.slice(processed, endLine).join('\n');
       const html = this.highlight(chunk, {

@@ -13,6 +13,7 @@ export type {
   TokenType,
   TokenizerState,
   TokenizeResult,
+  TokenizeOptions,
   LineData,
   Transformer,
   HighlightOptions,
@@ -49,7 +50,13 @@ export { highlight, highlightAsync } from './core/highlighter.js';
 export { Codeshine } from './core/engine.js';
 
 // Tokenizer
-export { tokenize, tokenizeLine, getTokensByLine, createDefaultState } from './core/tokenizer.js';
+export {
+  tokenize,
+  tokenizeLine,
+  getTokensByLine,
+  createDefaultState,
+  DEFAULT_MATCH_WINDOW,
+} from './core/tokenizer.js';
 export type { LanguageResolver } from './core/tokenizer.js';
 
 // Parser

@@ -2,7 +2,7 @@
  * Hybrid tokenization engine for Codeshine
  */
 
-import type { Token, TokenType, TokenizerState, TokenizeResult } from './types.js';
+import type { Token, TokenType, TokenizerState, TokenizeOptions, TokenizeResult } from './types.js';
 import type { EmbeddedLanguage, LanguageDefinition, StringDefinition } from '../languages/types.js';
 import { getLanguage } from '../languages/registry.js';
 import { isLegacyInertPattern } from '../languages/builtin.js';
@@ -97,7 +97,8 @@ function findStringStart(
   code: string,
   pos: number,
   strings: StringDefinition[] | undefined,
-  lineIndent: number
+  lineIndent: number,
+  matchWindow: number
 ): StringDefinition | null {
   if (!strings) return null;
 
@@ -108,7 +109,7 @@ function findStringStart(
       if (code.slice(pos, pos + strDef.start.length) === strDef.start) {
         return strDef;
       }
-    } else if (matchAtStart(code.slice(pos), strDef.start) !== null) {
+    } else if (matchAtStart(code.slice(pos), strDef.start, matchWindow) !== null) {
       return strDef;
     }
   }
@@ -136,7 +137,8 @@ function toSticky(pattern: RegExp): RegExp {
 }
 
 /**
- * How far ahead of the current position a rule is matched on a long line.
+ * How far ahead of the current position a rule is matched on a long line
+ * (the default of the `matchWindow` option).
  *
  * A rule whose opener never finds its closer (`[` without `]`) scans to the
  * end of the line, and it is tried again at every later opener: quadratic in
@@ -144,7 +146,26 @@ function toSticky(pattern: RegExp): RegExp {
  * most this many characters; a shorter rest of the line is matched whole, so
  * lines up to this length tokenize exactly as before.
  */
-const MATCH_WINDOW = 2000;
+export const DEFAULT_MATCH_WINDOW = 2000;
+
+/**
+ * Validate a `matchWindow` option: a positive integer, or `Infinity` for an
+ * unbounded look-ahead. `undefined` selects DEFAULT_MATCH_WINDOW.
+ */
+export function resolveMatchWindow(matchWindow: unknown): number {
+  if (matchWindow === undefined) return DEFAULT_MATCH_WINDOW;
+  if (
+    typeof matchWindow !== 'number' ||
+    !(matchWindow === Infinity || (Number.isInteger(matchWindow) && matchWindow > 0))
+  ) {
+    throw new RangeError(
+      `matchWindow must be a positive integer or Infinity, got ${
+        typeof matchWindow === 'number' ? String(matchWindow) : typeof matchWindow
+      }`
+    );
+  }
+  return matchWindow;
+}
 
 /**
  * A windowed match that ends this close to the window's end may depend on the
@@ -153,17 +174,22 @@ const MATCH_WINDOW = 2000;
 const WINDOW_MARGIN = 256;
 
 /**
- * Run `sticky` at `at` in `text`, looking at most MATCH_WINDOW characters
- * ahead (see MATCH_WINDOW).
+ * Run `sticky` at `at` in `text`, looking at most `matchWindow` characters ahead
+ * (see DEFAULT_MATCH_WINDOW). An infinite window always matches the whole rest.
  */
-function execWindowed(sticky: RegExp, text: string, at: number): string | null {
-  if (text.length - at > MATCH_WINDOW) {
+function execWindowed(
+  sticky: RegExp,
+  text: string,
+  at: number,
+  matchWindow: number
+): string | null {
+  if (text.length - at > matchWindow) {
     sticky.lastIndex = at;
-    const windowed = sticky.exec(text.slice(0, at + MATCH_WINDOW));
+    const windowed = sticky.exec(text.slice(0, at + matchWindow));
     // A match longer than the window is not found on such a line: the text
-    // falls to the next rule (an accepted bound; see MATCH_WINDOW)
+    // falls to the next rule (an accepted bound; see DEFAULT_MATCH_WINDOW)
     if (windowed === null) return null;
-    if (windowed[0].length < MATCH_WINDOW - WINDOW_MARGIN) return windowed[0];
+    if (windowed[0].length < matchWindow - WINDOW_MARGIN) return windowed[0];
   }
   sticky.lastIndex = at;
   const match = sticky.exec(text);
@@ -175,13 +201,13 @@ function execWindowed(sticky: RegExp, text: string, at: number): string | null {
  * position), or return null. `^` and `\b` see `text` exactly as the former
  * slice-and-match did, so declarations keep their meaning.
  */
-function matchAtStart(text: string, pattern: RegExp): string | null {
+function matchAtStart(text: string, pattern: RegExp, matchWindow: number): string | null {
   // Up to 1.1.0 a rule declared with `/g` never matched here. Many bundled
   // definitions declare their rules that way; those stay inert so that their
   // output does not change. Any other `/g` or `/y` rule (a custom language)
   // is matched like the same rule without the flag: `toSticky` drops both.
   if (pattern.global && isLegacyInertPattern(pattern)) return null;
-  return execWindowed(toSticky(pattern), text, 0);
+  return execWindowed(toSticky(pattern), text, 0, matchWindow);
 }
 
 /**
@@ -214,15 +240,20 @@ function splitsIdentifier(line: string, pos: number, text: string): boolean {
  * Patterns that do not start with a lookbehind keep the historical slice path,
  * so `^`-anchored and lookahead-only rules behave exactly as before.
  */
-function matchPatternAt(line: string, pos: number, pattern: RegExp): string | null {
+function matchPatternAt(
+  line: string,
+  pos: number,
+  pattern: RegExp,
+  matchWindow: number
+): string | null {
   let text: string | null;
 
   if (!/^\(\?<[=!]/.test(pattern.source)) {
-    text = matchAtStart(line.slice(pos), pattern);
+    text = matchAtStart(line.slice(pos), pattern, matchWindow);
   } else {
     // A lookbehind asserts on the text just before the match, so these rules
     // are evaluated against the whole line, anchored at `pos`.
-    text = execWindowed(toSticky(pattern), line, pos);
+    text = execWindowed(toSticky(pattern), line, pos, matchWindow);
   }
 
   if (text === null) return null;
@@ -267,16 +298,17 @@ function embeddedDefinitions(language: LanguageDefinition): EmbeddedLanguage[] {
 function findEmbeddedStart(
   line: string,
   pos: number,
-  language: LanguageDefinition
+  language: LanguageDefinition,
+  matchWindow: number
 ): { def: EmbeddedLanguage; text: string } | null {
   for (const def of embeddedDefinitions(language)) {
     const start = toRegExp(def.start);
     // A delimiter that matches the empty string cannot delimit a region
     // (handlebars declares `{ language: 'html', start: '', end: '' }\`);
     // accepting it would open a region at every position.
-    if (matchAtStart('', start) !== null) continue;
+    if (matchAtStart('', start, matchWindow) !== null) continue;
 
-    const text = matchAtStart(line.slice(pos), start);
+    const text = matchAtStart(line.slice(pos), start, matchWindow);
     if (text !== null) {
       return { def, text };
     }
@@ -386,14 +418,15 @@ function isStringEnd(
   code: string,
   pos: number,
   strDef: StringDefinition,
-  escapeActive: boolean
+  escapeActive: boolean,
+  matchWindow: number
 ): boolean {
   if (escapeActive) return false;
 
   if (typeof strDef.end === 'string') {
     return code.slice(pos, pos + strDef.end.length) === strDef.end;
   }
-  return matchAtStart(code.slice(pos), strDef.end) !== null;
+  return matchAtStart(code.slice(pos), strDef.end, matchWindow) !== null;
 }
 
 /**
@@ -408,6 +441,7 @@ function scanString(
   from: number,
   strDef: StringDefinition,
   lineNumber: number,
+  matchWindow: number,
   endAt?: number
 ): { endIndex: number; interpolations: Token[] } {
   const interpolations: Token[] = [];
@@ -455,7 +489,10 @@ function scanString(
       }
     }
 
-    if ((endAt === undefined || i === endAt) && isStringEnd(line, i, strDef, escaped)) {
+    if (
+      (endAt === undefined || i === endAt) &&
+      isStringEnd(line, i, strDef, escaped, matchWindow)
+    ) {
       return { endIndex: i, interpolations };
     }
 
@@ -467,13 +504,38 @@ function scanString(
 
 /**
  * Tokenize a single line
+ *
+ * `options.matchWindow` bounds how far ahead a rule looks on a long line (see
+ * `TokenizeOptions`); an invalid value throws a RangeError.
  */
 export function tokenizeLine(
   line: string,
   lineNumber: number,
   language: LanguageDefinition,
   state: TokenizerState = createDefaultState(),
-  resolveLanguage: LanguageResolver = getLanguage
+  resolveLanguage: LanguageResolver = getLanguage,
+  options: TokenizeOptions = {}
+): TokenizeResult {
+  return tokenizeLineWith(
+    line,
+    lineNumber,
+    language,
+    state,
+    resolveLanguage,
+    resolveMatchWindow(options.matchWindow)
+  );
+}
+
+/**
+ * Tokenize a single line with an already validated match window.
+ */
+function tokenizeLineWith(
+  line: string,
+  lineNumber: number,
+  language: LanguageDefinition,
+  state: TokenizerState,
+  resolveLanguage: LanguageResolver,
+  matchWindow: number
 ): TokenizeResult {
   const tokens: Token[] = [];
   let pos = 0;
@@ -538,7 +600,14 @@ export function tokenizeLine(
     const segment = rest.slice(0, segmentLength);
 
     if (segment.length > 0) {
-      const result = tokenizeLine(segment, lineNumber, embedded, innerState, resolveLanguage);
+      const result = tokenizeLineWith(
+        segment,
+        lineNumber,
+        embedded,
+        innerState,
+        resolveLanguage,
+        matchWindow
+      );
       for (const token of result.tokens) {
         tokens.push({
           ...token,
@@ -601,6 +670,7 @@ export function tokenizeLine(
         pos,
         strDef,
         lineNumber,
+        matchWindow,
         strDef.lineStart ? lineIndent : undefined
       );
 
@@ -660,11 +730,11 @@ export function tokenizeLine(
     }
 
     // Check for string start
-    const strDef = findStringStart(line, pos, language.strings, lineIndent);
+    const strDef = findStringStart(line, pos, language.strings, lineIndent, matchWindow);
     if (strDef) {
       const startStr = typeof strDef.start === 'string' ? strDef.start : '';
       const startLen = startStr.length || 1;
-      const scan = scanString(line, pos + startLen, strDef, lineNumber);
+      const scan = scanString(line, pos + startLen, strDef, lineNumber, matchWindow);
 
       if (scan.endIndex !== -1 || !strDef.multiline) {
         const endStr = typeof strDef.end === 'string' ? strDef.end : '';
@@ -681,7 +751,7 @@ export function tokenizeLine(
     }
 
     // Check for an embedded language region start (e.g. <script> in HTML)
-    const embeddedStart = findEmbeddedStart(line, pos, language);
+    const embeddedStart = findEmbeddedStart(line, pos, language, matchWindow);
     if (embeddedStart) {
       tokens.push(createToken('tag', embeddedStart.text, pos, lineNumber));
       pos += embeddedStart.text.length;
@@ -718,7 +788,7 @@ export function tokenizeLine(
       // A line-start rule (a Markdown heading, a diff `+` line) applies only
       // where nothing but indentation precedes the position.
       if (pattern.lineStart && pos !== 0 && pos !== lineIndent) continue;
-      const text = matchPatternAt(line, pos, pattern.pattern);
+      const text = matchPatternAt(line, pos, pattern.pattern, matchWindow);
       if (text) {
         tokens.push(createToken(pattern.type, text, pos, lineNumber, pattern.scopes));
         pos += text.length;
@@ -768,7 +838,7 @@ export function tokenizeLine(
     // Check for operators
     if (language.operators) {
       if (language.operators instanceof RegExp) {
-        const op = matchAtStart(line.slice(pos), language.operators);
+        const op = matchAtStart(line.slice(pos), language.operators, matchWindow);
         if (op) {
           tokens.push(createToken('operator', op, pos, lineNumber));
           pos += op.length;
@@ -806,19 +876,24 @@ export function tokenizeLine(
 
 /**
  * Tokenize complete code
+ *
+ * `options.matchWindow` bounds how far ahead a rule looks on a long line (see
+ * `TokenizeOptions`); an invalid value throws a RangeError.
  */
 export function tokenize(
   code: string,
   language: LanguageDefinition,
-  resolveLanguage: LanguageResolver = getLanguage
+  resolveLanguage: LanguageResolver = getLanguage,
+  options: TokenizeOptions = {}
 ): Token[] {
+  const matchWindow = resolveMatchWindow(options.matchWindow);
   const lines = code.split('\n');
   const allTokens: Token[] = [];
   let state = createDefaultState();
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i] ?? '';
-    const result = tokenizeLine(line, i + 1, language, state, resolveLanguage);
+    const result = tokenizeLineWith(line, i + 1, language, state, resolveLanguage, matchWindow);
     allTokens.push(...result.tokens);
     state = result.state;
 

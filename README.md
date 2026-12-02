@@ -268,6 +268,29 @@ With `autoDetect`, the language is detected once from the whole document before 
 
 A chunk never ends inside a block comment or a multi-line string: the last chunk is extended past `chunkSize` until that construct closes, so streamed output tokenizes exactly like a single `highlight()` call. A construct left open at the end of the file keeps the final chunk running to the last line.
 
+### Long Lines
+
+On a line longer than 2,000 characters each rule looks at most 2,000 characters ahead, so a
+long line of hostile input (minified code, an unclosed `[` repeated 50,000 times) cannot make
+highlighting quadratic. Lines up to that length tokenize exactly; on a longer line a single
+token longer than about 1,750 characters, such as a data-URI image in a Markdown link, is
+split. `matchWindow` moves that bound:
+
+| Option | Type | Default | Description |
+|--------|------|---------|-------------|
+| `matchWindow` | `number` | `2000` | Characters a rule may look ahead on a long line. A positive integer, or `Infinity` for no bound. Any other value throws a `RangeError`. |
+
+```javascript
+highlight(markdownWithDataUris, { language: 'markdown', matchWindow: 20000 });
+
+// Instance default, overridable per call; also honoured by every streaming API
+const codeshine = new Codeshine({ matchWindow: 20000 });
+```
+
+`Infinity` restores the unbounded look-ahead of 1.2.x: a single long line of hostile input can
+then take seconds or minutes, so use it only for input you trust. A larger window costs time
+the same way, in proportion to its size.
+
 ### Auto Detection
 
 ```javascript

@@ -3,7 +3,7 @@
  */
 
 import type { HighlightOptions, Theme, DiffLines, Transformer } from './types.js';
-import { tokenize } from './tokenizer.js';
+import { tokenize, resolveMatchWindow } from './tokenizer.js';
 import { parseTokensToLines } from './parser.js';
 import { render } from './renderer.js';
 import { detectLanguage } from './detector.js';
@@ -114,6 +114,9 @@ function resolveLanguageForHighlight(
 export function highlight(code: string, options: HighlightOptions = {}): string {
   ensureInitialized();
 
+  // Validated before anything else, so a bad value throws even for plain text
+  const matchWindow = resolveMatchWindow(options.matchWindow);
+
   // Resolve theme
   const theme = resolveTheme(options.theme);
 
@@ -129,7 +132,7 @@ export function highlight(code: string, options: HighlightOptions = {}): string 
   }
 
   // Tokenize
-  const tokens = pipeline.runTokens(tokenize(source, language));
+  const tokens = pipeline.runTokens(tokenize(source, language, undefined, { matchWindow }));
 
   // Parse to lines, letting line transformers adjust them
   const lines = parseTokensToLines(tokens).map((line) => pipeline.runLine(line));

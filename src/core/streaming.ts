@@ -6,7 +6,12 @@ import type { StreamOptions, HighlightOptions, TokenizerState } from './types.js
 import type { LanguageDefinition } from '../languages/types.js';
 import { highlight, ensureInitialized } from './highlighter.js';
 import { detectLanguage } from './detector.js';
-import { tokenizeLine, createDefaultState, type LanguageResolver } from './tokenizer.js';
+import {
+  tokenizeLine,
+  createDefaultState,
+  resolveMatchWindow,
+  type LanguageResolver,
+} from './tokenizer.js';
 import { getLanguage } from '../languages/index.js';
 import { parseLineRanges } from '../utils/range-parser.js';
 
@@ -126,7 +131,8 @@ export function resolveChunkEnd(
   start: number,
   requestedEnd: number,
   language: LanguageDefinition | undefined,
-  resolveLanguage?: LanguageResolver
+  resolveLanguage?: LanguageResolver,
+  matchWindow?: number
 ): number {
   if (!language || requestedEnd >= lines.length) {
     return requestedEnd;
@@ -136,7 +142,9 @@ export function resolveChunkEnd(
   let index = start;
 
   while (index < lines.length) {
-    state = tokenizeLine(lines[index] ?? '', index + 1, language, state, resolveLanguage).state;
+    state = tokenizeLine(lines[index] ?? '', index + 1, language, state, resolveLanguage, {
+      matchWindow,
+    }).state;
     index++;
     if (index >= requestedEnd && !isOpenState(state)) {
       return index;
@@ -154,6 +162,7 @@ export async function* highlightStream(
   options: StreamOptions = {}
 ): AsyncGenerator<string, void, unknown> {
   const chunkSize = resolveChunkSize(options.chunkSize);
+  const matchWindow = resolveMatchWindow(options.matchWindow);
   const lines = code.split('\n');
   const totalLines = lines.length;
   const streamOptions = freezeStreamLanguage(code, options);
@@ -168,7 +177,9 @@ export async function* highlightStream(
       lines,
       processed,
       Math.min(processed + chunkSize, totalLines),
-      streamLanguage
+      streamLanguage,
+      undefined,
+      matchWindow
     );
     const chunk = lines.slice(processed, endLine).join('\n');
 
@@ -220,6 +231,7 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
   return {
     async *highlight(code: string): AsyncGenerator<string, void, unknown> {
       const chunkSize = resolveChunkSize(options.chunkSize);
+      const matchWindow = resolveMatchWindow(options.matchWindow);
       const lines = code.split('\n');
       const totalLines = lines.length;
       const streamOptions = freezeStreamLanguage(code, options);
@@ -241,7 +253,9 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
           lines,
           processed,
           Math.min(processed + chunkSize, totalLines),
-          streamLanguage
+          streamLanguage,
+          undefined,
+          matchWindow
         );
         const chunk = lines.slice(processed, endLine).join('\n');
 

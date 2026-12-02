@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `matchWindow` option (`highlight()`, `Codeshine` instances and their `highlight`/`highlightStream`, `highlightStream`, `highlightWithProgress`, `createStreamingHighlighter`, and `tokenize`/`tokenizeLine` through a new `TokenizeOptions` argument): how many characters a rule may look ahead on a line longer than that. The default stays 2,000, so output is unchanged. Raise it to keep a single token longer than about 1,750 characters (a data-URI image in a Markdown link) in one piece on a long line; `Infinity` restores the unbounded look-ahead of 1.2.x, which a long line of hostile input can make take seconds. A value that is not a positive integer or `Infinity` throws a `RangeError`. `DEFAULT_MATCH_WINDOW` is exported.
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

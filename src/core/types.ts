@@ -113,6 +113,16 @@ export interface HighlightOptions {
 
   // Advanced
   tabSize?: number | undefined;
+  /**
+   * How many characters ahead a rule may look on a line longer than this
+   * (default 2000). Lines up to this length tokenize exactly; on a longer
+   * line a single token longer than about `matchWindow - 256` characters (a
+   * data-URI image in a Markdown link, say) is split. A positive integer, or
+   * `Infinity` for no bound: an unbounded look-ahead can make a long line of
+   * hostile input quadratic, so raise it only for input you trust. Any other
+   * value throws a RangeError.
+   */
+  matchWindow?: number | undefined;
   transformers?: Transformer[] | undefined;
 }
 
@@ -248,6 +258,22 @@ export interface TokenizerState {
 }
 
 /**
+ * Options of `tokenize()` and `tokenizeLine()`
+ */
+export interface TokenizeOptions {
+  /**
+   * How many characters ahead a rule may look on a line longer than this
+   * (default 2000). Lines up to this length tokenize exactly; on a longer
+   * line a single token longer than about `matchWindow - 256` characters (a
+   * data-URI image in a Markdown link, say) is split. A positive integer, or
+   * `Infinity` for no bound: an unbounded look-ahead can make a long line of
+   * hostile input quadratic, so raise it only for input you trust. Any other
+   * value throws a RangeError.
+   */
+  matchWindow?: number | undefined;
+}
+
+/**
  * Result of tokenizing a single line
  */
 export interface TokenizeResult {
@@ -312,6 +338,11 @@ export interface CodeshineOptions {
   plugins?: CodeshinePlugin[];
   languages?: LanguageDefinition[];
   themes?: Theme[];
+  /**
+   * Default `matchWindow` of this instance's highlight calls; a per-call
+   * `matchWindow` overrides it. See `HighlightOptions.matchWindow`.
+   */
+  matchWindow?: number | undefined;
 }
 
 /**
