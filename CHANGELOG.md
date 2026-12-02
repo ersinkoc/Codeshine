@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-02
+
 ### Added
 - `lineStart` option for a pattern rule of a custom language: the rule applies only at the start of a line (after indentation). A rule is matched against the rest of the line, so its `^` means "at the current position"; the bundled definitions now set `lineStart` for their rules that start with `^`.
 
@@ -206,6 +208,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/ersinkoc/Codeshine/compare/v1.2.1...v1.3.0
 [1.2.1]: https://github.com/ersinkoc/Codeshine/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/ersinkoc/Codeshine/compare/v1.1.1...v1.2.0
