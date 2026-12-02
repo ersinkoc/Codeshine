@@ -162,7 +162,7 @@ returned HTML (`v-html` / `{@html}`); the output is escaped by Codeshine.
 `high-contrast-dark` | `high-contrast-light`
 
 ```javascript
-import { themes, Codeshine } from '@oxog/codeshine';
+import { themes, Codeshine, highlight } from '@oxog/codeshine';
 
 // Use built-in theme
 const codeshine = new Codeshine({
@@ -226,12 +226,10 @@ Unknown or unregistered language names render as escaped plain text.
 ### Diff View
 
 ```javascript
-const code = `
-function add(a, b) {
--  return a - b;
-+  return a + b;
-}
-`;
+const code = `function add(a, b) {
+  return a - b;
+  return a + b;
+}`;
 
 const html = highlight(code, {
   language: 'javascript',
@@ -310,9 +308,8 @@ const codeshine = new Codeshine({
     name: 'my-plugin',
     version: '1.0.0',
     transformers: [{
-      name: 'add-links',
-      phase: 'post',
-      transform: (html) => html.replace(/TODO/g, '<mark>TODO</mark>')
+      name: 'mark-todos',
+      post: (html) => html.replace(/TODO/g, '<mark>TODO</mark>')
     }]
   }]
 });
