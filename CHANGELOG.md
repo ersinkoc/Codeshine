@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `highlightWords` with an empty string (`highlightWords: ['']`, e.g. an empty search box) no longer hangs: the word matched at the same position forever and grew the output until it failed with `RangeError: Invalid string length`. Empty words are ignored.
+- `highlightWords` entries that start with `&`, `<`, `>`, `"` or `'` (`'&&'`, `'<'`, `"'q'"`) are highlighted; they never matched before.
+- Streaming (`highlightStream`, `highlightWithProgress`, `createStreamingHighlighter`, `Codeshine#highlightStream`): `highlightLines`, `focusLines`, `diffLines` and `highlightRanges` refer to lines of the whole document, as in a single `highlight()` call. They were applied to each chunk's own line numbers, so `highlightLines: [2]` with `chunkSize: 5` also marked lines 7 and 12.
+
 ## [1.2.0] - 2026-12-02
 
 ### Changed

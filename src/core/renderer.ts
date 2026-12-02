@@ -80,7 +80,10 @@ export function renderTokens(tokens: Token[], theme: Theme): string {
  * Uses a manual parser to safely identify text nodes and replace words
  */
 function applyWordHighlighting(html: string, words: string[]): string {
-  if (words.length === 0) return html;
+  // An empty word matches everywhere without consuming input; it would loop
+  // forever and grow the output until the engine runs out of memory.
+  const searchWords = words.filter((word) => word.length > 0);
+  if (searchWords.length === 0) return html;
   
   // Create a set for O(1) lookup if words are simple, but we need partial matches?
   // Usually word highlighting is for exact matches of the search term.
@@ -113,21 +116,9 @@ function applyWordHighlighting(html: string, words: string[]): string {
       continue;
     }
 
-    // Copy HTML entities through untouched, otherwise a word that is a
-    // substring of an entity name (e.g. "lt" in "&lt;") would split the
-    // escape and corrupt the rendered text.
-    if (char === '&') {
-      const semicolon = html.indexOf(';', i);
-      if (semicolon !== -1 && semicolon - i <= 10) {
-        result += html.slice(i, semicolon + 1);
-        i = semicolon + 1;
-        continue;
-      }
-    }
-
     // We are in text content. Check for matches.
     let matched = false;
-    for (const word of words) {
+    for (const word of searchWords) {
       // Check if word matches at this position
       // Note: html is already escaped. So "word" needs to be escaped to match?
       // Yes, the input 'words' are plain text. The HTML has '&lt;'.
@@ -145,10 +136,23 @@ function applyWordHighlighting(html: string, words: string[]): string {
       }
     }
     
-    if (!matched) {
-      result += char;
-      i++;
+    if (matched) continue;
+
+    // Copy HTML entities through untouched, otherwise a word that is a
+    // substring of an entity name (e.g. "lt" in "&lt;") would split the
+    // escape and corrupt the rendered text. Words are tried first: a word that
+    // starts with an escaped character (`&&`, `<`) begins with the entity.
+    if (char === '&') {
+      const semicolon = html.indexOf(';', i);
+      if (semicolon !== -1 && semicolon - i <= 10) {
+        result += html.slice(i, semicolon + 1);
+        i = semicolon + 1;
+        continue;
+      }
     }
+
+    result += char;
+    i++;
   }
   
   return result;

@@ -13,7 +13,7 @@ import type {
 } from './types.js';
 import type { LanguageDefinition } from '../languages/types.js';
 import { highlight as _highlight, highlightAsync as _highlightAsync, resolveTheme as _resolveTheme } from './highlighter.js';
-import { resolveChunkEnd } from './streaming.js';
+import { createChunkLineOptions, resolveChunkEnd } from './streaming.js';
 import { tokenize } from './tokenizer.js';
 import { parseTokensToLines } from './parser.js';
 import { render } from './renderer.js';
@@ -289,6 +289,7 @@ export class Codeshine implements CodeshineInstance {
     const streamLanguage = streamOptions.language
       ? this.languageRegistry.resolve(streamOptions.language)
       : undefined;
+    const chunkLineOptions = createChunkLineOptions(options);
 
     let processed = 0;
 
@@ -306,6 +307,7 @@ export class Codeshine implements CodeshineInstance {
       const chunk = lines.slice(processed, endLine).join('\n');
       const html = this.highlight(chunk, {
         ...streamOptions,
+        ...chunkLineOptions(processed),
         startLine: (options.startLine ?? 1) + processed,
       });
 

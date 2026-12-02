@@ -8,6 +8,7 @@ import { highlight, ensureInitialized } from './highlighter.js';
 import { detectLanguage } from './detector.js';
 import { tokenizeLine, createDefaultState, type LanguageResolver } from './tokenizer.js';
 import { getLanguage } from '../languages/index.js';
+import { parseLineRanges } from '../utils/range-parser.js';
 
 /**
  * Default chunk size (lines)
@@ -47,6 +48,44 @@ function freezeStreamLanguage(code: string, options: StreamOptions): HighlightOp
   }
 
   return { ...options, language, autoDetect: false };
+}
+
+/**
+ * Translate the document line numbers of the line options into the line
+ * numbers of a chunk that starts after `offset` lines.
+ *
+ * Each chunk is highlighted on its own and numbers its lines from 1, so
+ * `highlightLines: [2]` used to mark line 2 of every chunk. The ranges are
+ * parsed once; every chunk gets them shifted by its offset. Lines outside the
+ * chunk shift to numbers it does not have, so they match nothing there, and a
+ * non-empty `focusLines` still dims the lines of a chunk without focused lines.
+ */
+export function createChunkLineOptions(
+  options: HighlightOptions
+): (offset: number) => HighlightOptions {
+  const highlightLines = parseLineRanges(options.highlightLines);
+  const focusLines = parseLineRanges(options.focusLines);
+  const diffLines = options.diffLines && {
+    added: parseLineRanges(options.diffLines.added),
+    removed: parseLineRanges(options.diffLines.removed),
+    modified: parseLineRanges(options.diffLines.modified),
+  };
+  const shift = (lines: number[], offset: number): number[] =>
+    lines.map((line) => line - offset);
+
+  return (offset) => ({
+    highlightLines: shift(highlightLines, offset),
+    focusLines: shift(focusLines, offset),
+    diffLines: diffLines && {
+      added: shift(diffLines.added, offset),
+      removed: shift(diffLines.removed, offset),
+      modified: shift(diffLines.modified, offset),
+    },
+    highlightRanges: options.highlightRanges?.map((range) => ({
+      ...range,
+      line: range.line - offset,
+    })),
+  });
 }
 
 /**
@@ -120,6 +159,7 @@ export async function* highlightStream(
   const totalLines = lines.length;
   const streamOptions = freezeStreamLanguage(code, options);
   const streamLanguage = resolveStreamLanguage(streamOptions);
+  const chunkLineOptions = createChunkLineOptions(options);
 
   let processed = 0;
   const startLine = options.startLine ?? 1;
@@ -135,6 +175,7 @@ export async function* highlightStream(
 
     const chunkOptions: HighlightOptions = {
       ...streamOptions,
+      ...chunkLineOptions(processed),
       startLine: startLine + processed,
     };
 
@@ -184,6 +225,7 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
       const totalLines = lines.length;
       const streamOptions = freezeStreamLanguage(code, options);
       const streamLanguage = resolveStreamLanguage(streamOptions);
+      const chunkLineOptions = createChunkLineOptions(options);
 
       let processed = 0;
       const startLine = options.startLine ?? 1;
@@ -206,6 +248,7 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
 
         const chunkOptions: HighlightOptions = {
           ...streamOptions,
+          ...chunkLineOptions(processed),
           startLine: startLine + processed,
         };
 

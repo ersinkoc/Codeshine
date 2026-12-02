@@ -458,3 +458,34 @@ describe('render', () => {
     expect(html).toContain('color:');
   });
 });
+
+describe('word highlighting', () => {
+  const line = (value: string): LineData => ({
+    number: 1,
+    content: value,
+    tokens: [{ type: 'plain', value, start: 0, end: value.length }],
+    classes: ['cs-line'],
+    attributes: {},
+  });
+  const count = (html: string) => html.split('cs-word-highlighted').length - 1;
+
+  it('ignores an empty word instead of looping forever', () => {
+    const plain = renderLine(line('ab'), { theme: githubDark });
+
+    expect(renderLine(line('ab'), { theme: githubDark, highlightWords: [''] })).toBe(plain);
+    expect(count(renderLine(line('ab ab'), { theme: githubDark, highlightWords: ['', 'ab'] }))).toBe(2);
+  });
+
+  it('highlights words that start with an HTML-escaped character', () => {
+    expect(count(renderLine(line('a && b'), { theme: githubDark, highlightWords: ['&&'] }))).toBe(1);
+    expect(count(renderLine(line('x < y'), { theme: githubDark, highlightWords: ['<'] }))).toBe(1);
+    expect(count(renderLine(line("s = 'q'"), { theme: githubDark, highlightWords: ["'q'"] }))).toBe(1);
+  });
+
+  it('still never matches inside an escape', () => {
+    const html = renderLine(line('a < b && "c"'), { theme: githubDark, highlightWords: ['lt', 'amp', 'quot'] });
+
+    expect(count(html)).toBe(0);
+    expect(html).toContain('a &lt; b &amp;&amp; &quot;c&quot;');
+  });
+});

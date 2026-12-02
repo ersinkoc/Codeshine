@@ -364,3 +364,42 @@ describe('createStreamingHighlighter', () => {
     expect(chunks.length).toBe(1);
   });
 });
+
+describe('streamed line options', () => {
+  const code = Array.from({ length: 12 }, (_, i) => `const a${i + 1} = ${i + 1};`).join('\n');
+  const options = {
+    language: 'javascript',
+    chunkSize: 5,
+    highlightLines: '2,6-7',
+    focusLines: [[9, 10]] as Array<[number, number]>,
+    diffLines: { added: [3], removed: [11], modified: [5] },
+    highlightRanges: [{ line: 4, start: 0, end: 5 }],
+  };
+  const lineClasses = (html: string): string[] =>
+    html
+      .split('<span class="cs-line')
+      .slice(1)
+      .filter((part) => !part.startsWith('-'))
+      .map((part) => part.split('"')[0]!.trim());
+  const ranges = (html: string) => html.split('cs-range-highlighted').length - 1;
+
+  async function collect(stream: AsyncGenerator<string>): Promise<string> {
+    const parts: string[] = [];
+    for await (const part of stream) parts.push(part);
+    return parts.join('');
+  }
+
+  it('apply to document lines, not to the same line of every chunk', async () => {
+    const single = highlight(code, options);
+    const streams = await Promise.all([
+      highlightWithProgress(code, options),
+      collect(createStreamingHighlighter(options).highlight(code)),
+      collect(new Codeshine().highlightStream(code, options)),
+    ]);
+
+    for (const html of streams) {
+      expect(lineClasses(html)).toEqual(lineClasses(single));
+      expect(ranges(html)).toBe(1);
+    }
+  });
+});
