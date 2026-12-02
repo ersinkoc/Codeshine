@@ -29,11 +29,42 @@ function collectGlobalPatterns(value: unknown, seen: Set<unknown>): void {
 }
 
 /**
+ * Whether every top-level alternative of `pattern` starts with `^`.
+ */
+function isLineAnchored(pattern: RegExp): boolean {
+  const source = pattern.source;
+  if (!source.startsWith('^')) return false;
+  let depth = 0;
+  let inClass = false;
+  for (let i = 0; i < source.length; i++) {
+    const char = source[i];
+    if (char === '\\') {
+      i++;
+    } else if (inClass) {
+      if (char === ']') inClass = false;
+    } else if (char === '[') {
+      inClass = true;
+    } else if (char === '(') {
+      depth++;
+    } else if (char === ')') {
+      depth--;
+    } else if (char === '|' && depth === 0 && source[i + 1] !== '^') {
+      return false;
+    }
+  }
+  return true;
+}
+
+/**
  * `defineLang` for the definitions that ship with Codeshine: keeps their `/g`
- * rules inert, as they have always been.
+ * rules inert, as they have always been, and applies their `^` rules (written
+ * for the start of a line) only at the start of a line.
  */
 export function defineBuiltinLang(definition: LanguageDefinition): LanguageDefinition {
   collectGlobalPatterns(definition, new Set());
+  for (const rule of definition.patterns ?? []) {
+    if (rule.lineStart === undefined && isLineAnchored(rule.pattern)) rule.lineStart = true;
+  }
   return defineLang(definition);
 }
 

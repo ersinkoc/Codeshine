@@ -7,10 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `lineStart` option for a pattern rule of a custom language: the rule applies only at the start of a line (after indentation). A rule is matched against the rest of the line, so its `^` means "at the current position"; the bundled definitions now set `lineStart` for their rules that start with `^`.
+
 ### Fixed
 - Markdown: a ```` ``` ```` or `$$` in the middle of a line (``Wrap code in ``` fences.``) no longer opens a code block or math block that highlights the rest of the document as a string. Fences and `$$` blocks open, and on later lines close, only at the start of a line (after indentation), so a ```` ``` ```` inside fenced code no longer ends the block either. One-line `$$x$$` inside text is still highlighted. Language definitions can opt into this with the new `lineStart` option of a string definition.
 - JavaScript/TypeScript: `${…}` interpolations are highlighted on every line of a multi-line template literal, not only when the literal opens and closes on the same line; a backtick inside such an interpolation (`` ${"`"} ``) no longer ends the literal.
 - HTML, Markdown, JSX and TSX: a very long tag name without a closing `>` (`<aaaa…`, 100 KB) highlights in milliseconds instead of about 7 seconds; the tag rules backtracked quadratically. Matches are unchanged.
+- Markdown, diff, TOML, YAML, bash and the other bundled languages with `^` rules: those rules match only at the start of a line. A `#` in a sentence (`Use C# or F#`) no longer starts a heading, `a > b` no longer starts a blockquote, `x - y` no longer starts a list item, and a `+` inside a diff line is no longer an added line.
+- Very long lines with an opener that never closes no longer take seconds: a rule used to scan to the end of the line again at every opener, so a 100 KB line of `[^` took 13 s in Markdown and 24 s in the `regex` language, `(/[` took 6 s in JavaScript/TypeScript, `<![CDATA[` 5 s in Markdown, a long tag name 6.6 s in XML. On a line longer than 2,000 characters a rule now looks at most 2,000 characters ahead, so every 100 KB adversarial line of the test suite highlights within the 3 s budget in all 150 languages. Lines up to 2,000 characters tokenize exactly as before; on a longer line, a single rule match longer than about 1,750 characters (a 3 KB bold span, say) is not found as one token.
 
 ## [1.2.1] - 2026-12-02
 

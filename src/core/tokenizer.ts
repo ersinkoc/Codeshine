@@ -136,6 +136,41 @@ function toSticky(pattern: RegExp): RegExp {
 }
 
 /**
+ * How far ahead of the current position a rule is matched on a long line.
+ *
+ * A rule whose opener never finds its closer (`[` without `]`) scans to the
+ * end of the line, and it is tried again at every later opener: quadratic in
+ * the line length (13 s for a 100 KB line of `[^`). A rule therefore sees at
+ * most this many characters; a shorter rest of the line is matched whole, so
+ * lines up to this length tokenize exactly as before.
+ */
+const MATCH_WINDOW = 2000;
+
+/**
+ * A windowed match that ends this close to the window's end may depend on the
+ * text cut off (`.+$`, a lookahead), so it is redone on the whole rest.
+ */
+const WINDOW_MARGIN = 256;
+
+/**
+ * Run `sticky` at `at` in `text`, looking at most MATCH_WINDOW characters
+ * ahead (see MATCH_WINDOW).
+ */
+function execWindowed(sticky: RegExp, text: string, at: number): string | null {
+  if (text.length - at > MATCH_WINDOW) {
+    sticky.lastIndex = at;
+    const windowed = sticky.exec(text.slice(0, at + MATCH_WINDOW));
+    // A match longer than the window is not found on such a line: the text
+    // falls to the next rule (an accepted bound; see MATCH_WINDOW)
+    if (windowed === null) return null;
+    if (windowed[0].length < MATCH_WINDOW - WINDOW_MARGIN) return windowed[0];
+  }
+  sticky.lastIndex = at;
+  const match = sticky.exec(text);
+  return match ? match[0] : null;
+}
+
+/**
  * Match `pattern` at the start of `text` (the text that follows the current
  * position), or return null. `^` and `\b` see `text` exactly as the former
  * slice-and-match did, so declarations keep their meaning.
@@ -146,10 +181,7 @@ function matchAtStart(text: string, pattern: RegExp): string | null {
   // output does not change. Any other `/g` or `/y` rule (a custom language)
   // is matched like the same rule without the flag: `toSticky` drops both.
   if (pattern.global && isLegacyInertPattern(pattern)) return null;
-  const sticky = toSticky(pattern);
-  sticky.lastIndex = 0;
-  const match = sticky.exec(text);
-  return match ? match[0] : null;
+  return execWindowed(toSticky(pattern), text, 0);
 }
 
 /**
@@ -190,10 +222,7 @@ function matchPatternAt(line: string, pos: number, pattern: RegExp): string | nu
   } else {
     // A lookbehind asserts on the text just before the match, so these rules
     // are evaluated against the whole line, anchored at `pos`.
-    const sticky = toSticky(pattern);
-    sticky.lastIndex = pos;
-    const match = sticky.exec(line);
-    text = match ? match[0] : null;
+    text = execWindowed(toSticky(pattern), line, pos);
   }
 
   if (text === null) return null;
@@ -686,6 +715,9 @@ export function tokenizeLine(
 
     // Check custom patterns
     for (const pattern of language.patterns) {
+      // A line-start rule (a Markdown heading, a diff `+` line) applies only
+      // where nothing but indentation precedes the position.
+      if (pattern.lineStart && pos !== 0 && pos !== lineIndent) continue;
       const text = matchPatternAt(line, pos, pattern.pattern);
       if (text) {
         tokens.push(createToken(pattern.type, text, pos, lineNumber, pattern.scopes));

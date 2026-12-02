@@ -137,6 +137,31 @@ describe('unterminated constructs', () => {
   });
 });
 
+describe('line-start rules', () => {
+  const md = (code: string) => tokenize(code, markdown).filter((t) => t.value.trim());
+
+  it('matches bundled `^` rules only at the start of a line', () => {
+    expect(md('Use C# or F# here').some((t) => t.type === 'keyword')).toBe(false);
+    expect(md('a > b holds').some((t) => t.type === 'comment')).toBe(false);
+    expect(md('x - y').some((t) => t.type === 'operator')).toBe(false);
+  });
+
+  it('still matches them at the start of a line and after indentation', () => {
+    expect(md('# Title')[0]).toMatchObject({ type: 'keyword', value: '# Title' });
+    expect(md('> quoted')[0]).toMatchObject({ type: 'comment' });
+    expect(md('  - item')[0]).toMatchObject({ type: 'operator', value: '- ' });
+  });
+
+  it('applies a custom rule only at the line start when it sets lineStart', () => {
+    const lang = defineLang({
+      name: 'line-start-lang',
+      patterns: [{ pattern: /^#\w+/, type: 'meta', lineStart: true }],
+    });
+    expect(ofType(tokenize('a #x', lang), 'meta')).toEqual([]);
+    expect(ofType(tokenize('#x', lang), 'meta')).toEqual(['#x']);
+  });
+});
+
 describe('custom patterns', () => {
   it('honours a ^ anchor as "at the current position"', () => {
     const lang = defineLang({

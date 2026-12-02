@@ -10,6 +10,13 @@ import type { TokenType } from '../core/types.js';
 export interface TokenPattern {
   pattern: RegExp;
   type: TokenType;
+  /**
+   * The rule applies only at the start of a line (after indentation). A rule
+   * is matched against the rest of the line, so its `^` means "at the current
+   * position"; set this for a rule that belongs at the line start. The
+   * bundled definitions set it for their rules that start with `^`.
+   */
+  lineStart?: boolean;
   scopes?: string[];
   captures?: (TokenType | null)[];
 }

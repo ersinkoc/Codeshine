@@ -34,6 +34,10 @@ const adversarialLines: Record<string, string> = {
   slashes: '/ '.repeat(SIZE / 2),
   longTagName: '<' + 'a'.repeat(SIZE),
   longComponentName: '<A' + 'a'.repeat(SIZE),
+  // an opener whose closer never comes: each rule sees a bounded window of the line
+  caretBrackets: '[^'.repeat(SIZE / 2),
+  regexClassOpeners: '(/['.repeat(SIZE / 3),
+  cdataOpeners: '<![CDATA['.repeat(SIZE / 9),
 };
 
 describe('tokenizer on very long lines', () => {
