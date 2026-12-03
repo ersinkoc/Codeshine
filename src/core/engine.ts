@@ -19,7 +19,7 @@ import {
 } from './highlighter.js';
 import { createChunkLineOptions, resolveChunkEnd } from './streaming.js';
 import { tokenize, resolveMatchWindow } from './tokenizer.js';
-import { parseTokensToLines } from './parser.js';
+import { parseTokensToLines, splitCodeLines, splitPlainTextLines } from './parser.js';
 import { render } from './renderer.js';
 import { detectLanguage } from './detector.js';
 import { toRenderOptions } from '../renderers/types.js';
@@ -213,7 +213,7 @@ export class Codeshine implements CodeshineInstance {
     options: HighlightOptions,
     pipeline: ReturnType<typeof createTransformerPipeline>
   ): string {
-    const lines = code.split('\n').map((content, index) => ({
+    const lines = splitPlainTextLines(code).map((content, index) => ({
       number: index + 1,
       content,
       tokens: [
@@ -285,7 +285,7 @@ export class Codeshine implements CodeshineInstance {
     // Guard against chunkSize <= 0 / NaN: `processed += chunkSize` would never advance.
     const chunkSize =
       Number.isFinite(requestedChunkSize) && requestedChunkSize > 0 ? requestedChunkSize : 100;
-    const lines = code.split('\n');
+    const lines = splitCodeLines(code);
     const totalLines = lines.length;
     // Resolve the language once for the whole document: per-chunk detection let a
     // mixed-language file render different chunks with different languages.

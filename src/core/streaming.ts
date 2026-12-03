@@ -6,6 +6,7 @@ import type { StreamOptions, HighlightOptions, TokenizerState } from './types.js
 import type { LanguageDefinition } from '../languages/types.js';
 import { highlight, ensureInitialized } from './highlighter.js';
 import { detectLanguage } from './detector.js';
+import { splitCodeLines } from './parser.js';
 import {
   tokenizeLine,
   createDefaultState,
@@ -135,8 +136,16 @@ export function resolveChunkEnd(
   resolveLanguage?: LanguageResolver,
   matchWindow?: number
 ): number {
-  if (!language || requestedEnd >= lines.length) {
+  if (requestedEnd >= lines.length) {
     return requestedEnd;
+  }
+
+  // A chunk that ends on an empty line would lose it: `highlight()` drops a
+  // trailing empty line, so keep going until the chunk ends on content.
+  if (!language) {
+    let end = requestedEnd;
+    while (end < lines.length && lines[end - 1] === '') end++;
+    return end;
   }
 
   let state = createDefaultState();
@@ -166,7 +175,7 @@ export async function* highlightStream(
 ): AsyncGenerator<string, void, unknown> {
   const chunkSize = resolveChunkSize(options.chunkSize);
   const matchWindow = resolveMatchWindow(options.matchWindow);
-  const lines = code.split('\n');
+  const lines = splitCodeLines(code);
   const totalLines = lines.length;
   const streamOptions = freezeStreamLanguage(code, options);
   const streamLanguage = resolveStreamLanguage(streamOptions);
@@ -235,7 +244,7 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
     async *highlight(code: string): AsyncGenerator<string, void, unknown> {
       const chunkSize = resolveChunkSize(options.chunkSize);
       const matchWindow = resolveMatchWindow(options.matchWindow);
-      const lines = code.split('\n');
+      const lines = splitCodeLines(code);
       const totalLines = lines.length;
       const streamOptions = freezeStreamLanguage(code, options);
       const streamLanguage = resolveStreamLanguage(streamOptions);

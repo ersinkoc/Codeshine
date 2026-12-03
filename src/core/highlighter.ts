@@ -4,7 +4,7 @@
 
 import type { HighlightOptions, Theme, DiffLines, Transformer } from './types.js';
 import { tokenize, resolveMatchWindow } from './tokenizer.js';
-import { parseTokensToLines } from './parser.js';
+import { parseTokensToLines, splitPlainTextLines } from './parser.js';
 import { render } from './renderer.js';
 import { detectLanguage } from './detector.js';
 import { toRenderOptions } from '../renderers/types.js';
@@ -160,7 +160,7 @@ function renderPlainText(
   options: HighlightOptions,
   pipeline: ReturnType<typeof createTransformerPipeline>
 ): string {
-  const lines = code.split('\n').map((content, index) => ({
+  const lines = splitPlainTextLines(code).map((content, index) => ({
     number: index + 1,
     content,
     tokens: [

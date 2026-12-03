@@ -892,14 +892,19 @@ export function tokenize(
   let state = createDefaultState();
 
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i] ?? '';
+    const isLast = i === lines.length - 1;
+    const rawLine = lines[i] ?? '';
+    // A CRLF line break belongs to the newline token, not to the line's text:
+    // a `\r` left in a token reaches the HTML, where it parses as another line feed.
+    const crlf = !isLast && rawLine.endsWith('\r');
+    const line = crlf ? rawLine.slice(0, -1) : rawLine;
     const result = tokenizeLineWith(line, i + 1, language, state, resolveLanguage, matchWindow);
     allTokens.push(...result.tokens);
     state = result.state;
 
     // Add newline token between lines (except for last line)
-    if (i < lines.length - 1) {
-      allTokens.push(createToken('plain', '\n', line.length, i + 1));
+    if (!isLast) {
+      allTokens.push(createToken('plain', crlf ? '\r\n' : '\n', line.length, i + 1));
     }
   }
 

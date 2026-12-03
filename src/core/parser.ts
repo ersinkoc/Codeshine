@@ -21,8 +21,8 @@ export function parseTokensToLines(tokens: Token[]): LineData[] {
 
     lines.push({
       number: lineNumber,
-      content: content.replace(/\n$/, ''), // Remove trailing newline from content
-      tokens: lineTokens.filter((t) => t.value !== '\n'), // Filter out newline tokens
+      content: content.replace(/\r?\n$/, ''), // Remove trailing newline from content
+      tokens: lineTokens.filter((t) => t.value !== '\n' && t.value !== '\r\n'), // Filter out newline tokens
       attributes: {},
       classes: ['cs-line'],
     });
@@ -59,6 +59,28 @@ export function countLines(code: string): number {
  */
 export function splitLines(code: string): string[] {
   return code.split('\n');
+}
+
+/**
+ * Split code on line breaks. A CRLF break leaves no `\r` in the line before it;
+ * a lone `\r` is kept.
+ */
+export function splitCodeLines(code: string): string[] {
+  const lines = code.split('\n');
+  return lines.map((line, i) =>
+    i < lines.length - 1 && line.endsWith('\r') ? line.slice(0, -1) : line
+  );
+}
+
+/**
+ * Split plain text (no language) into the lines `highlight()` renders, the way
+ * tokenized code is split: no `\r` from a CRLF break, and an empty last line is
+ * dropped (a final line break ends the last line instead of starting a new one).
+ */
+export function splitPlainTextLines(code: string): string[] {
+  const lines = splitCodeLines(code);
+  if (lines[lines.length - 1] === '') lines.pop();
+  return lines;
 }
 
 /**

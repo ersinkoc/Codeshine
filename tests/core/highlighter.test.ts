@@ -4,6 +4,9 @@
 
 import { describe, it, expect } from 'vitest';
 import { highlight, highlightAsync } from '../../src/core/highlighter.js';
+import { tokenize } from '../../src/core/tokenizer.js';
+import { Codeshine } from '../../src/core/engine.js';
+import { getLanguage } from '../../src/languages/index.js';
 
 describe('highlight', () => {
   it('should highlight JavaScript code', () => {
@@ -273,5 +276,42 @@ describe('theme resolution', () => {
     });
 
     expect(html).toContain('#123456');
+  });
+});
+
+describe('line breaks', () => {
+  const lineCount = (html: string) => (html.match(/class="cs-line[ "]/g) ?? []).length;
+
+  it('renders CRLF input exactly like LF input', () => {
+    const lf = 'const a = 1; // c\nlet b = "s";\n/* m\n */ x\n';
+    const crlf = lf.replace(/\n/g, '\r\n');
+    const options = { lineNumbers: true, highlightLines: [2] };
+
+    for (const language of ['javascript', 'markdown', undefined]) {
+      const html = highlight(crlf, { ...options, language });
+      expect(html).not.toContain('\r');
+      expect(html).toBe(highlight(lf, { ...options, language }));
+    }
+  });
+
+  it('keeps the CR of a CRLF break in the newline token only', () => {
+    const code = 'a // c\r\n/* x\r\n*/\r\n';
+    const tokens = tokenize(code, getLanguage('javascript')!);
+
+    expect(tokens.filter((t) => t.value.includes('\r')).map((t) => t.value)).toEqual([
+      '\r\n',
+      '\r\n',
+      '\r\n',
+    ]);
+    expect(tokens.map((t) => t.value).join('')).toBe(code);
+  });
+
+  it('renders the same lines for a trailing newline with or without a language', () => {
+    for (const code of ['a\nb\n', 'a\nb\n\n', '\n', 'a\n\nb']) {
+      const withLanguage = lineCount(highlight(code, { language: 'javascript' }));
+      expect(lineCount(highlight(code))).toBe(withLanguage);
+      expect(lineCount(new Codeshine().highlight(code))).toBe(withLanguage);
+    }
+    expect(lineCount(highlight('a\nb\n'))).toBe(2);
   });
 });

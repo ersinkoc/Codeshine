@@ -233,6 +233,21 @@ describe('highlightStream', () => {
     }
   });
 
+  it('should stream CRLF and plain-text documents like highlight()', async () => {
+    const lf = 'a\n\n\nb\n// c\n';
+    const crlf = lf.replace(/\n/g, '\r\n');
+    const lineCount = (html: string) => (html.match(/class="cs-line[ "]/g) ?? []).length;
+
+    for (const language of ['javascript', undefined]) {
+      const whole = highlight(lf, { language });
+      for (const chunkSize of [1, 2, 3]) {
+        const streamed = await highlightWithProgress(lf, { language, chunkSize });
+        expect(lineCount(streamed)).toBe(lineCount(whole));
+        expect(await highlightWithProgress(crlf, { language, chunkSize })).toBe(streamed);
+      }
+    }
+  });
+
   it('should resolve the language once for the class API too', async () => {
     const engine = new Codeshine({ defaultLanguage: 'javascript' });
     const lines = MIXED_DOC.split('\n');

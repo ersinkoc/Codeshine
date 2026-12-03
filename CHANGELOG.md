@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 - `<CodeBlock onLineClick>` (React) never called `onLineClick`: the click handler looks for a `data-line` attribute that the rendered lines did not carry. With `onLineClick` set, every line now has `data-line` (its line number); without it the markup is unchanged.
 - Streaming (`highlightStream`, `highlightWithProgress`, `createStreamingHighlighter`, `Codeshine#highlightStream`) dropped a blank line that ended a chunk when a language was set, so the streamed document was a line short of `highlight()`. A chunk is now extended until it ends on a non-empty line.
+- CRLF (`\r\n`) input left the `\r` in the rendered line text (inside the last token of every line, e.g. a `//` comment), where the HTML parser reads it as an extra line feed, so CRLF and LF input rendered differently. A CRLF break now renders exactly like LF in `highlight()`, `Codeshine#highlight` and the streaming APIs; `tokenize()` puts the `\r` in the newline token (`'\r\n'`), so the tokens still join back to the input. A lone `\r` is left as it is.
+- Without a language, `highlight()` rendered an empty extra line for a trailing newline (`'a\nb\n'` gave 3 lines, 2 with a language). Plain text now follows the same rule as highlighted code: an empty last line is not rendered (an empty input renders no lines). Streaming without a language keeps blank lines at chunk ends, as it already did with one.
 
 ## [1.4.1] - 2026-12-02
 
