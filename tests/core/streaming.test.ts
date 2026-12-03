@@ -212,6 +212,27 @@ describe('highlightStream', () => {
     );
   });
 
+  it('should keep a blank line that ends a chunk', async () => {
+    // Regression: highlight() drops a trailing empty line, so a chunk ending on
+    // a blank line lost it and the streamed document was a line short.
+    const code = ['const a = 1;', '', '', 'const b = 2;', '', 'const c = 3;'].join('\n');
+    const lineCount = (html: string) => html.split('<span class="cs-line"').length - 1;
+    const whole = lineCount(highlight(code, { language: 'javascript' }));
+
+    for (const chunkSize of [1, 2, 3]) {
+      const streamed = await highlightWithProgress(code, { language: 'javascript', chunkSize });
+      let instance = '';
+      for await (const html of new Codeshine().highlightStream(code, {
+        language: 'javascript',
+        chunkSize,
+      })) {
+        instance += html;
+      }
+      expect(lineCount(streamed)).toBe(whole);
+      expect(lineCount(instance)).toBe(whole);
+    }
+  });
+
   it('should resolve the language once for the class API too', async () => {
     const engine = new Codeshine({ defaultLanguage: 'javascript' });
     const lines = MIXED_DOC.split('\n');

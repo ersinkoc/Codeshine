@@ -122,7 +122,8 @@ function isOpenState(state: TokenizerState): boolean {
  * chunk is tokenized on its own, so a chunk that ended inside a block comment or
  * a template literal would restart from a clean state: the continuation lines
  * lose their token and an unterminated literal swallows the rest of the file.
- * The chunk is extended past `requestedEnd` until the tokenizer state is closed.
+ * The chunk is extended past `requestedEnd` until the tokenizer state is closed
+ * and its last line is not empty.
  * A construct left open at end of input keeps the chunk running to the last line,
  * which is exactly what a non-streamed highlight does with it.
  */
@@ -146,7 +147,9 @@ export function resolveChunkEnd(
       matchWindow,
     }).state;
     index++;
-    if (index >= requestedEnd && !isOpenState(state)) {
+    // A chunk that ends on an empty line would lose it: `highlight()` drops a
+    // trailing empty line, so keep going until the chunk ends on content.
+    if (index >= requestedEnd && !isOpenState(state) && lines[index - 1] !== '') {
       return index;
     }
   }

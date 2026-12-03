@@ -4,8 +4,17 @@
 
 import { useMemo, useCallback, type MouseEvent, type ReactElement } from 'react';
 import type { CodeBlockProps } from './types.js';
+import type { Transformer } from '../../core/types.js';
 import { useHighlight } from './hooks/useHighlight.js';
 import { useCopy } from './hooks/useCopy.js';
+
+/**
+ * Marks every line with `data-line`, which the click handler reads to call `onLineClick`.
+ */
+const lineNumberAttribute: Transformer = {
+  name: 'codeblock-line-number',
+  line: (line) => ({ ...line, attributes: { ...line.attributes, 'data-line': line.number } }),
+};
 
 /**
  * CodeBlock component
@@ -54,6 +63,7 @@ export function CodeBlock({
     collapsible,
     defaultCollapsed,
     tabSize,
+    transformers: onLineClick ? [lineNumberAttribute] : undefined,
   });
 
   const { copy, copied } = useCopy();

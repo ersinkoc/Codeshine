@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `<CodeBlock onLineClick>` (React) never called `onLineClick`: the click handler looks for a `data-line` attribute that the rendered lines did not carry. With `onLineClick` set, every line now has `data-line` (its line number); without it the markup is unchanged.
+- Streaming (`highlightStream`, `highlightWithProgress`, `createStreamingHighlighter`, `Codeshine#highlightStream`) dropped a blank line that ended a chunk when a language was set, so the streamed document was a line short of `highlight()`. A chunk is now extended until it ends on a non-empty line.
+
 ## [1.4.1] - 2026-12-02
 
 ### Documentation
