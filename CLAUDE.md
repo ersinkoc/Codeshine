@@ -4,7 +4,7 @@ This file provides guidance for Claude Code when working with the Codeshine repo
 
 ## Project Overview
 
-Codeshine (`@oxog/codeshine`) is a zero-dependency syntax highlighting library written in TypeScript. It supports 45+ programming languages, 14+ themes, and provides React/Vue/Svelte integrations.
+Codeshine (`@oxog/codeshine`) is a zero-dependency syntax highlighting library written in TypeScript. It ships 150 language definitions (7 tiers; Tier 1 registered by default), 15 themes, and provides React/Vue/Svelte integrations.
 
 ## Commands
 
@@ -56,7 +56,8 @@ src/
 │   ├── tier2/      # Popular: Python, Java, C/C++, Go, Rust, etc.
 │   ├── tier3/      # Web/Config: YAML, TOML, SQL, Bash, etc.
 │   ├── tier4/      # Data: CSV, Diff, JSON5, Regex
-│   └── tier5/      # Extended: Lua, Dockerfile, etc.
+│   ├── tier5/      # Extended: Lua, Dockerfile, etc.
+│   └── tier6/, tier7/ # Specialized: Verilog, COBOL, Fortran, ...
 │
 ├── themes/         # Theme definitions
 │   ├── types.ts    # Theme interface

@@ -16,7 +16,7 @@ Codeshine is a modern, zero-dependency TypeScript-based syntax highlighter libra
 ## Key Features
 
 - **Zero Dependencies** - Pure TypeScript, no external libraries
-- **45+ Languages** - Organized in 5 tiers from core to extended
+- **150 Languages** - Organized in 7 tiers; the 8 Tier 1 languages are registered by default, the rest on demand
 - **15 Themes** - 8 dark, 5 light, 2 high-contrast, including VS Code, GitHub, Dracula, Tokyo Night
 - **Framework Support** - React, Vue 3, and Svelte components included
 - **Advanced Rendering** - Line numbers, line highlighting, focus mode, diff view, word highlighting
@@ -159,7 +159,20 @@ codeshine.use({
 - **Tier 2 (Popular):** Python, Java, C, C++, C#, Go, Rust, Ruby, PHP, Swift, Kotlin
 - **Tier 3 (Web/Config):** Bash, GraphQL, PowerShell, SQL, TOML, XML, YAML
 - **Tier 4 (Data):** CSV, Diff, JSON5, Regex
-- **Tier 5 (Extended):** Lua, Dockerfile, Perl, R, Scala, Haskell, Elixir, etc.
+- **Tier 5 (Extended):** Lua, Dockerfile, Perl, R, Scala, Haskell, Elixir, Clojure, F#, Dart, Zig, Nim, Solidity, GLSL, HLSL, and more
+- **Tier 6 & 7:** Verilog, SystemVerilog, VHDL, NASM, COBOL, Fortran, Ada, Erlang, OCaml, and many more
+
+Only Tier 1 is registered automatically. Register any other language once before
+highlighting it; unregistered names render as escaped plain text:
+
+```typescript
+import { highlight, registerLanguage } from '@oxog/codeshine';
+import { python, rust } from '@oxog/codeshine/languages';
+
+registerLanguage(python);
+registerLanguage(rust);
+highlight('def f(): pass', { language: 'python' });
+```
 
 ## Themes
 
