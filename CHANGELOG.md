@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-03
+
 ### Fixed
 - `<CodeBlock onLineClick>` (React) never called `onLineClick`: the click handler looks for a `data-line` attribute that the rendered lines did not carry. With `onLineClick` set, every line now has `data-line` (its line number); without it the markup is unchanged.
 - Streaming (`highlightStream`, `highlightWithProgress`, `createStreamingHighlighter`, `Codeshine#highlightStream`) dropped a blank line that ended a chunk when a language was set, so the streamed document was a line short of `highlight()`. A chunk is now extended until it ends on a non-empty line.
@@ -224,7 +226,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.4.1...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.4.2...HEAD
+[1.4.2]: https://github.com/ersinkoc/Codeshine/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/ersinkoc/Codeshine/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ersinkoc/Codeshine/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/ersinkoc/Codeshine/compare/v1.2.1...v1.3.0
