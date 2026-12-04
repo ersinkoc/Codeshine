@@ -52,7 +52,8 @@ export function deepMerge<T extends Record<string, unknown>>(target: T, source: 
 }
 
 /**
- * Shallow merge with defaults
+ * Shallow merge with defaults. An override that is `undefined` keeps the
+ * default (like `deepMerge`), so options forwarded unset do not erase it.
  */
 export function mergeWithDefaults<T extends Record<string, unknown>>(
   defaults: T,
@@ -61,5 +62,9 @@ export function mergeWithDefaults<T extends Record<string, unknown>>(
   if (!overrides) {
     return { ...defaults };
   }
-  return { ...defaults, ...overrides };
+  // Object.fromEntries defines own data properties: a `__proto__` key stays data
+  const defined = Object.fromEntries(
+    Object.entries(overrides).filter(([, value]) => value !== undefined)
+  ) as Partial<T>;
+  return { ...defaults, ...defined };
 }

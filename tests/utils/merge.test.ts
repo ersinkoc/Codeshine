@@ -128,6 +128,14 @@ describe('mergeWithDefaults', () => {
     expect(result).toEqual({ a: 1 });
   });
 
+  it('keeps the default for an override that is undefined', () => {
+    const defaults = { theme: 'github-dark', lineNumbers: false, tabSize: 2 };
+    const result = mergeWithDefaults(defaults, { theme: undefined, tabSize: 4 });
+
+    expect(result).toEqual({ theme: 'github-dark', lineNumbers: false, tabSize: 4 });
+    expect(mergeWithDefaults({ enabled: true }, { enabled: false })).toEqual({ enabled: false });
+  });
+
   it('should handle empty options', () => {
     const defaults = { a: 1, b: 2 };
     const result = mergeWithDefaults(defaults, {});

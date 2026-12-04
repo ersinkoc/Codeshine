@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- `mergeWithDefaults(defaults, overrides)` let an override that is `undefined` (an option forwarded unset, e.g. `{ theme: props.theme }`) erase the default, so the result had `theme: undefined`. An `undefined` override now keeps the default, as `deepMerge` already did; `false`, `0`, `''` and `null` still override.
+
 ## [1.4.2] - 2026-12-03
 
 ### Fixed
