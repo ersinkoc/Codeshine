@@ -26,6 +26,7 @@ import { toRenderOptions } from '../renderers/types.js';
 import { parseLineRanges } from '../utils/range-parser.js';
 import { expandTabs } from '../utils/tabs.js';
 import { createTransformerPipeline } from '../plugins/transformer.js';
+import { isPromiseLike, reportRejection } from './callbacks.js';
 import {
   createLanguageRegistry,
   getLanguage as getGlobalLanguage,
@@ -276,7 +277,6 @@ export class Codeshine implements CodeshineInstance {
   /**
    * Streaming highlight for large files
    */
-  // eslint-disable-next-line @typescript-eslint/require-await -- public API: an async generator (consumed with for await)
   async *highlightStream(
     code: string,
     options: StreamOptions = {}
@@ -328,7 +328,11 @@ export class Codeshine implements CodeshineInstance {
       const progress = Math.min(100, Math.round((processed / totalLines) * 100));
 
       if (options.onChunk) {
-        options.onChunk(html, progress);
+        // Awaited like in highlightStream(): its rejection rejects the stream
+        const result: unknown = options.onChunk(html, progress);
+        if (isPromiseLike(result)) {
+          await result;
+        }
       }
 
       yield html;
@@ -396,7 +400,8 @@ export class Codeshine implements CodeshineInstance {
 
     // Initialize plugin
     if (plugin.onInit) {
-      plugin.onInit(this);
+      // A synchronous throw propagates from use(); use() cannot wait for a returned promise
+      reportRejection(plugin.onInit(this), `plugin "${plugin.name}" onInit`);
     }
 
     return this;

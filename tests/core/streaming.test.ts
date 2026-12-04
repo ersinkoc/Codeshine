@@ -439,3 +439,49 @@ describe('streamed line options', () => {
     }
   });
 });
+
+describe('onChunk errors', () => {
+  const code = 'const a = 1;\nconst b = 2;\nconst c = 3;';
+  const streams = {
+    highlightStream: (onChunk: () => void) =>
+      highlightStream(code, { language: 'javascript', chunkSize: 1, onChunk }),
+    createStreamingHighlighter: (onChunk: () => void) =>
+      createStreamingHighlighter({ language: 'javascript', chunkSize: 1, onChunk }).highlight(code),
+    'Codeshine#highlightStream': (onChunk: () => void) =>
+      new Codeshine().highlightStream(code, { language: 'javascript', chunkSize: 1, onChunk }),
+  };
+
+  for (const [name, stream] of Object.entries(streams)) {
+    it(`${name} rejects the iteration with the error of an async onChunk`, async () => {
+      const error = new Error('onChunk failed');
+      const onChunk = vi.fn(async () => {
+        throw error;
+      });
+
+      const chunks: string[] = [];
+      await expect(
+        (async () => {
+          for await (const chunk of stream(onChunk)) {
+            chunks.push(chunk);
+          }
+        })()
+      ).rejects.toBe(error);
+      expect(onChunk).toHaveBeenCalledTimes(1);
+      expect(chunks).toEqual([]);
+    });
+  }
+
+  it('highlightWithProgress rejects with the error of an async onChunk', async () => {
+    const error = new Error('onChunk failed');
+    await expect(
+      highlightWithProgress(code, {
+        language: 'javascript',
+        chunkSize: 1,
+        // eslint-disable-next-line @typescript-eslint/no-misused-promises -- an async callback, as users pass one
+        onChunk: async () => {
+          throw error;
+        },
+      })
+    ).rejects.toBe(error);
+  });
+});

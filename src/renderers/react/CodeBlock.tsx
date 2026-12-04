@@ -7,6 +7,7 @@ import type { CodeBlockProps } from './types.js';
 import type { Transformer } from '../../core/types.js';
 import { useHighlight } from './hooks/useHighlight.js';
 import { useCopy } from './hooks/useCopy.js';
+import { reportRejection } from '../../core/callbacks.js';
 
 /**
  * Marks every line with `data-line`, which the click handler reads to call `onLineClick`.
@@ -77,7 +78,7 @@ export function CodeBlock({
       if (copyButton) {
         // useCopy() catches clipboard failures itself
         void copy(code);
-        onCopy?.(code);
+        reportRejection(onCopy?.(code), 'onCopy');
         return;
       }
 
@@ -86,7 +87,7 @@ export function CodeBlock({
       if (lineElement) {
         const lineNumber = parseInt(lineElement.getAttribute('data-line') ?? '0', 10);
         if (lineNumber > 0) {
-          onLineClick?.(lineNumber);
+          reportRejection(onLineClick?.(lineNumber), 'onLineClick');
         }
       }
     },

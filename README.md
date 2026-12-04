@@ -315,6 +315,11 @@ const codeshine = new Codeshine({
 });
 ```
 
+Errors thrown by your callbacks (transformers, plugin hooks, `onChunk`) propagate from the call
+that ran them; an `onChunk` that returns a rejected promise rejects the stream. A rejected
+promise from a plugin's `onInit` or from `<CodeBlock>`'s `onCopy` / `onLineClick`, which nothing
+waits for, is logged with `console.error` (prefixed `[codeshine]`).
+
 ## Bundle Size
 
 The CDN files in `dist/browser/` contain every language definition:

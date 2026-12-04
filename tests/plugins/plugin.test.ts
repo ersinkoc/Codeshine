@@ -510,6 +510,48 @@ describe('plugin with hooks', () => {
   });
 });
 
+describe('plugin onInit errors', () => {
+  it('throws a synchronous onInit error from use()', () => {
+    const error = new Error('init failed');
+    expect(() =>
+      new Codeshine().use({
+        name: 'sync-init',
+        version: '1.0.0',
+        onInit: () => {
+          throw error;
+        },
+      })
+    ).toThrow(error);
+  });
+
+  it('logs a rejected async onInit with console.error', async () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const error = new Error('async init failed');
+      const codeshine = new Codeshine();
+
+      expect(
+        codeshine.use({
+          name: 'async-init',
+          version: '1.0.0',
+          // eslint-disable-next-line @typescript-eslint/no-misused-promises -- an async callback, as users pass one
+          onInit: async () => {
+            throw error;
+          },
+        })
+      ).toBe(codeshine);
+      await new Promise((resolve) => setTimeout(resolve, 0));
+
+      expect(errorSpy).toHaveBeenCalledWith(
+        '[codeshine] plugin "async-init" onInit rejected:',
+        error
+      );
+    } finally {
+      errorSpy.mockRestore();
+    }
+  });
+});
+
 describe('plugin with transformers', () => {
   it('should include transformers in plugin', () => {
     const customTransformer: Transformer = {

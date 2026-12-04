@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- An async `onChunk` (streaming APIs: `highlightStream`, `highlightWithProgress`, `createStreamingHighlighter`, `Codeshine#highlightStream`) that rejected caused an unhandled promise rejection while the stream carried on as if nothing failed. A promise returned by `onChunk` is now awaited before the next chunk, and its rejection rejects the stream, like a synchronous throw already did.
+- A rejected promise returned by a plugin's `onInit` or by `<CodeBlock>`'s `onCopy` / `onLineClick` (React) was an unhandled promise rejection. It is now logged with `console.error` (prefixed `[codeshine]`); synchronous throws still propagate as before.
+
 ## [1.4.3] - 2026-12-04
 
 ### Fixed

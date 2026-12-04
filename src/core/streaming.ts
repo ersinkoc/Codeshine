@@ -7,6 +7,7 @@ import type { LanguageDefinition } from '../languages/types.js';
 import { highlight, ensureInitialized } from './highlighter.js';
 import { detectLanguage } from './detector.js';
 import { splitCodeLines } from './parser.js';
+import { isPromiseLike } from './callbacks.js';
 import {
   tokenizeLine,
   createDefaultState,
@@ -207,7 +208,12 @@ export async function* highlightStream(
     const progress = Math.round((processed / totalLines) * 100);
 
     if (options.onChunk) {
-      options.onChunk(html, progress);
+      // The consumer is awaiting the iteration: a promise onChunk returns is awaited so its
+      // rejection rejects the stream, like a synchronous throw.
+      const result: unknown = options.onChunk(html, progress);
+      if (isPromiseLike(result)) {
+        await result;
+      }
     }
 
     yield html;
@@ -283,7 +289,10 @@ export function createStreamingHighlighter(options: StreamOptions = {}) {
         const progress = Math.round((processed / totalLines) * 100);
 
         if (options.onChunk) {
-          options.onChunk(html, progress);
+          const result: unknown = options.onChunk(html, progress);
+          if (isPromiseLike(result)) {
+            await result;
+          }
         }
 
         yield html;
