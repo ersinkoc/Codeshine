@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-04
+
 ### Fixed
 - `mergeWithDefaults(defaults, overrides)` let an override that is `undefined` (an option forwarded unset, e.g. `{ theme: props.theme }`) erase the default, so the result had `theme: undefined`. An `undefined` override now keeps the default, as `deepMerge` already did; `false`, `0`, `''` and `null` still override.
 
@@ -229,7 +231,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [1.0.2]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.2
 [1.0.1]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.1
 [1.0.0]: https://github.com/ersinkoc/codeshine/releases/tag/v1.0.0
-[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.4.2...HEAD
+[Unreleased]: https://github.com/ersinkoc/Codeshine/compare/v1.4.3...HEAD
+[1.4.3]: https://github.com/ersinkoc/Codeshine/compare/v1.4.2...v1.4.3
 [1.4.2]: https://github.com/ersinkoc/Codeshine/compare/v1.4.1...v1.4.2
 [1.4.1]: https://github.com/ersinkoc/Codeshine/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ersinkoc/Codeshine/compare/v1.3.0...v1.4.0
